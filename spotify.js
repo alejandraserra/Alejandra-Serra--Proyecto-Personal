@@ -38,7 +38,7 @@
 
   async function beginAuthorization() {
     if (!clientId) {
-      announce('Para activar Spotify, añade el Client ID de tu app en config.js.');
+      announce('Falta el Client ID. Crea una app en Spotify for Developers, registra esta Redirect URI: https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/ y pega el Client ID en config.js → spotifyClientId.');
       return;
     }
     if (location.protocol === 'file:') {
@@ -237,7 +237,7 @@
 
   function rememberLoop(loop, playlist) {
     const entries = readLoopMemory().filter(item => item.playlistId !== playlist.id);
-    entries.unshift({ playlistId: playlist.id, name: playlist.name, artists: loop.artists || [], genres: loop.genres || [], languages: loop.languages || [], moods: loop.moods || [], distance: loop.distance || '' });
+    entries.unshift({ playlistId: playlist.id, name: playlist.name, artists: loop.artists || [], discoveredArtists: (loop.recommendedArtists || []).map(person => typeof person === 'string' ? person : person.artist).filter(Boolean), genres: loop.genres || [], languages: loop.languages || [], moods: loop.moods || [], distance: loop.distance || '' });
     storage.setItem(loopMemoryKey, JSON.stringify(entries.slice(0, 50)));
   }
 
@@ -251,7 +251,7 @@
 
   async function loadArtistNews() {
     const container = document.querySelector('#artist-news');
-    const names = [...new Set(readLoopMemory().flatMap(loop => loop.artists || []))];
+    const names = [...new Set(readLoopMemory().flatMap(loop => [...(loop.artists || []), ...(loop.discoveredArtists || [])]))];
     if (!names.length) return setEmpty(container, 'Cuando guardes una encuesta con tus artistas favoritos, podrás consultar aquí sus lanzamientos recientes.');
     const artists = await lookupArtists(names);
     if (!artists.length) return setEmpty(container, 'No encontramos los artistas guardados en el catálogo de Spotify.');
@@ -310,8 +310,11 @@
     const language = (loop.languages || []).map(answer => languageWords[answer]).find(Boolean) || '';
     const querySuffix = [mood, language].filter(Boolean).join(' ');
     const favoriteNames = new Set([...names.map(name => name.toLocaleLowerCase()), ...matchedNames]);
-    const searches = await Promise.all(queryGenres.map(async genre => {
-      const queryText = [`genre:"${genre}"`, querySuffix].filter(Boolean).join(' ');
+    const searchTerms = [
+      ...queryGenres.map(genre => [genre, querySuffix].filter(Boolean).join(' ')),
+      ...names.slice(0, 2).map(name => [name, queryGenres[0], querySuffix].filter(Boolean).join(' '))
+    ];
+    const searches = await Promise.all([...new Set(searchTerms)].map(async queryText => {
       const query = new URLSearchParams({ q: queryText, type: 'track', limit: '10', market: 'ES' });
       const response = await spotify(`/search?${query}`);
       return response.tracks?.items || [];
@@ -321,16 +324,72 @@
     );
     tracks = [...new Map(tracks.map(track => [track.id, track])).values()];
     if (loop.distance === 'Out of Comfort') tracks.sort(() => Math.random() - 0.5);
-    tracks = tracks.slice(0, 4);
+    tracks = tracks.slice(0, 8);
     if (!tracks.length) throw new Error('Spotify no ha devuelto canciones nuevas para este loop. Cambia de artista o inténtalo de nuevo.');
-    return tracks.map(track => ({
+    const albumQueries = await Promise.all(queryGenres.slice(0, 2).map(async genre => {
+      const query = new URLSearchParams({ q: genre, type: 'album', limit: '8', market: 'ES' });
+      return (await spotify(`/search?${query}`)).albums?.items || [];
+    }));
+    const albums = [...new Map(albumQueries.flat().filter(album =>
+      album?.id && album.name && !/single|compilation|karaoke|tribute/i.test(album.album_type || '') &&
+      !album.artists?.some(person => favoriteNames.has(person.name.toLocaleLowerCase()))
+    ).map(album => [album.id, album])).values()].slice(0, 6);
+    const artists = [...new Map(tracks.flatMap(track => track.artists || []).filter(person =>
+      person.id && !favoriteNames.has(person.name.toLocaleLowerCase())
+    ).map(person => [person.id, person])).values()].slice(0, 6);
+    const artistsWithImages = await Promise.all(artists.map(async person => {
+      try { return { ...person, ...(await spotify(`/artists/${encodeURIComponent(person.id)}`)) }; }
+      catch { return person; }
+    }));
+    return {
+      picks: tracks.map(track => ({
       id: track.id,
       uri: track.uri,
       artist: track.artists?.map(artist => artist.name).join(', ') || 'Artista',
       song: track.name,
+      catalogUrl: track.external_urls?.spotify || `https://open.spotify.com/track/${track.id}`,
       spotifyUrl: track.external_urls?.spotify,
-      artwork: track.album?.images?.[2]?.url || track.album?.images?.[0]?.url || ''
+      artwork: track.album?.images?.[1]?.url || track.album?.images?.[0]?.url || '',
+      album: track.album?.name || '',
+      preview: ''
+      })),
+      albums: albums.map(album => ({
+        title: album.name,
+        artist: album.artists?.map(person => person.name).join(', ') || 'Artista',
+        catalogUrl: album.external_urls?.spotify || `https://open.spotify.com/album/${album.id}`,
+        artwork: album.images?.[1]?.url || album.images?.[0]?.url || '',
+        detail: album.release_date?.slice(0, 4) || 'Álbum'
+      })),
+      artists: artistsWithImages.map(person => ({
+        artist: person.name,
+        catalogUrl: person.external_urls?.spotify || `https://open.spotify.com/artist/${person.id}`,
+        artwork: person.images?.[1]?.url || person.images?.[0]?.url || '',
+        detail: 'ARTISTA EN SPOTIFY'
+      }))
+    };
+  }
+
+  async function getPlaylistTracks(playlistId) {
+    const data = await spotify(`/playlists/${encodeURIComponent(playlistId)}/items?limit=100`);
+    return (data.items || []).map(entry => entry.item || entry.track).filter(track => track?.uri && track.type === 'track').map(track => ({
+      id: track.id, uri: track.uri, song: track.name,
+      artist: track.artists?.map(person => person.name).join(', ') || 'Artista',
+      artwork: track.album?.images?.[2]?.url || track.album?.images?.[0]?.url || '',
+      spotifyUrl: track.external_urls?.spotify
     }));
+  }
+
+  async function createMixPlaylist(name, trackUris) {
+    if (!trackUris?.length) throw new Error('Añade canciones a la mezcla antes de guardarla.');
+    const playlist = await spotify('/me/playlists', { method: 'POST', body: JSON.stringify({
+      name: name || 'UNLOOP · Mi mezcla', description: 'Una selección preparada en UNLOOP. Abre esta playlist en Spotify y pulsa «Mix» para crear transiciones.', public: false
+    }) });
+    for (let index = 0; index < trackUris.length; index += 100) {
+      await spotify(`/playlists/${encodeURIComponent(playlist.id)}/items`, {
+        method: 'POST', body: JSON.stringify({ uris: trackUris.slice(index, index + 100) })
+      });
+    }
+    return playlist;
   }
 
   async function saveLoop(loop, customName, targetPlaylistId = '', messageSelector = '#save-loop-message') {
@@ -463,7 +522,7 @@
     searchConcerts(document.querySelector('#concert-city').value.trim());
   });
 
-  window.UnloopSpotify = { isConnected, saveSurveyLoop, createAnotherLoop, searchConcerts, logout, getSurveyRecommendations };
+  window.UnloopSpotify = { isConnected, saveSurveyLoop, createAnotherLoop, searchConcerts, loadArtistNews, getPlaylistTracks, createMixPlaylist, logout, getSurveyRecommendations };
   handleCallback();
   if (isConnected() && !new URLSearchParams(location.search).has('code')) loadAccount().catch(error => announce(error.message));
 })();

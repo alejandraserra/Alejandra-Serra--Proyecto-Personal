@@ -160,3 +160,20 @@ NO SIRVE SI:
 - [El resultado musical pierde la canción, artista, enlace o controles que ya ofrecía.]
 
 LO SABRÉ PORQUE: [Al completar una encuesta puedo recorrer las portadas, cambiar la canción central, ver los controles debajo y probar cualquiera de las rutas del Estudio.]
+
+## [09/12] · [Portada breve y apartados desarrollados]
+
+QUIERO: [Conservar la portada y la encuesta como entrada, resumir el resto en la página inicial y abrir páginas propias desde el menú. Añadir auras animadas de color, información desplegable de géneros, un mapa fácil de entender, novedades y un estudio de playlists.]
+
+SERÁ BUENO SI:
+- [El menú principal tiene cuatro destinos claros; Novedades y Estudio aparecen como accesos adicionales.]
+- [Descubre explica los tres niveles y cada género con artistas de referencia; sus encuestas express siguen conectadas a Spotify.]
+- [Encuesta y reproductores trabajan con Spotify; los loops guardados sirven de base para noticias y conciertos cuando sus claves estén configuradas.]
+- [El estudio permite seleccionar y reordenar una playlist, guardarla en Spotify y continuar en la función Mix de Spotify.]
+- [La estética conserva negro, blanco y la paleta de la onda; LOG, SOUL, CONTEXT y fichas mantienen estructura y cambios breves.]
+
+NO SIRVE SI:
+- [Se presenta una conexión como funcional antes de añadir Client ID o credenciales de los proveedores.]
+- [UNLOOP afirma mezclar audio de Spotify desde la página o muestra contenido de Apple Music.]
+
+LO SABRÉ PORQUE: [Las rutas abren páginas distintas, los géneros muestran contexto y Spotify recibe la playlist reordenada. El estado pendiente de credenciales queda explicado en config.js y README.md.]

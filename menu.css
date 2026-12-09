@@ -1,4 +1,4 @@
-/* Navegación principal · encuesta primero y menú editorial a pantalla completa. */
+/* Navegación principal · portada primero y menú editorial a pantalla completa. */
 body.menu-open{overflow:hidden}
 .menu-panel{position:fixed;inset:0;z-index:50;width:100%;height:100vh;height:100svh;max-height:none;overflow-y:auto;padding:clamp(22px,4vw,52px) clamp(22px,7vw,100px) clamp(24px,4vw,48px);background:#050505;box-shadow:none;display:none;grid-template-columns:none;gap:0}
 .menu-panel.open{display:flex;flex-direction:column}
@@ -17,8 +17,9 @@ body.menu-open{overflow:hidden}
 .menu-panel-links>a:hover>small,.menu-panel-links>a:focus-visible>small{color:#555}
 .menu-panel-links>a:hover>b,.menu-panel-links>a:focus-visible>b{border-color:#080808;transform:rotate(45deg)}
 .menu-panel-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid #323232;padding-top:22px;color:#888;font-size:9px;letter-spacing:1px}
-.menu-panel-bottom>a{color:#fff;text-decoration:none;font:10px var(--font);letter-spacing:.2px}
-.menu-panel-bottom>a b{color:#ff58bd;font:18px var(--body);margin-left:8px}
+.menu-panel-bottom>a,.menu-panel-bottom>div a{color:#fff;text-decoration:none;font:10px var(--font);letter-spacing:.2px}
+.menu-panel-bottom>div{display:flex;align-items:center;gap:clamp(12px,2.4vw,32px);flex-wrap:wrap}
+.menu-panel-bottom>div a:last-child{color:#ff8ad7}
 .survey-section{scroll-margin-top:76px}
 #portada,#nosotros,#descubre{scroll-margin-top:76px}
 @media(max-width:700px){
@@ -33,4 +34,5 @@ body.menu-open{overflow:hidden}
   .menu-panel-links>a>small{font-size:10px}
   .menu-panel-links>a>b{width:40px;height:40px;font-size:18px}
   .menu-panel-bottom{align-items:flex-start;flex-direction:column;gap:13px;padding-top:16px;font-size:8px}
+  .menu-panel-bottom>div{gap:12px 17px}
 }

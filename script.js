@@ -36,9 +36,10 @@ const languagePairs = {
   '← ATRÁS':'← BACK','SIGUIENTE':'NEXT','VER DESCUBRIMIENTOS':'SHOW MY DISCOVERIES','BUSCANDO TU PRÓXIMO LOOP…':'FINDING YOUR NEXT LOOP…',
   'Sal de repeat.':'Break the loop.','Entra en play.':'Hit play.','TU PRÓXIMO LOOP':'YOUR NEXT LOOP','SELECCIÓN PERSONALIZADA':'MADE FOR YOU','SEGÚN TUS RESPUESTAS':'BASED ON YOUR ANSWERS',
   'Empieza por aquí':'Start here','CANCIONES PARA TI':'SONGS FOR YOU','Escucha un álbum':'Explore an album','ÁLBUMES':'ALBUMS','Conoce otra voz':'Meet a new voice','ARTISTAS':'ARTISTS',
-  'Las recomendaciones salen de tus artistas, estilos, idioma, mood y distancia de descubrimiento. Abre cada tarjeta para escucharla en Apple Music; si conectas Spotify, puedes guardar las canciones en una playlist.':'Recommendations use your favorite artists, genres, language, mood and discovery distance. Open a card to listen on Apple Music; connect Spotify to save songs to a playlist.',
+  'Las recomendaciones se buscan directamente en Spotify según tus artistas, estilos, idioma, energía y distancia. Pulsa una portada para cargar su reproductor; el audio y las condiciones de escucha dependen de Spotify y de tu cuenta.':'Recommendations are searched directly in Spotify based on your artists, genres, language, mood and distance. Select a cover to load its player; audio availability depends on Spotify and your account.',
   'DESTINO EN SPOTIFY':'SPOTIFY PLAYLIST','Crear una playlist privada nueva':'Create a new private playlist','AÑADIR A MI PLAYLIST DE SPOTIFY':'ADD TO MY SPOTIFY PLAYLIST','EMPEZAR DE NUEVO ↺':'START OVER ↺',
   'Tres niveles, tres mini encuestas y nuevos resultados para explorar a tu ritmo.':'Three paths, three quick surveys and fresh music to explore at your pace.',
+  '¿QUIERES IR MÁS LEJOS?':'WANT TO GO FURTHER?','Tres distancias para encontrar el siguiente hilo musical. Entra en Descubre para conocer cada ruta y hacer sus encuestas.':'Three distances to find your next musical connection. Visit Discover to explore each path and take its survey.','UN ECO FAMILIAR':'A FAMILIAR ECHO','Empieza cerca ↗':'START CLOSE ↗','OTRA ÓRBITA':'A NEW ORBIT','Conecta dos mundos ↗':'CONNECT TWO WORLDS ↗','SIN MAPA':'OFF THE MAP','Sal de tu zona ↗':'LEAVE YOUR COMFORT ZONE ↗','EXPLORAR LAS RUTAS MUSICALES ↗':'EXPLORE THE MUSIC PATHS ↗','MEZCLA UN LOOP':'MIX A LOOP','UN ESPACIO PARA JUGAR':'A SPACE TO PLAY','Ordena tus canciones y crea una playlist con tu propio ritmo.':'Arrange your songs and make a playlist with your own rhythm.','Prueba una mezcla visual y guárdala en Spotify para aplicar allí sus transiciones.':'Try a visual mix and save it to Spotify to add transitions there.','ABRIR EL ESTUDIO':'OPEN THE STUDIO','CONOCE EL RECORRIDO COMPLETO ↗':'SEE THE FULL JOURNEY ↗','Una pregunta, un historial de escucha y una invitación a descubrir sin juzgar tus gustos.':'One question, a listening history and an invitation to discover without judging your taste.','CONOCE EL PROYECTO ↗':'MEET THE PROJECT ↗','LO QUE TE MUEVE':'WHAT MOVES YOU','EL SONIDO EN COMÚN':'SOUND WE SHARE','EL SIGUIENTE LOOP':'THE NEXT LOOP','Spotify no ha devuelto canciones nuevas para este loop. Cambia de artista o inténtalo de nuevo.':'Spotify did not return new songs for this loop. Try another artist or search again.',
   'DESCUBRE A TU MANERA':'DISCOVER YOUR WAY','FAMILIAR':'FAMILIAR','TERRITORY':'TERRITORY','CROSS':'CROSS','OVER':'OVER','OUT OF':'OUT OF','COMFORT':'COMFORT',
   'Artistas nuevos con algo de ese sonido que ya te encanta.':'New artists with something of the sound you already love.',
   'Conexiones inesperadas entre tus gustos y otros mundos.':'Unexpected connections between your tastes and new worlds.',
@@ -67,7 +68,7 @@ function applyLanguage() {
     if (!replacement && pageLanguage === 'en' && /^ARTISTA ·/.test(trimmed)) replacement = trimmed.replace('ARTISTA ·','ARTIST ·');
     if (replacement) node.nodeValue = node.nodeValue.replace(trimmed, replacement);
   }
-  const attributes = {'Abrir menú':'Open menu','Cerrar menú':'Close menu','Cerrar':'Close','Canción anterior':'Previous song','Siguiente canción':'Next song','Reproducir vista previa':'Play preview','Abrir en Apple Music':'Open in Apple Music','Ej. Rosalía, Frank Ocean…':'E.g. Rosalía, Frank Ocean…','tu@email.com':'you@email.com','Ciudad · ej. Barcelona':'City · e.g. Barcelona','Explorar sonidos sin mapa':'Explore sounds off the map','Explorar una mezcla inesperada':'Explore an unexpected mix','Explorar sonidos familiares':'Explore familiar sounds','Elige una forma de descubrir música':'Choose a way to discover music'};
+  const attributes = {'Abrir menú':'Open menu','Cerrar menú':'Close menu','Cerrar':'Close','Canción anterior':'Previous song','Siguiente canción':'Next song','Reproducir vista previa':'Play preview','Abrir en Spotify':'Open in Spotify','Ej. Rosalía, Frank Ocean…':'E.g. Rosalía, Frank Ocean…','tu@email.com':'you@email.com','Ciudad · ej. Barcelona':'City · e.g. Barcelona','Explorar sonidos sin mapa':'Explore sounds off the map','Explorar una mezcla inesperada':'Explore an unexpected mix','Explorar sonidos familiares':'Explore familiar sounds','Elige una forma de descubrir música':'Choose a way to discover music'};
   document.querySelectorAll('[aria-label], [placeholder]').forEach(el => ['aria-label','placeholder'].forEach(attr => {
     const value = el.getAttribute(attr); if (!value) return;
     const translated = pageLanguage === 'en' ? attributes[value] : Object.fromEntries(Object.entries(attributes).map(([es,en])=>[en,es]))[value];
@@ -80,61 +81,6 @@ function applyLanguage() {
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
-}
-
-const catalogTerms = {
-  Pop: 'alternative pop', Indie: 'indie', 'R&B': 'alternative r&b',
-  Electrónica: 'electronic', 'Hip-hop': 'alternative hip hop', Rock: 'indie rock',
-  Jazz: 'modern jazz', Sorpresa: 'alternative music'
-};
-const moodTerms = {
-  Desconectar: 'calm', Energía: 'energetic', Acompañamiento: 'intimate',
-  Inspiración: 'uplifting', Movimiento: 'dance', Todo: ''
-};
-const languageTerms = { Español: 'Spanish', Inglés: 'English', 'Otros idiomas': 'international' };
-const relatedGenres = {
-  Pop: ['indie pop', 'alternative r&b'], Indie: ['alternative', 'indie pop'],
-  'R&B': ['soul', 'alternative pop'], Electrónica: ['dance', 'ambient'],
-  'Hip-hop': ['alternative hip hop', 'neo soul'], Rock: ['indie rock', 'alternative'],
-  Jazz: ['neo soul', 'alternative r&b'], Sorpresa: ['alternative', 'world music']
-};
-const comfortBreakers = {
-  Pop: ['jazz', 'ambient'], Indie: ['r&b', 'electronic'], 'R&B': ['indie rock', 'folk'],
-  Electrónica: ['soul', 'indie'], 'Hip-hop': ['jazz', 'indie pop'], Rock: ['neo soul', 'electronic'],
-  Jazz: ['hip hop', 'indie pop'], Sorpresa: ['latin alternative', 'neo soul']
-};
-function genreFamily(value = '') {
-  const genre = value.toLocaleLowerCase();
-  if (/hip.?hop|rap/.test(genre)) return 'hiphop';
-  if (/r.?&.?b|soul/.test(genre)) return 'rnb';
-  if (/ambient/.test(genre)) return 'ambient';
-  if (/electronic|electronica|dance|house|techno/.test(genre)) return 'electronic';
-  if (/jazz|blues/.test(genre)) return 'jazz';
-  if (/rock|punk|metal/.test(genre)) return 'rock';
-  if (/pop/.test(genre)) return 'pop';
-  if (/indie|alternative|folk|singer.?songwriter/.test(genre)) return 'indie';
-  if (/latin|world|reggaeton/.test(genre)) return 'latin';
-  if (/classical|orchestral/.test(genre)) return 'classical';
-  if (/country/.test(genre)) return 'country';
-  return '';
-}
-
-function searchMusicCatalog(params) {
-  return new Promise((resolve, reject) => {
-    const callback = `unloopCatalog_${crypto.getRandomValues(new Uint32Array(1))[0].toString(36)}`;
-    const script = document.createElement('script');
-    const cleanUp = () => {
-      delete window[callback];
-      script.remove();
-      clearTimeout(timeout);
-    };
-    const timeout = setTimeout(() => { cleanUp(); reject(new Error('El catálogo musical está tardando demasiado. Inténtalo de nuevo.')); }, 12000);
-    window[callback] = data => { cleanUp(); resolve(data.results || []); };
-    script.onerror = () => { cleanUp(); reject(new Error('No hemos podido consultar el catálogo musical. Comprueba tu conexión e inténtalo otra vez.')); };
-    params.set('callback', callback);
-    script.src = `https://itunes.apple.com/search?${params}`;
-    document.head.append(script);
-  });
 }
 
 function setStep(index) {
@@ -153,116 +99,21 @@ function setStep(index) {
 
 setStep(0);
 
-async function searchCatalogEntity(term, entity, limit = 18, country = 'ES') {
-  const params = new URLSearchParams({ term, entity, limit: String(limit), country });
-  return searchMusicCatalog(params);
-}
-
 async function getCatalogRecommendations(loop) {
-  const favorites = new Set(loop.artists.map(name => name.trim().toLocaleLowerCase()));
-  const artistSeeds = (await Promise.all(loop.artists.map(async name => {
-    try {
-      const matches = await searchCatalogEntity(name, 'musicArtist', 5);
-      const wanted = name.trim().toLocaleLowerCase();
-      return matches.find(item => item.artistName?.toLocaleLowerCase() === wanted) || matches[0] || null;
-    } catch { return null; }
-  }))).filter(Boolean);
-  const chosen = loop.genres.length ? loop.genres : ['Sorpresa'];
-  const artistGenres = artistSeeds.map(item => item.primaryGenreName).filter(Boolean);
-  const selectedFamilies = chosen.map(genre => genreFamily(genre) || genreFamily(catalogTerms[genre])).filter(Boolean);
-  const seedFamilies = artistGenres.map(genreFamily).filter(Boolean);
-  const adjacentFamilies = (relatedGenres[chosen[0]] || []).map(genreFamily).filter(Boolean);
-  const adventurousFamilies = (comfortBreakers[chosen[0]] || []).map(genreFamily).filter(Boolean);
-  const baseGenres = [...new Set([
-    ...chosen.slice(0, 2).map(genre => catalogTerms[genre] || genre.toLowerCase()),
-    ...artistGenres.slice(0, 2).map(genre => genre.toLowerCase())
-  ])];
-  let discoveryGenres = baseGenres;
-  if (loop.distance === 'Crossover') {
-    discoveryGenres = [...new Set([...baseGenres.slice(0, 1), ...(relatedGenres[chosen[0]] || ['alternative', 'indie'])])];
+  if (!window.UnloopSpotify?.isConnected()) {
+    throw new Error("Conecta tu Spotify desde «Inicia sesión» para consultar recomendaciones en su catálogo.");
   }
-  if (loop.distance === 'Out of Comfort') {
-    discoveryGenres = [...new Set([...(comfortBreakers[chosen[0]] || ['alternative', 'world music']), ...artistGenres.slice(0, 1).map(genre => `alternative ${genre.toLowerCase()}`)])];
-  }
-  if (!discoveryGenres.length) discoveryGenres = ['alternative music'];
-
-  const mood = [...new Set(loop.moods.map(value => moodTerms[value]).filter(Boolean))].slice(0, 2);
-  const languages = [...new Set(loop.languages.map(value => languageTerms[value]).filter(Boolean))].slice(0, 2);
-  const suffix = [...mood, ...languages].join(' ');
-  const songSearchTerms = discoveryGenres.slice(0, 3).map(genre => [genre, suffix].filter(Boolean).join(' '));
-  const albumLanguage = [...new Set(loop.languages.map(value => languageTerms[value]).filter(Boolean))].slice(0, 2);
-  const albumSearchTerms = discoveryGenres.slice(0, 2).map(genre => [genre, ...albumLanguage].join(' '));
-  const catalogCountry = loop.languages.length === 1 && loop.languages[0] === 'Inglés' ? 'US' : 'ES';
-  const requestGroup = async (entity, terms) => (await Promise.all(terms.map(async term => {
-    try { return await searchCatalogEntity(term, entity, 25, catalogCountry); } catch { return []; }
-  }))).flat();
-  const [trackResults, albumResults] = await Promise.all([
-    requestGroup('song', songSearchTerms), requestGroup('album', albumSearchTerms)
-  ]);
-  const unique = (items, key, limit) => [...new Map(items.filter(item => item[key]).map(item => [item[key], item])).values()].slice(0, limit);
-  const allowedFamilies = new Set(loop.distance === 'Familiar Territory'
-    ? [...selectedFamilies, ...seedFamilies]
-    : loop.distance === 'Crossover'
-      ? [...selectedFamilies, ...seedFamilies, ...adjacentFamilies]
-      : adventurousFamilies);
-  const inChosenMusicWorld = item => {
-    const family = genreFamily(item.primaryGenreName || item.genreName);
-    return Boolean(family && allowedFamilies.has(family));
-  };
-  const relevance = item => {
-    const family = genreFamily(item.primaryGenreName || item.genreName);
-    if (family && selectedFamilies.includes(family)) return 3;
-    if (family && seedFamilies.includes(family)) return 2;
-    if (family && allowedFamilies.has(family)) return 1;
-    return 0;
-  };
-  const tracks = unique(trackResults.filter(item => item.trackName && item.artistName && item.trackViewUrl && inChosenMusicWorld(item))
-    .filter(item => !favorites.has(item.artistName.toLocaleLowerCase()))
-    .filter(item => !/karaoke|tribute|cover version/i.test(item.trackName))
-    .sort((a, b) => relevance(b) - relevance(a)), 'trackId', 12);
-  const albums = unique(albumResults.filter(item => item.collectionName && item.artistName && item.collectionViewUrl && inChosenMusicWorld(item))
-    .filter(item => !/\bsingle\b|work music|office|energetic|music for dogs|various artists|songs from and inspired by|karaoke|tribute/i.test(item.collectionName))
-    .filter(item => !/various artists|varios artistas|compilation/i.test(item.artistName))
-    .filter(item => !favorites.has(item.artistName.toLocaleLowerCase())), 'collectionId', 8);
-  const recommendedArtists = unique([
-    ...tracks.map(item => ({
-      artistName: item.artistName, artistId: item.artistId, artistLinkUrl: item.artistViewUrl,
-      artworkUrl100: item.artworkUrl100, primaryGenreName: item.primaryGenreName
-    })),
-    ...albums.map(item => ({
-      artistName: item.artistName, artistId: item.artistId, artistLinkUrl: item.artistViewUrl,
-      artworkUrl100: item.artworkUrl100, primaryGenreName: item.primaryGenreName
-    }))
-  ].filter(item => item.artistName && item.artistLinkUrl && inChosenMusicWorld(item))
-    .filter(item => !favorites.has(item.artistName.toLocaleLowerCase())), 'artistName', 8);
-  const picks = tracks.slice(0, 8).map(track => ({
-    artist: track.artistName, song: track.trackName, catalogUrl: track.trackViewUrl,
-    artwork: track.artworkUrl100?.replace('100x100', '600x600') || track.artworkUrl100 || '',
-    preview: track.previewUrl || ''
-  }));
-  const albumPicks = albums.map(album => ({
-    artist: album.artistName, title: album.collectionName, catalogUrl: album.collectionViewUrl,
-    artwork: album.artworkUrl100 || '',
-    detail: album.primaryGenreName || album.releaseDate?.slice(0, 4) || 'Álbum'
-  }));
-  const artistPicks = recommendedArtists.map(artist => ({
-    artist: artist.artistName, catalogUrl: artist.artistLinkUrl,
-    artwork: artist.artworkUrl100?.replace('100x100', '600x600') || artist.artworkUrl100 || '',
-    detail: artist.primaryGenreName || 'Artista para explorar'
-  }));
-  if (!picks.length && !albumPicks.length && !artistPicks.length) throw new Error('No encontramos recomendaciones para esta combinación. Prueba con otro artista o estilo.');
-  if (!picks.length) throw new Error('Ahora mismo no encontramos canciones para reproducir. Cambia alguna respuesta e inténtalo otra vez.');
-  return { picks, albums: albumPicks, artists: artistPicks, artistSeeds, discoveryGenres };
+  return window.UnloopSpotify.getSurveyRecommendations(loop);
 }
 
 function renderSongCards(picks) {
   return picks.map((pick, index) => `<article class="cover-card${index === 2 ? ' cover-card-featured' : ''}">
-    <a class="cover-link" href="${escapeHtml(pick.catalogUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${escapeHtml(pick.song)} de ${escapeHtml(pick.artist)} en Apple Music">
+    <a class="cover-link" href="${escapeHtml(pick.catalogUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${escapeHtml(pick.song)} de ${escapeHtml(pick.artist)} en Spotify">
       ${pick.artwork ? `<img src="${escapeHtml(pick.artwork)}" alt="Portada de ${escapeHtml(pick.song)}" loading="lazy">` : '<span class="cover-fallback">UN<br>LOOP</span>'}
-      <span class="cover-shade"></span><span class="cover-kind">CANCIÓN · 0${index + 1}</span>
+      <span class="cover-shade"></span><span class="cover-kind">SPOTIFY · 0${index + 1}</span>
       <span class="cover-copy"><strong>${escapeHtml(pick.song)}</strong><small>${escapeHtml(pick.artist)}</small></span>
     </a>
-    <button type="button" class="cover-play" data-preview-index="${index}" ${pick.preview ? '' : 'disabled'} aria-label="${pick.preview ? `Escuchar vista previa de ${escapeHtml(pick.song)}` : `Vista previa no disponible de ${escapeHtml(pick.song)}`}" title="${pick.preview ? 'Escuchar fragmento' : 'Vista previa no disponible'}">${pick.preview ? '▶' : '↗'}</button>
+    <button type="button" class="cover-play" data-preview-index="${index}" aria-label="Cargar ${escapeHtml(pick.song)} en el reproductor de Spotify" title="Cargar en Spotify">↗</button>
   </article>`).join('');
 }
 
@@ -290,25 +141,16 @@ function selectPreview(index, autoplay = true) {
   document.querySelector('#player-artist').textContent = pick.artist;
   document.querySelector('#player-link').href = pick.catalogUrl;
   const playButton = document.querySelector('#player-toggle');
-  if (!pick.preview) {
-    previewAudio.pause(); previewAudio.removeAttribute('src');
-    playButton.disabled = true; playButton.textContent = '—';
-    document.querySelector('#player-status').textContent = 'Sin fragmento · abre en Apple Music';
-    return;
-  }
-  playButton.disabled = false; playButton.textContent = '▶';
-  document.querySelector('#player-status').textContent = 'VISTA PREVIA · 30 S';
-  previewAudio.src = pick.preview; previewAudio.currentTime = 0;
-  if (autoplay) previewAudio.play().then(() => { playButton.textContent = 'Ⅱ'; }).catch(() => {});
+  previewAudio.pause(); previewAudio.removeAttribute('src');
+  playButton.disabled = false; playButton.textContent = '↗';
+  document.querySelector('#player-status').textContent = 'SPOTIFY · PULSA PLAY EN EL REPRODUCTOR';
+  const embed = document.querySelector('#spotify-embed');
+  if (embed && pick.id) embed.src = `https://open.spotify.com/embed/track/${encodeURIComponent(pick.id)}?utm_source=generator&theme=0`;
 }
 
 document.querySelector('#player-toggle').addEventListener('click', async () => {
   const pick = activePreviewPicks[activePreviewIndex];
-  if (!pick?.preview) return;
-  if (previewAudio.paused) {
-    try { await previewAudio.play(); document.querySelector('#player-toggle').textContent = 'Ⅱ'; }
-    catch { document.querySelector('#player-status').textContent = 'No se pudo reproducir el fragmento'; }
-  } else { previewAudio.pause(); document.querySelector('#player-toggle').textContent = '▶'; }
+  if (pick?.catalogUrl) window.open(pick.catalogUrl, '_blank', 'noopener,noreferrer');
 });
 document.querySelector('#player-prev').addEventListener('click', () => selectPreview(activePreviewIndex - 1));
 document.querySelector('#player-next').addEventListener('click', () => selectPreview(activePreviewIndex + 1));
@@ -330,22 +172,29 @@ async function showRecommendations() {
   const distance = document.querySelector('input[name="distance"]:checked')?.value || 'Familiar Territory';
   const selectedGenres = genres.length ? genres : ['Sorpresa'];
   const loop = { artists, genres: selectedGenres, languages, moods, distance, picks: [] };
+  if (!window.UnloopSpotify?.isConnected()) {
+    error.textContent = 'Para recomendarte música del catálogo de Spotify, conecta tu cuenta antes de terminar.';
+    document.querySelector('#sign-in-link').click();
+    return;
+  }
   const originalLabel = nextButton.innerHTML;
   nextButton.disabled = true;
   nextButton.textContent = 'BUSCANDO TU PRÓXIMO LOOP…';
+  document.querySelector('#loop-thinking').hidden = false;
   error.textContent = '';
   try {
     const catalog = await getCatalogRecommendations(loop);
     loop.picks = catalog.picks;
     loop.albums = catalog.albums;
     loop.recommendedArtists = catalog.artists;
-    loop.artistSeeds = catalog.artistSeeds.map(item => item.artistName);
+    loop.artistSeeds = (catalog.artistSeeds || []).map(item => item.artistName);
   } catch (cause) {
     error.textContent = cause.message || 'No hemos podido encontrar canciones ahora. Inténtalo otra vez.';
     return;
   } finally {
     nextButton.disabled = false;
     nextButton.innerHTML = originalLabel;
+    document.querySelector('#loop-thinking').hidden = true;
   }
   window.unloopPending = loop;
   const artistsText = artists.length ? escapeHtml(artists.join(', ')) : 'tus respuestas';
@@ -416,13 +265,15 @@ function playPathPick(index, autoplay = true) {
   });
   document.querySelector('#path-player-title').textContent = pick.song;
   document.querySelector('#path-player-artist').textContent = pick.artist;
+  document.querySelector('#path-player-link').href = pick.catalogUrl;
   document.querySelector('#path-player-progress').style.width = '0%';
   const button = document.querySelector('#path-player-toggle');
-  if (!pick.preview) {
-    pathAudio.pause(); pathAudio.removeAttribute('src'); button.disabled = true; button.textContent = '—';
-    document.querySelector('#path-player-status').textContent = 'Sin fragmento disponible'; return;
-  }
-  button.disabled = false; button.textContent = '▶'; pathAudio.src = pick.preview; pathAudio.currentTime = 0;
+  const embed = document.querySelector('#path-spotify-embed');
+  if (embed && pick.id) embed.src = `https://open.spotify.com/embed/track/${encodeURIComponent(pick.id)}?utm_source=generator&theme=0`;
+  pathAudio.pause(); pathAudio.removeAttribute('src'); button.disabled = false; button.textContent = '↗';
+  document.querySelector('#path-player-status').textContent = 'SPOTIFY · PULSA PLAY EN EL REPRODUCTOR';
+  if (!pick.preview) return;
+  pathAudio.src = pick.preview; pathAudio.currentTime = 0;
   if (autoplay) pathAudio.play().then(() => { button.textContent = 'Ⅱ'; }).catch(() => {});
 }
 function openPathQuiz(mode) {
@@ -433,6 +284,8 @@ function openPathQuiz(mode) {
   pathDialog.showModal();
 }
 document.querySelectorAll('[data-path-quiz]').forEach(button => button.addEventListener('click', () => openPathQuiz(button.dataset.pathQuiz)));
+const quickRoute = new URLSearchParams(location.search).get('express');
+if (['Familiar Territory', 'Crossover', 'Out of Comfort'].includes(quickRoute)) setTimeout(() => openPathQuiz(quickRoute), 80);
 document.querySelector('#path-quiz-close').addEventListener('click', () => { pathAudio.pause(); pathDialog.close(); });
 pathDialog.addEventListener('click', event => { if (event.target === pathDialog) { pathAudio.pause(); pathDialog.close(); } });
 pathForm.addEventListener('submit', async event => {
@@ -442,11 +295,16 @@ pathForm.addEventListener('submit', async event => {
   const mood = pathForm.querySelector('[name="path-mood"]:checked')?.value || 'Inspiración';
   const language = document.querySelector('#path-language').value;
   const loop = { artists: [], genres, languages: language === 'Cualquier idioma' ? [] : [language], moods: [mood], distance: pathMode, picks: [] };
+  if (!window.UnloopSpotify?.isConnected()) {
+    pathError.textContent = 'Conecta Spotify en «Inicia sesión» para consultar sus canciones y crear este loop.';
+    document.querySelector('#sign-in-link').click();
+    return;
+  }
   const submit = pathForm.querySelector('[type="submit"]'); submit.disabled = true; submit.textContent = 'BUSCANDO TU LOOP…'; pathError.textContent = '';
   try {
     const catalog = await getCatalogRecommendations(loop);
     loop.picks = catalog.picks; loop.albums = catalog.albums; loop.recommendedArtists = catalog.artists;
-    loop.artistSeeds = catalog.artistSeeds.map(item => item.artistName); window.unloopPending = loop;
+    loop.artistSeeds = (catalog.artistSeeds || []).map(item => item.artistName); window.unloopPending = loop;
     document.querySelector('#path-track-recommendations').innerHTML = renderSongCards(loop.picks);
     document.querySelector('#path-album-recommendations').innerHTML = loop.albums.length ? renderMiniCards(loop.albums, 'ÁLBUM') : '<p class="catalog-empty">Prueba otro sonido para encontrar álbumes.</p>';
     document.querySelector('#path-artist-recommendations').innerHTML = loop.recommendedArtists.length ? renderMiniCards(loop.recommendedArtists, 'ARTISTA') : '<p class="catalog-empty">Prueba otro sonido para encontrar artistas.</p>';
@@ -460,7 +318,10 @@ document.querySelector('#path-track-recommendations').addEventListener('click', 
 });
 document.querySelector('#path-player-toggle').addEventListener('click', async () => {
   const button = document.querySelector('#path-player-toggle');
-  if (!pathPicks[pathPickIndex]?.preview) return;
+  if (!pathPicks[pathPickIndex]?.preview) {
+    if (pathPicks[pathPickIndex]?.catalogUrl) window.open(pathPicks[pathPickIndex].catalogUrl, '_blank', 'noopener,noreferrer');
+    return;
+  }
   if (pathAudio.paused) { try { await pathAudio.play(); button.textContent = 'Ⅱ'; } catch { document.querySelector('#path-player-status').textContent = 'No se pudo reproducir'; } }
   else { pathAudio.pause(); button.textContent = '▶'; }
 });
@@ -521,6 +382,7 @@ document.querySelector('#sign-in-link').addEventListener('click', event => {
   loginMessage.textContent = '';
   loginDialog.showModal();
 });
+if (new URLSearchParams(location.search).get('login') === '1') setTimeout(() => loginDialog.showModal(), 80);
 document.querySelector('#login-close').addEventListener('click', () => loginDialog.close());
 loginDialog.addEventListener('click', event => {
   if (event.target === loginDialog) loginDialog.close();

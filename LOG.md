@@ -12,11 +12,15 @@ El registro de lo que has probado con la IA y de qué ha pasado.
 ## Secciones de la web
 - Scroll 01 · Inicio `#portada` · pregunta central, marca y llamada a explorar.
 - Scroll 02 · Encuesta `#encuesta` · preferencias y propuestas de descubrimiento.
-- Scroll 03 · Descubre `#descubre` · Familiar Territory, Crossover y Out of Comfort con encuestas express.
-- Scroll 04 · Estudio UNLOOP `#estudio` · selector visual interactivo de rutas musicales.
-- Scroll 05 · Cómo funciona `#metodo` · recorrido en tres momentos, de las respuestas al play.
-- Scroll 06 · Nosotros `#nosotros` · origen del proyecto y fotografías.
+- Scroll 03 · Descubre `#descubre` · resumen de las tres distancias con acceso a `descubre.html`.
+- Scroll 04 · Estudio `#estudio` · resumen de la mezcla; el espacio interactivo está en `estudio.html`.
+- Scroll 05 · Cómo funciona `#metodo` · tres pasos y acceso a `metodo.html`.
+- Scroll 06 · Nosotros `#nosotros` · introducción breve a `nosotros.html`.
 - Scroll 07 · Mi espacio `#account-panel` · loops, novedades y conciertos tras conectar Spotify.
+- Página Descubre · detalle de rutas, géneros con artistas y mapa interactivo.
+- Página Estudio · reordenación de playlists y paso a Mix en Spotify.
+- Página Novedades · lanzamientos y búsqueda de conciertos.
+- Páginas Cómo funciona y Sobre el proyecto · explicaciones ampliadas.
 - Pie · onda UNLOOP y vuelta al inicio.
 
 ## [18/11] · [Primera propuesta web]
@@ -139,3 +143,7 @@ Aprendido: [La fila de recomendaciones destaca la canción seleccionada y sincro
 ## [25/11] · [Lectura de portada en móvil]
 Criterio: [Mantener la pregunta de portada completa en cuatro líneas sin recorte en pantallas estrechas. ✅]
 Aprendido: [La tipografía necesita un tamaño fluido específico para móvil; una regla final en la hoja de estilos reduce el tamaño en ese ancho sin alterar la composición de escritorio.]
+
+## [09/12] · [Portada breve, páginas de detalle y Spotify]
+Criterio: [Conservar la pregunta y la encuesta en el primer recorrido; resumir los apartados de portada y abrir páginas propias desde el menú. Añadir auras rainbow, mapa navegable, información de géneros, novedades y un estudio de playlists. ✅ código actualizado; Spotify pendiente de Client ID]
+Aprendido: [Las páginas Descubre, Cómo funciona, Sobre el proyecto, Novedades y Estudio amplían el contenido sin alargar la portada. Las recomendaciones se consultan en Spotify y los reproductores se enlazan con Spotify; para generar resultados hace falta Client ID y autorización. El estudio reordena canciones y crea una playlist para seguir con Mix desde Spotify; las transiciones no se procesan en UNLOOP. Las fotos nuevas toman como referencia la luz naranja y el movimiento de las capturas.]

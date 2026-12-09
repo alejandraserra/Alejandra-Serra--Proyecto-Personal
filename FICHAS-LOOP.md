@@ -1,6 +1,6 @@
 # FICHAS DEL LOOP · UNLOOP
 
-UNLOOP es una sola página con secciones de scroll. Cada ficha resume el ciclo de trabajo de una sección. Alejandra decide el objetivo, el contenido y la dirección estética; Codex resuelve la implementación dentro de esos límites. Alejandra verifica si el resultado refleja lo que pidió y Codex comprueba el comportamiento y el despliegue. La decisión final sobre el diseño es de Alejandra.
+La portada de UNLOOP mantiene secciones de scroll breves; los apartados desarrollados tienen páginas propias. Cada ficha resume el ciclo de trabajo de una sección. Alejandra decide el objetivo, el contenido y la dirección estética; Codex resuelve la implementación dentro de esos límites. Alejandra verifica si el resultado refleja lo que pidió y Codex comprueba el comportamiento y el despliegue. La decisión final sobre el diseño es de Alejandra.
 
 ## Ficha 01 · Inicio
 
@@ -15,15 +15,15 @@ UNLOOP es una sola página con secciones de scroll. Cada ficha resume el ciclo d
 **Objetivo:** recoger preferencias y orientar un primer descubrimiento en el segundo scroll.
 
 - **Decide Alejandra:** las preguntas, opciones, idiomas y los tres niveles de descubrimiento.
-- **Decide Codex:** el orden de pasos, la validación y la búsqueda de canciones, álbumes y artistas según artistas favoritos, géneros, idioma, mood y distancia de descubrimiento. El resultado incluye portadas, enlaces al catálogo y vistas previas cuando están disponibles; Spotify queda como opción para guardar canciones.
-- **Verifican:** Alejandra confirma que las preguntas, recomendaciones y presentación tienen sentido; Codex comprueba la búsqueda del catálogo y el reproductor. Guardar en Spotify requiere la configuración de su Client ID.
+- **Decide Codex:** el orden de pasos, la validación y la búsqueda en el catálogo de Spotify según artistas, géneros, idioma, mood y distancia. El resultado incluye portadas, enlaces y reproductores incrustados.
+- **Verifican:** Alejandra confirma las preguntas y la presentación; Codex comprueba la búsqueda y el reproductor. Recomendaciones y guardado requieren Client ID y autorización.
 
 ## Ficha 03 · Descubre a tu manera
 
 **Objetivo:** explicar Familiar Territory, Crossover y Out of Comfort y ofrecer una encuesta breve para cada nivel.
 
 - **Decide Alejandra:** los nombres, el sentido de cada nivel, la paleta y que las preguntas sean amenas.
-- **Decide Codex:** las encuestas express, las consultas al catálogo, las portadas y reproducción de fragmentos disponibles.
+- **Decide Codex:** la página propia de Descubre, sus descripciones, mapa, información de géneros y consultas al catálogo de Spotify.
 - **Verifican:** Alejandra confirma que cada resultado encaja con el nivel; Codex comprueba envío, resultados y reproductor. Guardar en Spotify requiere Client ID.
 
 ## Ficha 04 · Estudio UNLOOP
@@ -31,16 +31,48 @@ UNLOOP es una sola página con secciones de scroll. Cada ficha resume el ciclo d
 **Objetivo:** invitar a elegir visualmente una ruta y abrir la encuesta correspondiente.
 
 - **Decide Alejandra:** la referencia de cartas apiladas, los tres niveles y la identidad negra con acentos de onda.
-- **Decide Codex:** la composición superpuesta, el cambio de carta activa, la descripción de cada ruta y la conexión a su mini encuesta.
-- **Verifican:** Alejandra confirma que el conjunto pertenece a UNLOOP; Codex comprueba selección, adaptación móvil y apertura de la encuesta correcta.
+- **Decide Codex:** la página propia de Estudio, sus platos y controles visuales, ordenación de canciones y creación de una playlist privada en Spotify.
+- **Verifican:** Alejandra confirma el aspecto y el juego; Codex comprueba selección, reordenación, guardado y adaptación móvil. Las transiciones de audio se terminan dentro de Spotify.
 
 ## Ficha 05 · Cómo funciona
 
 **Objetivo:** explicar de forma rápida cómo UNLOOP transforma gustos en nuevos descubrimientos.
 
 - **Decide Alejandra:** el tono sencillo, la prioridad del descubrimiento y la conexión opcional con Spotify.
-- **Decide Codex:** resumir la experiencia en tres pasos y enlazar sus explicaciones con las funciones reales.
+- **Decide Codex:** desarrollar los tres pasos en una página propia y enlazarlos con el flujo real de encuesta, catálogo y playlist.
 - **Verifican:** Alejandra revisa que la explicación sea clara; Codex contrasta el texto con el flujo de respuestas, catálogo y reproducción.
+
+## Ficha 09 · Descubre
+
+**Objetivo:** explicar las rutas musicales y ayudar a navegar por el proyecto.
+
+- **Decide Alejandra:** tres niveles distintos, los estilos y el uso de la paleta de la onda.
+- **Decide Codex:** auras animadas, respuestas desplegables, artistas de referencia, encuestas express y mapa con destinos enlazados.
+- **Verifican:** Alejandra revisa las explicaciones y el tono visual; Codex comprueba que las rutas, géneros y enlaces sean interactivos.
+
+## Ficha 10 · Sobre el proyecto
+
+**Objetivo:** ampliar el origen y los datos de UNLOOP con imágenes cercanas a las referencias de luz, movimiento y vinilo.
+
+- **Decide Alejandra:** la pregunta de investigación, la historia personal y las imágenes de inspiración.
+- **Decide Codex:** el recorrido editorial, las fotografías adaptables y los datos asociados.
+- **Verifican:** Alejandra confirma la historia y las imágenes; Codex comprueba carga, enlaces y diseño en pantalla estrecha.
+
+## Ficha 11 · Novedades
+
+**Objetivo:** ver lanzamientos y buscar conciertos de los artistas guardados en loops.
+
+- **Decide Alejandra:** dar un espacio visible a novedades relacionadas con sus artistas.
+- **Decide Codex:** consultar lanzamientos con Spotify y preparar la búsqueda de eventos por ciudad.
+- **Verifican:** Alejandra confirma que la información es útil; Codex comprueba API y estados vacíos. Los conciertos requieren una clave de Ticketmaster.
+
+## Ficha 12 · Acceso y servicios
+
+**Objetivo:** conectar Spotify y dejar listos accesos Google/Apple de forma segura.
+
+- **Decide Alejandra:** los métodos de acceso que quiere mostrar para su demo.
+- **Decide Codex:** OAuth PKCE para Spotify y la integración de Supabase para Google/Apple; los secretos se guardan en los servicios, no en GitHub.
+- **Verifican:** Alejandra prueba con sus cuentas; Codex revisa URL de retorno, permisos y claves. Faltan credenciales antes de poder completar la autenticación real.
 
 ## Ficha 06 · Nosotros
 
