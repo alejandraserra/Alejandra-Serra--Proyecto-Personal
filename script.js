@@ -346,29 +346,13 @@ studioCards.forEach(card => card.addEventListener('click', () => {
   document.querySelector('#studio-description').textContent = studioDescriptions[studioMode];
   applyLanguage();
 }));
-document.querySelector('#studio-open-path').addEventListener('click', () => openPathQuiz(studioMode));
+document.querySelector('#studio-open-path')?.addEventListener('click', () => openPathQuiz(studioMode));
 
 // Navegación global y scroll 03 · Despliegue exclusivo de niveles
-const menuButton = document.querySelector('#menu-button');
-const menuPanel = document.querySelector('#menu-panel');
 const pathCards = [...document.querySelectorAll('.path-card')];
 pathCards.forEach(card => card.addEventListener('toggle', () => {
   if (card.open) pathCards.forEach(other => { if (other !== card) other.open = false; });
 }));
-menuButton.addEventListener('click', () => {
-  const open = menuPanel.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded', String(open));
-  document.body.classList.toggle('menu-open', open);
-  menuButton.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-});
-function closeMenu() {
-  menuPanel.classList.remove('open'); menuButton.setAttribute('aria-expanded', 'false');
-  document.body.classList.remove('menu-open');
-  menuButton.setAttribute('aria-label', 'Abrir menú');
-}
-document.querySelector('#menu-close').addEventListener('click', closeMenu);
-menuPanel.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
 
 // Acceso y entrada al espacio personal
 const loginDialog = document.querySelector('#login-dialog');

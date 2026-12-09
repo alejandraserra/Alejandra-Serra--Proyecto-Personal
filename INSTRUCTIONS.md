@@ -171,6 +171,7 @@ SERÁ BUENO SI:
 - [Encuesta y reproductores trabajan con Spotify; los loops guardados sirven de base para noticias y conciertos cuando sus claves estén configuradas.]
 - [El estudio permite seleccionar y reordenar una playlist, guardarla en Spotify y continuar en la función Mix de Spotify.]
 - [La estética conserva negro, blanco y la paleta de la onda; LOG, SOUL, CONTEXT y fichas mantienen estructura y cambios breves.]
+- [La portada queda reducida a inicio y encuesta con accesos breves; el menú de tres rayas abre un panel en columnas y la barra inferior enlaza con las páginas desarrolladas.]
 
 NO SIRVE SI:
 - [Se presenta una conexión como funcional antes de añadir Client ID o credenciales de los proveedores.]

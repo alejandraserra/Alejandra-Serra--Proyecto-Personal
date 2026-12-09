@@ -60,3 +60,6 @@ La encuesta principal avanza con Enter. Las encuestas express muestran resultado
 
 ## Actualización · Resultado de la encuesta (25/11/2026)
 Al terminar las preguntas, UNLOOP busca canciones, álbumes y artistas del catálogo Spotify usando los artistas favoritos, géneros, idioma, mood y nivel de descubrimiento. Muestra portadas y reproductores incrustados de Spotify; para generar el resultado hay que conectar una cuenta autorizada.
+
+## Actualización · Menú y recorrido corto (09/12/2026)
+La portada se centra en la pregunta, la encuesta y accesos breves a páginas separadas. El menú hamburguesa organiza los destinos en columnas y la barra inferior facilita saltar entre encuesta, Descubre, Novedades y Estudio. Spotify, Google y Apple vuelven a UNLOOP tras autorizarse cuando estén configuradas sus credenciales. Apple ID autentica la cuenta; Apple Music requiere una conexión musical distinta con MusicKit.

@@ -97,3 +97,11 @@ La portada de UNLOOP mantiene secciones de scroll breves; los apartados desarrol
 - **Decide Alejandra:** mantener el logo proporcionado, la onda de portada y el tono visual del pie.
 - **Decide Codex:** el tamaño adaptable del logo, la animación de la onda y la distribución de los enlaces.
 - **Verifican:** Alejandra confirma que el cierre pertenece a la identidad de UNLOOP; Codex comprueba la transparencia del logo, la animación y el destino de «Volver arriba».
+
+## Ficha 13 · Menú y accesos rápidos
+
+**Objetivo:** mantener la portada concisa y que cualquier persona pueda llegar fácilmente a cada apartado.
+
+- **Decide Alejandra:** conservar las tres barras, el estilo de las referencias y el acceso inferior entre páginas.
+- **Decide Codex:** organizar el panel en columnas, separar los destinos en páginas y hacer que el menú abra y cierre con un único control.
+- **Verifican:** Alejandra revisa que el recorrido y las etiquetas sean claros; Codex comprueba apertura, cierre, enlaces y barra inferior en la web publicada.
