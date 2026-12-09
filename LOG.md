@@ -151,3 +151,7 @@ Aprendido: [Las páginas Descubre, Cómo funciona, Sobre el proyecto, Novedades 
 ## [09/12] · [Menú navegable y portada concisa]
 Criterio: [Mantener la portada centrada en la pregunta y la encuesta; abrir las páginas desarrolladas desde el menú hamburguesa y facilitar el acceso desde una barra inferior. ✅]
 Aprendido: [El menú ahora usa un único control para abrir/cerrar y organiza sus destinos en columnas con descripciones. La portada conserva solo inicio y encuesta; los detalles están en páginas separadas. La barra inferior permite saltar a encuesta, Descubre, Novedades y Estudio. La conexión de Spotify y los accesos Google/Apple siguen pendientes de sus credenciales externas; Apple ID es autenticación, Apple Music requiere una integración musical aparte.]
+
+## [09/12] · [Navegación bajo la cabecera]
+Criterio: [Mover Inicio, Encuesta, Descubre, Novedades y Mezcla bajo la cabecera, junto al idioma, el acceso y el botón de tres barras. ✅]
+Aprendido: [La barra de accesos queda fija bajo la cabecera en escritorio y móvil; al abrir el menú de columnas se oculta para evitar que se solape con el panel.]

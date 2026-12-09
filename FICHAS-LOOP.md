@@ -102,6 +102,6 @@ La portada de UNLOOP mantiene secciones de scroll breves; los apartados desarrol
 
 **Objetivo:** mantener la portada concisa y que cualquier persona pueda llegar fácilmente a cada apartado.
 
-- **Decide Alejandra:** conservar las tres barras, el estilo de las referencias y el acceso inferior entre páginas.
+- **Decide Alejandra:** conservar las tres barras, el estilo de las referencias y los accesos a páginas bajo la cabecera.
 - **Decide Codex:** organizar el panel en columnas, separar los destinos en páginas y hacer que el menú abra y cierre con un único control.
-- **Verifican:** Alejandra revisa que el recorrido y las etiquetas sean claros; Codex comprueba apertura, cierre, enlaces y barra inferior en la web publicada.
+- **Verifican:** Alejandra revisa que el recorrido y las etiquetas sean claros; Codex comprueba apertura, cierre, enlaces y barra superior en la web publicada.

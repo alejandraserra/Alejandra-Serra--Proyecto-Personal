@@ -42,4 +42,4 @@ La interfaz incluye selector de idioma español/inglés y la encuesta principal 
 
 Las canciones se muestran como portadas en arco y se enlazan con Spotify. Las páginas «Descubre», «Cómo funciona», «Sobre el proyecto», «Novedades» y «Estudio UNLOOP» amplían la información que la portada solo resume. El estudio reordena pistas y crea una playlist para llevarla a Mix en Spotify; no mezcla ni modifica el audio dentro de UNLOOP.
 
-La portada deja solo el inicio y la encuesta. El menú hamburguesa abre destinos en columnas y hay una barra fija inferior para navegar. El acceso con Apple ID es para la cuenta; conectar Apple Music al catálogo requiere una integración MusicKit y una credencial de desarrollador aparte.
+La portada deja solo el inicio y la encuesta. El menú hamburguesa abre destinos en columnas y hay una barra fija bajo la cabecera para navegar. El acceso con Apple ID es para la cuenta; conectar Apple Music al catálogo requiere una integración MusicKit y una credencial de desarrollador aparte.
