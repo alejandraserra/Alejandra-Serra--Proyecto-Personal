@@ -4,19 +4,20 @@ Es el mapa de tu proyecto, no su documentación: lo mínimo para que alguien que
 no te conoce (persona o IA) entienda qué haces, con qué y qué está decidido.
 -->
 
-# CONTEXT · UNLOOP
-Última actualización: 09/12/2026
+# CONTEXT · UNLOOP- TONA
+Última actualización: 12/12/2026
 
 ## La pregunta
 ¿POR QUÉ TENIENDO ACCESO A TANTA DIVERSIDAD MUSICAL, SEGUIMOS ESCUCHANDO LO QUE YA CONOCEMOS?
 
 ## Los datos
-- Fuente 1: mi historial personal de Spotify (2018–2026): 1.873 horas de escucha, 53.385 reproducciones, 7.466 canciones, 2.249 artistas y 5.078 álbumes.
-- Fuente 2: encuesta de cinco preguntas integrada en la web, que recoge artistas, estilos, idiomas, moods y distancia de descubrimiento. No hay un registro centralizado de respuestas.
-- Las recomendaciones del catálogo Spotify requieren que la persona conecte la cuenta y autorice la app; la portada y encuesta siguen siendo públicas.
-- Las preferencias de encuestas guardadas se mantienen en el navegador; UNLOOP no analiza el historial de escucha ni las canciones del usuario en Spotify.
-- El inicio por correo y Google/Apple/Instagram requiere proyecto y credenciales de Supabase; Spotify requiere Client ID.
-- Spotify necesita su Client ID público en `config.js`; Google y Apple requieren proveedores configurados en Supabase. Conciertos necesita su clave de Ticketmaster.
+- El historial personal de Spotify de Alejandra se utiliza como contexto del proyecto. Cada recomendación parte del perfil de la persona que inicia sesión.
+- La encuesta guarda artistas y canciones de referencia, géneros, idiomas, moods y distancia de descubrimiento. También se guarda qué propuestas ha marcado la persona como conocidas.
+- Las respuestas se almacenan por ID de cuenta en un registro privado. El Excel general exporta los usuarios y sus preferencias en hojas relacionadas. Utilizar una base de datos como registro operativo permite recuperar y actualizar el perfil en cada inicio de sesión.
+- Conectar un servicio musical es opcional. La encuesta aporta los datos para generar el primer resultado.
+
+## Qué significa una recomendación relevante
+Una referencia concreta pesa más que un género amplio. Cada propuesta explica qué punto de contacto tiene con los gustos de la persona. «Cerca» prioriza coincidencias de sonido, estilo o idioma. «Cruce» conserva alguna afinidad y cambia otras. «Fuera del bucle» se aleja más y conserva una conexión que se pueda explicar. Si el catálogo ofrece pocas coincidencias, la lista se acorta y se pide una referencia adicional.
 
 ## El tono
 Cercano, curioso y dinámico, sin juzgar los gustos musicales.

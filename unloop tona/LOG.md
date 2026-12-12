@@ -7,9 +7,14 @@ El registro de lo que has probado con la IA y de qué ha pasado.
 - Lo puede generar / actualizar la IA: revisa lo que escribe.
 -->
 
-# LOG · [UNLOOP]
+# LOG · UNLOOP- TONA
 
-## Secciones de la web
+## 12/12/2026 · Encuesta, cuenta y Excel
+
+- Se documentó el recorrido de primera visita y de regreso, el guardado por cuenta, el Excel administrativo y el criterio para generar listas diferentes según las respuestas.
+- Se modificaron las copias de los documentos de UNLOOP- TONA. La implementación queda pendiente.
+
+## Secciones de la web de origen
 - Scroll 01 · Inicio `#portada` · pregunta central, marca y llamada a explorar.
 - Scroll 02 · Encuesta `#encuesta` · preferencias y propuestas de descubrimiento.
 - Scroll 03 · Descubre `#descubre` · resumen de las tres distancias con acceso a `descubre.html`.

@@ -7,7 +7,19 @@ La mitad sale de tu CONTEXT.md (tono, decisiones, lo que falta, hipótesis).
 Copia el bloque una vez por petición. Se va ajustando.
 -->
 
-# INSTRUCTIONS · [UNLOOP]
+# INSTRUCTIONS · UNLOOP- TONA
+
+## 12/12/2026 · Encuesta, recomendaciones y Excel por cuenta
+
+**Quiero** que la web recuerde los gustos de cada persona y le recomiende canciones y artistas nuevos cada vez que vuelva.
+
+- La encuesta presenta cinco bloques cortos. Pregunta por artistas o canciones de referencia, géneros, idiomas, mood y distancia. Permite saltar lo que la persona todavía no tiene claro y pide al menos una referencia concreta o un género.
+- La primera vez, tras iniciar sesión, se abre la encuesta. En visitas posteriores, se recupera el perfil de esa cuenta y se muestra una lista de canciones y otra de artistas. Editar respuestas actualiza ambas.
+- El cálculo parte de un catálogo con pistas, artistas, etiquetas y enlaces de escucha. Pondera primero referencias concretas, luego géneros, idioma y mood. La distancia de descubrimiento ajusta cuánto se alejan los resultados.
+- Se excluyen pistas declaradas o marcadas como conocidas, y artistas conocidos de la lista de artistas. La deduplicación usa los identificadores del catálogo o, en su ausencia, los nombres normalizados. Cada resultado explica por qué aparece.
+- El Excel administrativo incluye una hoja de Usuarios (ID, nombre y correo), otra de Encuestas (ID y respuestas) y otra de Descubrimiento (ID y marcas de contenido conocido). La web recupera el perfil de una base de datos privada con esos mismos datos. La descarga general requiere permisos de administración.
+- Se comprueba con dos cuentas de gustos distintos que las listas cambian, nunca se mezclan respuestas, y que cerrar sesión y volver a entrar recupera las preferencias. También se comprueba que una cuenta normal no pueda descargar el Excel general.
+- La implementación queda pendiente. El alcance de este cambio son las copias de documentos en `unloop tona/`.
 
 ## [4/11] · [Diseño de la encuesta musical]
 

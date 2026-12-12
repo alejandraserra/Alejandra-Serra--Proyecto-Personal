@@ -1,4 +1,4 @@
-# FICHAS DEL LOOP · UNLOOP
+# FICHAS DEL LOOP · UNLOOP- TONA
 
 La portada de UNLOOP mantiene secciones de scroll breves; los apartados desarrollados tienen páginas propias. Cada ficha resume el ciclo de trabajo de una sección. Alejandra decide el objetivo, el contenido y la dirección estética; Codex resuelve la implementación dentro de esos límites. Alejandra verifica si el resultado refleja lo que pidió y Codex comprueba el comportamiento y el despliegue. La decisión final sobre el diseño es de Alejandra.
 
@@ -10,13 +10,20 @@ La portada de UNLOOP mantiene secciones de scroll breves; los apartados desarrol
 - **Decide Codex:** los tamaños y espacios de la portada, y el enlace del botón azul al segundo scroll.
 - **Verifican:** Alejandra valida frase y aspecto; Codex comprueba que el botón lleve a la encuesta y que la onda no se cruce con el contenido.
 
-## Ficha 02 · Encuesta
+## Ficha 02 · Encuesta y descubrimiento por cuenta
 
-**Objetivo:** recoger preferencias y orientar un primer descubrimiento en el segundo scroll.
+**Objetivo.** Obtener señales musicales concretas con pocas preguntas y conservarlas entre visitas.
 
-- **Decide Alejandra:** las preguntas, opciones, idiomas y los tres niveles de descubrimiento.
-- **Decide Codex:** el orden de pasos, la validación y la búsqueda en el catálogo de Spotify según artistas, géneros, idioma, mood y distancia. El resultado incluye portadas, enlaces y reproductores incrustados.
-- **Verifican:** Alejandra confirma las preguntas y la presentación; Codex comprueba la búsqueda y el reproductor. Recomendaciones y guardado requieren Client ID y autorización.
+- **Decide Alejandra** qué preguntas son imprescindibles, cómo se nombran las distancias y qué ejemplos ayudan a responder.
+- **Implementación prevista.** Tras iniciar sesión, se consulta el perfil. Si está vacío, se abre la encuesta. Si existe, se muestran listas personalizadas de canciones y artistas. Las dos listas explican el motivo de cada recomendación. Marcar una propuesta como conocida actualiza las siguientes listas.
+- **Prueba.** Dos perfiles con referencias distintas generan recomendaciones distintas. Al cambiar una respuesta cambia el resultado. Volver a iniciar sesión recupera el perfil. El recorrido está disponible sin conectar Spotify.
+
+## Ficha · Excel general
+
+**Objetivo.** Poder consultar en un único archivo qué información musical se ha recogido de cada cuenta.
+
+- **Contenido.** Usuarios, Encuestas y Descubrimiento en hojas relacionadas por ID. Las preferencias se guardan en privado en cada guardado de encuesta y el Excel se genera con los datos actuales cuando lo descarga administración.
+- **Prueba.** Verificar que cada fila de respuestas corresponde a su ID, que los datos de una cuenta no se sirven a otra y que el Excel general se entrega únicamente a una cuenta administradora.
 
 ## Ficha 03 · Descubre a tu manera
 
