@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Descubre artistas a partir de lo que ya escuchas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=TikTok+Sans:wght@400;500;600;700&display=swap">
+<title>UNLOOP — Break the listening loop</title>
+<style>
+:root{color-scheme:dark;--bg:#151515;--ink:#fafafa;--dim:#b8b8b8;--line:#3c3c3c;--lime:#d8f393;--gutter:clamp(16px,4vw,64px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}a{color:inherit;text-decoration:none}button,select{font:inherit;color:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:4px}h1,h2,h3,p{margin:0}h1,h2,.wordmark{font-size:clamp(1.55rem,3vw,2.25rem);white-space:nowrap;letter-spacing:-.06em}nav{display:flex;gap:clamp(14px,3vw,40px);font-size:.95rem;color:var(--dim)}nav a:hover,footer a:hover{color:var(--lime)}.tag,.label{font-size:.82rem;font-weight:650;text-transform:uppercase;letter-spacing:.065em;color:var(--dim)}
+.hero{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:clamp(20px,5vw,76px);margin:clamp(20px,4vw,48px) var(--gutter) 0;padding:clamp(24px,4vw,56px);background:#242424;border-radius:20px}
+.hero .tag{color:var(--lime)}.hero h1{font-size:clamp(2.6rem,6.1vw,6.15rem);margin:14px 0;max-width:13ch}.hero p:not(.tag){max-width:44ch;color:var(--dim);font-size:1.05rem}
+.hero .sleeve{width:100%;max-width:365px;aspect-ratio:1.1;justify-self:end;display:grid;place-items:center;background:#b9bca6;border-radius:13px}
+.record{width:72%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#262a23 0 2px,#2c3129 3px 4px);box-shadow:0 10px 24px #12151030}
+.record::before{content:"";width:37%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#30352c 0 16%,var(--lime) 17% 100%)}
+.action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:1px solid transparent;border-radius:99px;background:var(--lime);color:#171a10;font-weight:750;width:max-content}.action:hover{background:#e2ffac}.hero .action{margin-top:24px}
+.shelf{margin:clamp(28px,5vw,64px) var(--gutter) 0}.shelf-heading{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin-bottom:18px}.shelf h2{font-size:clamp(1.7rem,3.8vw,3rem)}.shelf-heading a{color:var(--dim);font-size:.95rem}.shelf-heading a:hover{color:var(--lime)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.5vw,28px)}.card{display:block;min-width:0}.card:hover h3{color:var(--lime)}.cover{aspect-ratio:1.25;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:12px;background:var(--cover);isolation:isolate}.cover::before{content:"";width:58%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,var(--groove) 0 3px,transparent 4px 6px);transform:translate(24%,9%)}.cover::after{content:"";position:absolute;inset:auto 0 0;height:74%;background:var(--groove);opacity:.62;clip-path:polygon(0 100%,46% 12%,100% 100%)}.card h3{margin-top:10px;overflow-wrap:anywhere;font-size:1.05rem}.card p{color:var(--dim);font-size:.9rem}.card:nth-child(1){--cover:#9e7563;--groove:#614942}.card:nth-child(2){--cover:#667d89;--groove:#3b4e56}.card:nth-child(3){--cover:#a79c70;--groove:#686044}.card:nth-child(4){--cover:#8e7c91;--groove:#584c60}
+.section{padding:clamp(56px,8vw,104px) var(--gutter)}.intro{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:12px 0 30px}.intro p{max-width:42ch;color:var(--dim)}h2{font-size:clamp(2rem,4.5vw,4.2rem)}.explorer{border:1px solid var(--line);background:#1e1e1e;border-radius:16px;overflow:hidden}.controls{display:flex;align-items:end;justify-content:space-between;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}.controls label{display:grid;gap:5px}select,.modes button{min-height:44px;background:#262626;border:1px solid #636363;border-radius:4px;padding:8px 12px}.modes{display:flex;gap:6px;flex-wrap:wrap}.modes button[aria-pressed=true]{background:var(--lime);border-color:var(--lime);color:#171a10}.map-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.map{position:relative;min-height:440px;overflow:hidden;background:radial-gradient(ellipse at 50% 49%,#33392b,#1e1e1e 72%)}.map canvas{width:100%;height:100%;position:absolute;inset:0}.pin{position:absolute;transform:translate(-50%,-50%);border:1px solid #68705f;background:#262923;border-radius:99px;padding:6px 12px;min-height:44px;white-space:nowrap;font-size:.86rem}.pin[aria-pressed=true]{border-color:var(--lime);background:var(--lime);color:#171a10}.pin.seed{pointer-events:none;border-color:#a3af89;background:#30382a;font-weight:750}.details{padding:clamp(22px,4vw,48px);border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;min-height:320px}.details h3{font-size:clamp(2rem,4vw,4.2rem);line-height:1;letter-spacing:-.06em;margin:.2em 0}.details p:not(.label){color:var(--dim);margin:12px 0 22px}.listen{display:inline-flex;width:fit-content;border-bottom:1px solid var(--lime);padding:6px 0}.listen:hover{color:var(--lime)}.project{background:#1d1d1d;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,6vw,90px)}.project h2{margin-top:12px}.project p:not(.label){max-width:52ch;margin-bottom:16px;color:var(--dim)}details{border-block:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700;min-height:36px}footer{border-block:1px solid var(--line);font-size:.85rem;color:var(--dim);flex-wrap:wrap}.skip{position:absolute;left:1rem;top:-100px;z-index:5;background:var(--ink);color:var(--bg);padding:.5rem}.skip:focus{top:1rem}
+@media(max-width:720px){header{flex-wrap:wrap;gap:12px}.hero{grid-template-columns:1fr}.sleeve{justify-self:start;max-width:220px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{display:grid}.map-layout,.project{grid-template-columns:1fr}.map{min-height:330px}.details{min-height:260px;border-left:0;border-top:1px solid var(--line)}.pin{padding:5px 8px;font-size:.8rem}.section{scroll-margin-top:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+[hidden]{display:none!important}.profile{border:1px solid var(--line);padding:clamp(20px,4vw,40px);margin-bottom:20px;max-width:760px;background:#222}.profile h3{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.04em;margin-bottom:8px}.profile fieldset{margin:22px 0;padding:0;border:0}.profile legend{font-weight:700;margin-bottom:8px}.choices{display:flex;flex-wrap:wrap;gap:8px}.choice{display:flex;align-items:center;gap:7px;min-height:44px;padding:8px 13px;border:1px solid #636363;border-radius:4px;cursor:pointer}.choice:has(input:checked){background:#30382a;border-color:#a3af89}.choice input{accent-color:var(--lime)}.profile textarea{display:block;width:100%;margin:8px 0 16px;min-height:70px;padding:8px;color:inherit;background:#262626;border:1px solid #636363;border-radius:4px;font:inherit}.profile .help,.status,.counter{color:var(--dim);font-size:.875rem}.status:empty{display:none}.status{margin-top:8px}.results-bar,.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 22px;border-bottom:1px solid var(--line)}.pager{justify-content:center;border-bottom:0;border-top:1px solid var(--line)}.secondary{background:transparent;color:inherit;border:1px solid #68705f;border-radius:4px;padding:8px 12px;min-height:44px}.secondary:disabled{opacity:.42;cursor:default}.details .links{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}.empty{padding:30px 22px}.pin{white-space:normal;max-width:45%;line-height:1.13}.provider-copy{margin-top:12px}
+
+.account-fields{display:grid;gap:12px;margin:18px 0}.account-fields label{display:grid;gap:5px}.account-fields input{width:100%;min-height:44px;background:#262626;color:inherit;border:1px solid #636363;border-radius:4px;padding:8px 12px;font:inherit}.account-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.account-actions a{display:inline-flex;align-items:center}.account-form{border-radius:16px}.account-form .modes{margin:12px 0 0}.account-email{overflow-wrap:anywhere;color:var(--dim);margin-bottom:12px}
+
+.music-import{margin-top:22px;border-bottom:0}.music-import>p{margin:8px 0;color:var(--dim)}.music-import select{width:100%}.music-import input[type=file]{max-width:100%;margin-top:5px}.music-source{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0}.music-source+.music-source{border-top:1px solid var(--line)}
+
+.survey-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}.profile fieldset>p{margin:0 0 8px}.survey-fields label{font-size:.93rem}.survey-fields input{width:100%;min-height:44px;background:#262626;color:inherit;border:1px solid #636363;border-radius:4px;padding:8px 12px;font:inherit}.survey-fields input:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+
+:root{--bg:#000;--ink:#fff;--dim:#c5c2c2;--line:#454242;--lime:#ff0eb8;--pink:#ff0eb8;--orange:#ff7d00;--yellow:#eec800;--violet:#a43bf1;--blue:#2037dc}
+body{font-family:"TikTok Sans",system-ui,sans-serif} h1,h2,.wordmark{font-family:"Archivo Black","Arial Black",system-ui,sans-serif;font-weight:400;letter-spacing:-.05em}
+header{position:relative;z-index:2;width:min(1100px,calc(100% - 2*var(--gutter)));margin:20px auto 0;padding:10px 13px 10px 18px;border:1px solid var(--line);border-radius:35px;background:#1f1d1d;justify-content:space-between}header nav{align-items:center;flex-wrap:wrap}header a{font-size:1rem}.wordmark{display:flex;gap:10px;align-items:center;font-size:1.24rem}.wordmark img{display:block;width:clamp(56px,6vw,72px);height:auto}
+#account-nav{background:#fff;color:#161414;border-radius:99px;padding:8px 14px}.hero{margin:0;min-height:clamp(470px,70vh,760px);display:flex;justify-content:center;align-items:center;overflow:hidden;position:relative;padding:clamp(54px,9vw,116px) var(--gutter) clamp(110px,16vw,205px);text-align:center;background:#000;border-radius:0}.hero h1{max-width:11ch;margin:14px auto 18px;font-size:clamp(2.9rem,8.4vw,8rem);line-height:.98}.hero p:not(.tag){margin-inline:auto}.hero .tag{color:#fff}.action{background:var(--pink);color:#090006}.action:hover{background:#ff80d9}.hero-wave{display:block;width:100%;height:124px;position:absolute;bottom:10px;left:0;pointer-events:none}
+.section{padding-top:clamp(48px,6vw,90px);padding-bottom:clamp(48px,6vw,90px)}.map{background:radial-gradient(ellipse at 50% 50%,#2d1637,#17121a 75%)}.pin.seed,.choice:has(input:checked){background:#3d1835;border-color:var(--pink)}.modes button[aria-pressed=true],.pin[aria-pressed=true]{color:#080005}.project{background:#1f1d1d}.explorer,.profile{background:#1f1d1d}.profile{border-radius:18px}.hero .action{margin-top:25px}.shelf{border-top:1px solid #302f2f;padding-top:28px}.card:nth-child(1){--cover:#2037dc;--groove:#0f1759}.card:nth-child(2){--cover:#ff7d00;--groove:#661d06}.card:nth-child(3){--cover:#a43bf1;--groove:#411467}.card:nth-child(4){--cover:#eec800;--groove:#695708}.preview-notice{color:var(--dim);margin:0 0 18px;max-width:64ch}.survey-progress{display:flex;align-items:center;gap:14px;margin-top:20px}.survey-progress progress{max-width:160px;accent-color:var(--pink)}.survey-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.survey-actions button:disabled{opacity:.45;cursor:default}.recommendation-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 20px;gap:9px;border-bottom:1px solid var(--line)}.recommendation-list button{min-width:0;text-align:left;overflow-wrap:anywhere}.recommendation-list button[aria-pressed=true]{border-color:var(--pink);background:#3d1835}.recommendation-list small{display:block;color:var(--dim)}.why{border-left:2px solid var(--pink);padding-left:12px}.intro p{max-width:36ch}
+@media(max-width:640px){header{justify-content:center;gap:8px 12px;border-radius:22px}header nav{justify-content:center;gap:8px 14px}header nav a{font-size:.9rem}.hero-wave{height:92px}.recommendation-list{grid-template-columns:1fr}.hero{min-height:490px}}
+</style>
+</head>
+<body id="inicio">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header><a href="#inicio" class="wordmark" aria-label="UNLOOP, inicio"><img src="unloop-logo.png" width="240" height="230" alt="UNLOOP"></a><nav aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#mapa">Explorar</a><a href="#proyecto">El proyecto</a></nav></header>
+<main id="contenido">
+<section class="hero" aria-labelledby="title"><div><p class="tag">Break the listening loop</p><h1 id="title">Sal de tu bucle musical.</h1><p>Parte de lo que ya escuchas y descubre canciones y artistas que te lleven a otro sitio.</p><a class="action" href="#mapa">Encuentra tu próximo loop</a></div><canvas id="hero-wave" class="hero-wave" aria-hidden="true"></canvas></section>
+<section class="shelf" aria-labelledby="shelf-title"><div class="shelf-heading"><h2 id="shelf-title">Escuchas para empezar</h2><a href="#mapa">Explorar el mapa</a></div><div class="cards" id="cards"></div></section>
+<section class="section" id="mapa" aria-labelledby="map-title">
+<p class="label">Descubrimiento musical</p><div class="intro"><h2 id="map-title">Tu mapa musical.</h2><p>Tus gustos marcan el centro. Tú decides cuánto quieres alejarte.</p></div>
+<p class="preview-notice">Vista pública para probar la encuesta y el mapa. Tus respuestas se guardan solo en este navegador.</p>
+<form class="profile" id="profile" hidden>
+<h3>¿Qué escuchas en bucle?</h3>
+<div class="survey-progress"><progress id="survey-progress" max="5" value="1" aria-label="Progreso de la encuesta"></progress><span class="label" id="survey-step"></span></div>
+<fieldset data-step><legend tabindex="-1">¿Qué estilos vuelves a escuchar?</legend><div class="choices">
+<label class="choice"><input type="checkbox" name="taste" value="Rosalía"> Pop experimental</label>
+<label class="choice"><input type="checkbox" name="taste" value="Radiohead"> Rock alternativo</label>
+<label class="choice"><input type="checkbox" name="taste" value="Bad Bunny"> Reguetón y urbano</label>
+<label class="choice"><input type="checkbox" name="taste" value="Billie Eilish"> Pop alternativo</label>
+<label class="choice"><input type="checkbox" name="taste" value="Daft Punk"> Electrónica y dance</label>
+<label class="choice"><input type="checkbox" name="taste" value="SZA"> Soul y R&amp;B</label>
+<label class="choice"><input type="checkbox" name="taste" value="Nina Simone"> Jazz y soul</label>
+<label class="choice"><input type="checkbox" name="taste" value="Bon Iver"> Indie y folk</label>
+</div></fieldset>
+<fieldset data-step hidden><legend tabindex="-1">¿Qué tienes en bucle ahora?</legend>
+<p class="help">Escribe hasta cinco artistas separados por comas o indica una canción con su artista.</p>
+<div class="account-fields survey-fields">
+<label>Artistas de referencia <input id="favorites" maxlength="1004" placeholder="SZA, Erykah Badu"></label>
+<label>Canción <input id="reference-track" maxlength="200" placeholder="On &amp; On"></label>
+<label>Artista de esa canción <input id="reference-artist" list="catalog-artists" maxlength="200" placeholder="Erykah Badu"></label>
+<datalist id="catalog-artists"></datalist>
+</div></fieldset>
+<fieldset data-step hidden><legend tabindex="-1">¿En qué idioma te apetece escuchar?</legend>
+<div class="choices"><label class="choice"><input type="radio" name="language" value="any" checked> Cualquiera</label><label class="choice"><input type="radio" name="language" value="es"> Español</label><label class="choice"><input type="radio" name="language" value="en"> Inglés</label><label class="choice"><input type="radio" name="language" value="instrumental"> Instrumental</label></div></fieldset>
+<fieldset data-step hidden><legend tabindex="-1">¿Qué energía buscas hoy?</legend>
+<div class="choices"><label class="choice"><input type="radio" name="mood" value="any" checked> Me da igual</label><label class="choice"><input type="radio" name="mood" value="calm"> Calma</label><label class="choice"><input type="radio" name="mood" value="energy"> Energía</label><label class="choice"><input type="radio" name="mood" value="focus"> Concentración</label></div></fieldset>
+<fieldset data-step hidden><legend tabindex="-1">¿Cuánto te apetece salir de tu sonido?</legend>
+<div class="choices"><label class="choice"><input type="radio" name="distance" value="near" checked> Algo familiar</label><label class="choice"><input type="radio" name="distance" value="cross"> Un cruce</label><label class="choice"><input type="radio" name="distance" value="far"> Sorpréndeme</label></div>
+<details><summary>Más sobre mí <span class="help">Opcional</span></summary>
+
+<label for="known"><strong>¿Qué artistas o canciones ya conoces?</strong> <span class="help">Opcional. Una entrada por línea.</span></label>
+<textarea id="known" name="known" maxlength="4000" placeholder="Judeline&#10;Roads — Portishead"></textarea>
+</details>
+</fieldset>
+<div class="survey-actions"><button class="secondary" type="button" id="survey-back">Atrás</button><button class="action" type="button" id="survey-next">Continuar</button><button class="action" id="save-survey" type="submit" hidden>Guardar y ver mi mapa</button></div>
+<p class="status" id="form-status" role="status"></p>
+<p class="help provider-copy" id="profile-note">Tus respuestas se guardan en este navegador.</p>
+</form>
+<div class="explorer" id="explorer" hidden>
+<div class="results-bar"><p id="profile-summary"></p><button class="secondary" id="edit" type="button">Editar mis gustos</button></div>
+<div class="controls"><div class="modes" role="group" aria-label="Tipo de descubrimiento"><button type="button" data-kind="track" aria-pressed="true">Canciones</button><button type="button" data-kind="artist" aria-pressed="false">Artistas</button></div><div class="modes" role="group" aria-label="Distancia musical"><button type="button" data-mode="0" aria-pressed="true">Cerca de mí</button><button type="button" data-mode="2" aria-pressed="false">Cruce</button><button type="button" data-mode="1" aria-pressed="false">Fuera del bucle</button></div></div>
+<div class="recommendation-list" id="recommendation-list" role="group" aria-label="Lista de recomendaciones"></div><p class="empty" id="empty" hidden>No hay propuestas para estas referencias en esta ruta. Prueba otra distancia o añade un estilo que te guste.</p>
+<div class="map-layout" id="map-layout"><div class="map" id="graph" role="group" aria-label="Mapa de recomendaciones"><canvas id="orbit" aria-hidden="true"></canvas><span class="pin seed" style="left:50%;top:50%">Tus gustos</span><div id="pins"></div></div><div class="details"><div aria-live="polite" aria-atomic="true"><p class="label" id="genre"></p><h3 id="artist"></h3><p class="why" id="why"></p><p id="description"></p></div><div class="links"><a id="listen" class="listen" target="_blank" rel="noopener noreferrer">Spotify</a><a id="apple" class="listen" target="_blank" rel="noopener noreferrer">Apple Music</a></div><button class="secondary" id="seen" type="button">Ya lo conozco</button></div></div>
+<div class="pager" id="pager"><button class="secondary" id="prev" type="button">Anterior</button><span class="counter" id="count" role="status"></span><button class="secondary" id="next" type="button">Siguiente</button></div></div>
+<p class="status" id="feedback" role="status"></p>
+</section>
+<section class="section project" id="proyecto" aria-labelledby="project-title"><div><p class="label">El proyecto</p><h2 id="project-title">¿Por qué volvemos siempre a lo mismo?</h2></div><div><p>UNLOOP parte de una pregunta de la memoria: si tenemos tanta música a mano, ¿por qué acabamos escuchando a los mismos artistas?</p><p>El mapa convierte esa costumbre en un punto de partida. En el centro está lo familiar. A medida que te alejas, cambian los géneros y las formas de escuchar.</p><details><summary>Cómo funciona esta versión</summary><p>La encuesta cruza tus gustos con un catálogo editorial provisional. El mapa excluye las canciones y los artistas que indiques que ya conoces. Las búsquedas se abren en Spotify o Apple Music.</p></details></div></section>
+</main>
+<footer><span>© 2026 UNLOOP</span><a href="https://www.figma.com/design/iaJhJueQ6Nq8lml3gM8ZzR/MEM%C3%93RIA-UNLOOP?node-id=0-1">Ver memoria en Figma</a><a href="#inicio">Volver arriba</a></footer>
+<style>.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</style>
+<script>
+const catalog={
+'Rosalía':[
+ [['Judeline','Pop experimental','Empieza por «INRI». La voz y los ecos de la copla pasan por una producción electrónica.'],['Nathy Peluso','Rap y música latina','Prueba «Buenos Aires» para escuchar su lado más íntimo.'],['Björk','Pop experimental','Escucha «Jóga» y fíjate en cómo se cruzan las cuerdas y los ritmos electrónicos.']],
+ [['Lankum','Folk irlandés','En «Go Dig My Grave» las voces y los bordones convierten una balada tradicional en algo hipnótico.'],['Arooj Aftab','Jazz y ghazal','Empieza por «Mohabbat». Pocas notas y mucho espacio alrededor de la voz.'],['Nala Sinephro','Jazz ambiental','Prueba «Space 1». El arpa y los sintetizadores se abren paso con calma.']]],
+'Radiohead':[
+ [['Portishead','Trip hop','En «Roads» una voz frágil sostiene casi toda la tensión.'],['James Blake','Electrónica y soul','Prueba «Retrograde» si te atrae el contraste entre intimidad y graves.'],['Talk Talk','Post-rock','Empieza por «After the Flood» y escucha cómo se construye la canción alrededor del silencio.']],
+ [['Fela Kuti','Afrobeat','En «Water No Get Enemy» el ritmo se construye por capas durante minutos.'],['Lido Pimienta','Pop electrónico','Prueba «Eso Que Tu Haces» para entrar en su cruce de electrónica y ritmos colombianos.'],['Alice Coltrane','Jazz espiritual','En «Journey in Satchidananda» el contrabajo y el arpa marcan una escucha circular.']]],
+'Bad Bunny':[
+ [['Rauw Alejandro','Reguetón y pop','Empieza por «Todo de Ti» para seguir el giro hacia el funk y el pop de pista.'],['Tainy','Urbano experimental','Prueba «obstáculo» para escuchar cómo deja respirar al ritmo.'],['Álvaro Díaz','Rap y reguetón','En «Problemón» el fraseo melódico y el dembow sostienen toda la canción.']],
+ [['Meridian Brothers','Cumbia experimental','Escucha «Cumbia del Pichamán» y sigue lo que hacen los sintetizadores con el ritmo.'],['Yussef Dayes','Jazz contemporáneo','Empieza por «Black Classical Music» y sigue la batería entre los cambios.'],['Mdou Moctar','Rock tuareg','Prueba «Afrique Victime» para escuchar un recorrido más largo guiado por guitarras.']]],
+'Billie Eilish':[
+ [['Lorde','Art pop','Empieza por «Hard Feelings/Loveless» si te interesan las texturas que rompen una canción íntima.'],['FKA twigs','Art pop y electrónica','En «cellophane» el piano deja la voz casi al descubierto.'],['Sevdaliza','Trip hop y electrónica','Prueba «Human» y escucha el peso que tienen el grave y las pausas.']],
+ [['Ichiko Aoba','Folk japonés','Prueba «Asleep Among Endives» para seguir otro tipo de intimidad, con guitarra y voz.'],['Kelly Lee Owens','Techno ambiental','Empieza por «Melt!». Aquí la tensión se construye desde el pulso.'],['Boubacar Traoré','Blues maliense','En «Duna Ma Yelema» la guitarra y el espacio entre las frases llevan el tema.']]],
+'Daft Punk':[
+ [['Stardust','French house','El bajo y el sample de guitarra sostienen casi todo el tema.'],['Todd Terje','Disco electrónico','Un sintetizador juguetón sobre un pulso constante.'],['Bicep','Electrónica','Un ritmo quebrado con voces que aparecen y se pierden entre las capas.']],
+ [['Aphex Twin','Electrónica ambiental','Ritmos precisos y una voz tratada como textura.'],['Floating Points','Electrónica','El ritmo cambia de intensidad sin perder el pulso.'],['Fela Kuti','Afrobeat','Una forma distinta de crear movimiento con bajo, metales y repetición.']]],
+'SZA':[
+ [['Daniel Caesar','R&B','Un bajo tranquilo y una guitarra limpia dejan sitio a la voz.'],['Erykah Badu','Neo-soul','Escucha cómo la voz se apoya en una base de hip hop relajada.'],['Kali Uchis','Soul alternativo','Un estribillo suave entre capas de guitarra y teclados.']],
+ [['Portishead','Trip hop','Una voz cercana en una producción más oscura y espaciosa.'],['Arooj Aftab','Jazz y ghazal','La voz marca el ritmo de una canción con muy pocos elementos.'],['Alice Coltrane','Jazz espiritual','Un paso hacia una escucha instrumental igual de íntima.']]],
+'Nina Simone':[
+ [['Billie Holiday','Jazz vocal','Prueba su manera de ralentizar una frase y dejarla suspendida.'],['Sarah Vaughan','Jazz vocal','La melodía cambia de forma con cada frase de la voz.'],['Miles Davis','Jazz modal','Una entrada por el lado más íntimo de la trompeta y el piano.']],
+ [['Nala Sinephro','Jazz ambiental','El arpa y los sintetizadores conservan la calma en otro registro.'],['Fela Kuti','Afrobeat','El diálogo entre ritmos y metales se abre a una estructura más larga.'],['Arooj Aftab','Jazz y ghazal','La interpretación vocal es el puente hacia otra tradición.']]],
+'Bon Iver':[
+ [['Nick Drake','Folk','Una guitarra y una voz muy cerca del oído.'],['Sufjan Stevens','Indie folk','Un arreglo mínimo que deja que el relato lleve la canción.'],['Iron & Wine','Folk','La voz baja y las cuerdas sostienen una escucha cercana.']],
+ [['Ichiko Aoba','Folk japonés','Una forma distinta de trabajar con guitarra, silencio y voz.'],['Lankum','Folk irlandés','El folk se vuelve más oscuro a medida que crecen los bordones.'],['James Blake','Electrónica y soul','La intimidad pasa de la guitarra a los sintetizadores y el grave.']]]
+}
+const titles = {
+ 'Rosalía': [['INRI','Buenos Aires','Jóga'],['Go Dig My Grave','Mohabbat','Space 1']],
+ 'Radiohead': [['Roads','Retrograde','After the Flood'],['Water No Get Enemy','Eso Que Tú Haces','Journey in Satchidananda']],
+ 'Bad Bunny': [['Todo de Ti','obstáculo','Problemón'],['Cumbia del Pichamán','Black Classical Music','Afrique Victime']],
+ 'Billie Eilish': [['Hard Feelings/Loveless','cellophane','Human'],['Asleep Among Endives','Melt!','Duna Ma Yelema']],
+ 'Daft Punk': [['Music Sounds Better With You','Inspector Norse','Glue'],['Xtal','LesAlpx','Water No Get Enemy']],
+ 'SZA': [['Japanese Denim','On & On','Moonlight'],['Roads','Mohabbat','Journey in Satchidananda']],
+ 'Nina Simone': [['Solitude','Misty','Blue in Green'],['Space 1','Water No Get Enemy','Mohabbat']],
+ 'Bon Iver': [['Pink Moon','Mystery of Love','Naked as We Came'],['Asleep Among Endives','Go Dig My Grave','Retrograde']]
+};
+const byId = id => document.getElementById(id);
+const form = byId('profile');
+const pins = byId('pins');
+const positions = [[50,19],[24,72],[76,77]];
+const surveySteps = [...form.querySelectorAll('[data-step]')];
+const distanceMode = {near:0,cross:2,far:1};
+let step = 0;
+function surveyStep(index, focus=false){
+ step = index;
+ surveySteps.forEach((field,i)=>field.hidden=i!==step);
+ byId('survey-progress').value = step+1;
+ byId('survey-step').textContent = 'Paso '+(step+1)+' de '+surveySteps.length;
+ byId('survey-back').disabled = step===0;
+ byId('survey-next').hidden = step===surveySteps.length-1;
+ byId('save-survey').hidden = !byId('survey-next').hidden;
+ if(focus) surveySteps[step].querySelector('legend').focus();
+}
+byId('survey-next').addEventListener('click',()=>surveyStep(step+1,true));
+byId('survey-back').addEventListener('click',()=>surveyStep(step-1,true));
+const modeButtons = [...document.querySelectorAll('[data-mode]')];
+const kindButtons = [...document.querySelectorAll('[data-kind]')];
+const tasteInputs = [...form.querySelectorAll('[name=taste]')];
+const normalize = value => value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const emptyProfile = () => ({tastes:[], known:'', favorites:[], referenceTrack:'', referenceArtist:'', displayName:'', distance:'near', language:'any', mood:'any', seenArtists:[], seenTracks:[]});
+let profile = emptyProfile();
+let mode = 0;
+let kind = 'track';
+let page = 0;
+let selected = null;
+let visible = [];
+const listening = {};
+const previewKey = 'unloop-public-preview-v1';
+function savePreview(data){
+ profile = data;
+ try { localStorage.setItem(previewKey,JSON.stringify(profile)); }
+ catch { byId('profile-note').textContent = 'Tus respuestas se conservan durante esta visita.'; }
+}
+function restorePreview(){
+ try {
+   const saved = JSON.parse(localStorage.getItem(previewKey));
+   if(saved && typeof saved==='object') profile = {...emptyProfile(),...saved};
+ } catch {}
+ mode = distanceMode[profile.distance] ?? 0;
+ byId('known').value = profile.known;
+ byId('favorites').value = profile.favorites.join(', ');
+ byId('reference-track').value = profile.referenceTrack;
+ byId('reference-artist').value = profile.referenceArtist;
+ for(const key of ['distance','language','mood']){
+   form.querySelectorAll('[name='+key+']').forEach(input=>input.checked=input.value===profile[key]);
+ }
+ for(const input of tasteInputs) input.checked = profile.tastes.includes(input.value);
+ surveyStep(0);
+ if(hasListeningProfile()) showMap();
+ else form.hidden = false;
+ renderShelf();
+}
+
+const genreHints = {
+ 'Rosalía': /flamenco|experimental pop|art pop|pop experimental|copla/,
+ 'Radiohead': /rock|grunge|shoegaze|trip hop/,
+ 'Bad Bunny': /regueton|reggaeton|urbano|hip hop|rap|latin/,
+ 'Billie Eilish': /art pop|alternative pop|indietronica/,
+ 'Daft Punk': /electro|house|dance|disco|techno/,
+ 'SZA': /r b|soul|neo soul/,
+ 'Nina Simone': /jazz|bebop/,
+ 'Bon Iver': /folk|acoustic|singer songwriter/
+};
+
+function historyRows(){
+ return Object.values(listening).flat();
+}
+
+function hasListeningProfile(){
+ return profile.tastes.length>0 || profile.favorites.length>0 || Boolean(profile.referenceArtist) || historyRows().length>0;
+}
+
+const artistRoutes = new Map();
+for(const [taste,routes] of Object.entries(catalog)){
+ for(const artist of [taste,...routes[0].map(item=>item[0])]){
+   if(!artistRoutes.has(normalize(artist))) artistRoutes.set(normalize(artist),new Set());
+   artistRoutes.get(normalize(artist)).add(taste);
+   const options = byId('catalog-artists');
+   if (![...options.options].some(option=>option.value===artist)) options.append(new Option(artist,artist));
+ }
+}
+const relatedArtists = {
+ 'lana del rey':['Billie Eilish'], 'frank ocean':['SZA'], 'the weeknd':['SZA','Daft Punk'],
+ 'taylor swift':['Billie Eilish','Bon Iver'], 'arctic monkeys':['Radiohead'],
+ 'the strokes':['Radiohead'], 'deftones':['Radiohead'], 'daft punk':['Daft Punk'],
+ 'justice':['Daft Punk'], 'deadmau5':['Daft Punk'], 'kendrick lamar':['SZA'],
+ 'tyler the creator':['SZA'], 'j balvin':['Bad Bunny'], 'feid':['Bad Bunny'],
+ 'karol g':['Bad Bunny'], 'amaia':['Rosalía'], 'c tangana':['Rosalía'],
+ 'fleet foxes':['Bon Iver'], 'phoebe bridgers':['Bon Iver'], 'chet baker':['Nina Simone'],
+ 'ella fitzgerald':['Nina Simone'], 'john coltrane':['Nina Simone']
+};
+
+function rankedTastes(rows){
+ const scores = new Map(Object.keys(catalog).map(taste=>[taste,profile.tastes.includes(taste)?5:0]));
+ const addArtist = (artist,points)=>{
+   const key = normalize(artist);
+   const routes = artistRoutes.get(key) ?? relatedArtists[key] ?? [];
+   for(const taste of routes) scores.set(taste,scores.get(taste)+points);
+ };
+ for(const artist of new Set(rows.map(row=>normalize(row.artist)))) addArtist(artist,1);
+ for(const [taste,score] of scores) scores.set(taste,Math.min(score,profile.tastes.includes(taste)?9:4));
+ for(const artist of profile.favorites) addArtist(artist,8);
+ if(profile.referenceArtist){
+   addArtist(profile.referenceArtist,9);
+   for(const [taste,routes] of Object.entries(catalog)){
+     if(routes[0].some(([artist],index)=>normalize(artist)===normalize(profile.referenceArtist) &&
+       normalize(titles[taste][0][index])===normalize(profile.referenceTrack))){
+       scores.set(taste,scores.get(taste)+3);
+     }
+   }
+ }
+ for(const genre of new Set(rows.flatMap(row=>row.genres).map(normalize))){
+   for(const [taste,hint] of Object.entries(genreHints)){
+     if(hint.test(genre)) scores.set(taste,scores.get(taste)+1);
+   }
+ }
+ const ordered = [...scores].sort((a,b)=>b[1]-a[1]);
+ return ordered.filter(([,score])=>score>0);
+}
+
+// Listening attributes belong to the specific candidate track, not the artist's whole discography.
+const musicTraits = {
+ 'Rosalía':[[['es','calm'],['es','calm'],['en','energy']],[['en','focus'],['ur','calm'],['instrumental','focus']]],
+ 'Radiohead':[[['en','calm'],['en','calm'],['en','focus']],[['en','energy'],['es','energy'],['instrumental','focus']]],
+ 'Bad Bunny':[[['es','energy'],['es','calm'],['es','energy']],[['es','energy'],['instrumental','focus'],['tmh','energy']]],
+ 'Billie Eilish':[[['en','calm'],['en','calm'],['en','calm']],[['ja','calm'],['instrumental','energy'],['bm','calm']]],
+ 'Daft Punk':[[['en','energy'],['instrumental','energy'],['instrumental','focus']],[['instrumental','focus'],['instrumental','energy'],['en','energy']]],
+ 'SZA':[[['en','calm'],['en','calm'],['en','calm']],[['en','calm'],['ur','calm'],['instrumental','focus']]],
+ 'Nina Simone':[[['en','calm'],['en','calm'],['instrumental','focus']],[['instrumental','focus'],['en','energy'],['ur','calm']]],
+ 'Bon Iver':[[['en','calm'],['en','calm'],['en','calm']],[['ja','calm'],['en','focus'],['en','calm']]]
+};
+const moods = {calm:'calma',energy:'energía',focus:'concentración'};
+const languages = {es:'en español',en:'en inglés',instrumental:'instrumental'};
+
+function recommendations(){
+ const history = historyRows();
+ const tastes = rankedTastes(history);
+ const known = new Set(profile.known.split(/[\n,]+/).map(normalize).filter(Boolean));
+ const excludedArtists = new Set([...known,...profile.seenArtists]);
+ const excludedTracks = new Set([...known,...profile.seenTracks]);
+ if(profile.referenceTrack) excludedTracks.add(normalize(profile.referenceTrack+' '+profile.referenceArtist));
+ if(kind==='artist'){
+   for(const name of [...profile.favorites,profile.referenceArtist]) excludedArtists.add(normalize(name));
+ }
+ for(const row of history){
+   if(row.title) excludedTracks.add(normalize(row.title+' '+row.artist));
+   if(kind==='artist' || !row.title) excludedArtists.add(normalize(row.artist));
+ }
+ const results = new Map();
+ for(let index=0; index<3; index++){
+   for(const [taste,score] of tastes){
+     const [route,slot] = mode===2 ? [[0,2],[1,0],[1,1]][index] : [mode,index];
+     const [artist,genre,description] = catalog[taste][route][slot];
+     const title = titles[taste][route][slot];
+     const [language,mood] = musicTraits[taste][route][slot];
+     const artistId = normalize(artist);
+     const trackId = normalize(title+' '+artist);
+     if(excludedArtists.has(artistId)) continue;
+     if(kind==='track' && (excludedTracks.has(trackId) || excludedTracks.has(normalize(title)))) continue;
+     const id = kind==='track' ? trackId : artistId;
+     const matchesLanguage = kind==='track' && language===profile.language;
+     const matchesMood = mood===profile.mood;
+     const priority = score-index*2+(matchesLanguage?5:0)+(matchesMood?5:0);
+     const reference = [...profile.favorites,profile.referenceArtist].find(name=>{
+       const key = normalize(name);
+       return artistRoutes.get(key)?.has(taste) || relatedArtists[key]?.includes(taste);
+     });
+     const style = tasteInputs.find(input=>input.value===taste)?.parentElement.textContent.trim();
+     const origin = reference ? 'A partir de '+reference : profile.tastes.includes(taste) ? 'Por tu interés en '+style : 'Por afinidad con tu historial';
+     const reason = [origin,matchesLanguage?languages[language]:null,matchesMood?moods[mood]:null].filter(Boolean).join(' · ')+'.';
+     const existing = results.get(id);
+     if(!existing || existing.priority<priority) results.set(id,{artist,genre,description,title,id,priority,reason});
+   }
+ }
+ return [...results.values()].sort((a,b)=>b.priority-a.priority);
+}
+
+function select(item){
+ selected = item;
+ byId('artist').textContent = kind==='track' ? item.title : item.artist;
+ byId('genre').textContent = kind==='track' ? item.artist+' · '+item.genre : item.genre;
+ byId('description').textContent = item.description;
+ byId('why').textContent = item.reason;
+ const query = encodeURIComponent(kind==='track' ? item.title+' '+item.artist : item.artist);
+ byId('listen').href = 'https://open.spotify.com/search/'+query;
+ byId('apple').href = 'https://music.apple.com/es/search?term='+query;
+ [...pins.children,...byId('recommendation-list').children].forEach((pin,index)=>pin.setAttribute('aria-pressed',String(visible[index%visible.length]===item)));
+}
+
+function render(){
+ const labels = tasteInputs.filter(input=>profile.tastes.includes(input.value)).map(input=>input.parentElement.textContent.trim());
+ byId('profile-summary').textContent = ['Tu mapa',...labels].join(' · ');
+ byId('edit').textContent = profile.tastes.length ? 'Editar mis gustos' : 'Añadir mis gustos';
+ modeButtons.forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.mode)===mode)));
+ kindButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.kind===kind)));
+ const results = recommendations();
+ page = Math.min(page,Math.max(0,Math.ceil(results.length/3)-1));
+ visible = results.slice(page*3,page*3+3);
+ byId('empty').hidden = results.length>0;
+ byId('map-layout').hidden = results.length===0;
+ byId('pager').hidden = results.length===0;
+ byId('prev').disabled = page===0;
+ byId('next').disabled = (page+1)*3>=results.length;
+ byId('count').textContent = (page*3+1)+'–'+(page*3+visible.length)+' de '+results.length;
+ pins.replaceChildren(...visible.map((item,index)=>{
+   const button = document.createElement('button');
+   button.type = 'button';
+   button.className = 'pin';
+   button.style.left = positions[index][0]+'%';
+   button.style.top = positions[index][1]+'%';
+   button.textContent = kind==='track' ? item.title : item.artist;
+   button.addEventListener('click',()=>select(item));
+   return button;
+ }));
+ const list = byId('recommendation-list');
+ list.hidden = !visible.length;
+ list.replaceChildren(...visible.map(item=>{
+   const button = document.createElement('button');
+   button.type = 'button';
+   button.className = 'secondary';
+   button.textContent = kind==='track' ? item.title : item.artist;
+   const meta = document.createElement('small');
+   meta.textContent = kind==='track' ? item.artist : item.genre;
+   button.append(meta);
+   button.addEventListener('click',()=>select(item));
+   return button;
+ }));
+ if(visible.length) select(visible[0]);
+ else selected = null;
+ drawOrbit();
+}
+
+function showMap(){
+ form.hidden = true;
+ byId('explorer').hidden = false;
+ render();
+}
+function surface(id){
+ const canvas=byId(id),{width,height}=canvas.getBoundingClientRect();
+ const ratio=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.round(width*ratio);
+ canvas.height=Math.round(height*ratio);
+ const ctx=canvas.getContext('2d');
+ ctx.scale(ratio,ratio);
+ return {ctx,width,height};
+}
+function drawWave(){
+ const {ctx,width,height}=surface('hero-wave');
+ const gradient=ctx.createLinearGradient(0,0,width,0);
+ ['#ff0eb8','#ff7d00','#eec800','#ff0eb8','#a43bf1','#2037dc'].forEach((color,i)=>gradient.addColorStop(i/5,color));
+ ctx.strokeStyle=gradient;
+ ctx.lineWidth=1.5;
+ for(let line=0;line<6;line++){
+   ctx.beginPath();
+   for(let x=0;x<=width;x+=2){
+     const t=x/width;
+     const y=height*(.5+Math.sin(t*35+.5)*(.1+line*.036)*(.3+.7*Math.sin(t*Math.PI))+.07*Math.sin(t*21));
+     if(!x)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+   }
+   ctx.stroke();
+ }
+}
+function drawOrbit(){
+ const {ctx,width,height}=surface('orbit');
+ const center=[width/2,height/2];
+ ctx.strokeStyle='#525849';
+ for(const fraction of [.20,.32,.45]){
+   ctx.beginPath();
+   ctx.ellipse(...center,width*fraction,height*fraction,0,0,Math.PI*2);
+   ctx.stroke();
+ }
+ ctx.strokeStyle=['#ff0eb8','#a43bf1','#eec800'][mode];
+ for(const [x,y] of positions.slice(0,visible.length)){
+   ctx.beginPath();
+   ctx.moveTo(...center);
+   ctx.lineTo(width*x/100,height*y/100);
+   ctx.stroke();
+ }
+}
+function renderShelf(){
+ const previousKind = kind;
+ const previousMode = mode;
+ kind = 'track';
+ mode = 0;
+ const personalised = hasListeningProfile();
+ const items = personalised ? recommendations().slice(0,4) : Object.keys(catalog).slice(0,4).map(taste=>({
+   title:titles[taste][0][0], artist:catalog[taste][0][0][0]
+ }));
+ kind = previousKind;
+ mode = previousMode;
+ byId('shelf-title').textContent = personalised ? 'Recomendado para ti' : 'Escuchas para empezar';
+ byId('cards').parentElement.hidden = items.length===0;
+ byId('cards').replaceChildren(...items.map(item=>{
+   const link = document.createElement('a');
+   link.className = 'card';
+   link.href = 'https://open.spotify.com/search/'+encodeURIComponent(item.title+' '+item.artist);
+   link.target = '_blank';
+   link.rel = 'noopener noreferrer';
+   const cover = document.createElement('div');
+   cover.className = 'cover';
+   cover.setAttribute('aria-hidden','true');
+   const title = document.createElement('h3');
+   title.textContent = item.title;
+   const subtitle = document.createElement('p');
+   subtitle.textContent = item.artist;
+   link.append(cover,title,subtitle);
+   return link;
+ }));
+}
+form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(step<surveySteps.length-1){surveyStep(step+1,true);return;}
+ const tastes = tasteInputs.filter(input=>input.checked).map(input=>input.value);
+ const favorites = byId('favorites').value.split(',').map(value=>value.trim()).filter(Boolean);
+ const referenceTrack = byId('reference-track').value.trim();
+ const referenceArtist = byId('reference-artist').value.trim();
+ if(tastes.length>3 || (!tastes.length && !favorites.length && !referenceArtist && !historyRows().length)){
+   surveyStep(0,true);
+   byId('form-status').textContent = 'Elige hasta tres estilos o añade una referencia en el siguiente paso.';
+   return;
+ }
+ if(favorites.length>5 || favorites.some(value=>value.length>200) || ((referenceTrack || referenceArtist) && !(referenceTrack && referenceArtist))){
+   surveyStep(1,true);
+   byId('form-status').textContent = 'Puedes indicar hasta cinco artistas. Si añades una canción, escribe también su artista.';
+   (favorites.length>5 || favorites.some(value=>value.length>200) ? byId('favorites') : byId('reference-track')).focus();
+   return;
+ }
+ const button = byId('save-survey');
+ if(button.disabled) return;
+ button.disabled = true;
+ try {
+   const distance = form.querySelector('[name=distance]:checked').value;
+   const language = form.querySelector('[name=language]:checked').value;
+   const mood = form.querySelector('[name=mood]:checked').value;
+   savePreview({...profile,tastes,favorites,referenceTrack,referenceArtist,distance,language,mood,known:byId('known').value});
+   mode = distanceMode[distance];
+   byId('form-status').textContent = '';
+   page = 0;
+   showMap();
+   renderShelf();
+   byId('edit').focus();
+ } catch(error) {
+   byId('form-status').textContent = error.message;
+ } finally {
+   button.disabled = false;
+ }
+});
+byId('edit').addEventListener('click',()=>{
+ form.hidden = false;
+ byId('explorer').hidden = true;
+ surveyStep(0,true);
+});
+byId('seen').addEventListener('click',async ()=>{
+ if(!selected || byId('seen').disabled) return;
+ const title = kind==='track' ? selected.title : selected.artist;
+ const removedKind = kind==='track' ? 'seenTracks' : 'seenArtists';
+ const button = byId('seen');
+ button.disabled = true;
+ try {
+   savePreview({...profile,[removedKind]:[...profile[removedKind],selected.id]});
+   renderShelf();
+   render();
+   byId('feedback').textContent = 'Quitamos «'+title+'» de tus recomendaciones.';
+   (pins.firstElementChild || byId('edit')).focus();
+ } catch(error) {
+   byId('feedback').textContent = error.message;
+ } finally {
+   button.disabled = false;
+ }
+});
+for(const button of modeButtons) button.addEventListener('click',()=>{mode=Number(button.dataset.mode);page=0;render()});
+for(const button of kindButtons) button.addEventListener('click',()=>{kind=button.dataset.kind;page=0;render()});
+byId('prev').addEventListener('click',()=>{page--;render();if(byId('prev').disabled)byId('next').focus()});
+byId('next').addEventListener('click',()=>{page++;render();if(byId('next').disabled)byId('prev').focus()});
+const observer = new ResizeObserver(drawOrbit);
+observer.observe(byId('graph'));
+new ResizeObserver(drawWave).observe(byId('hero-wave'));
+drawWave();
+restorePreview();
+</script>
+</body>
+</html>
