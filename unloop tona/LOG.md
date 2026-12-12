@@ -1,0 +1,157 @@
+<!--
+LOG.md · ¿Qué hemos probado y qué ha pasado?
+El registro de lo que has probado con la IA y de qué ha pasado.
+- Una entrada por petición, con su fecha, en pocas líneas.
+- Lo importante es «Aprendido»: la próxima vez irá a tu criterio o a tu SOUL.md.
+- También va en los archivos del proyecto: así la IA sabe qué ya no funciona.
+- Lo puede generar / actualizar la IA: revisa lo que escribe.
+-->
+
+# LOG · [UNLOOP]
+
+## Secciones de la web
+- Scroll 01 · Inicio `#portada` · pregunta central, marca y llamada a explorar.
+- Scroll 02 · Encuesta `#encuesta` · preferencias y propuestas de descubrimiento.
+- Scroll 03 · Descubre `#descubre` · resumen de las tres distancias con acceso a `descubre.html`.
+- Scroll 04 · Estudio `#estudio` · resumen de la mezcla; el espacio interactivo está en `estudio.html`.
+- Scroll 05 · Cómo funciona `#metodo` · tres pasos y acceso a `metodo.html`.
+- Scroll 06 · Nosotros `#nosotros` · introducción breve a `nosotros.html`.
+- Scroll 07 · Mi espacio `#account-panel` · loops, novedades y conciertos tras conectar Spotify.
+- Página Descubre · detalle de rutas, géneros con artistas y mapa interactivo.
+- Página Estudio · reordenación de playlists y paso a Mix en Spotify.
+- Página Novedades · lanzamientos y búsqueda de conciertos.
+- Páginas Cómo funciona y Sobre el proyecto · explicaciones ampliadas.
+- Pie · onda UNLOOP y vuelta al inicio.
+
+## [18/11] · [Primera propuesta web]
+Criterio: [crear una primera versión navegable de UNLOOP con identidad visual, fotografía, frase principal, navegación y encuesta usable. ✅]
+Aprendido: [la encuesta puede recoger artistas, sonidos, moods y distancia de descubrimiento sin acceder a Spotify. El resumen es local y orientativo; todavía no hay un sistema de recomendaciones real. Los PDF de referencia no pudieron abrirse en la vista previa disponible, así que la propuesta se basó en CONTEXT.md. La fotografía y las tipografías se cargan desde servicios externos.]
+
+## [18/11] · [Ajuste visual según las referencias]
+Criterio: [rehacer la portada siguiendo las capturas: fondo negro, cabecera carbón, tipografía gruesa blanca, logo multicolor, onda de sonido y acentos azul, naranja, verde, amarillo y turquesa. Añadir recorrido hacia la encuesta dentro de la página. ✅]
+Aprendido: [la portada sigue la composición de las capturas y la encuesta muestra una selección musical de ejemplo a partir de los géneros elegidos. No hay conexión con Spotify ni catálogo conectado; la selección se identifica como una primera muestra, no como un análisis del historial personal.]
+
+## [23/11] · [Logo y navegación]
+Criterio: [usar el logo proporcionado, explicar el origen del proyecto en “Nosotros”, renombrar la sección de exploración y dejar el menú solo tras el botón de tres líneas. Cambiar el enlace del encabezado a “Inicia sesión”. ✅]
+Aprendido: [el logo de la captura se guardó en assets/unloop-logo.png. El menú inferior desapareció; la navegación se abre desde el icono hamburguesa. “Inicia sesión” abre una maqueta visual y avisa que el acceso todavía no está conectado.]
+
+## [23/11] · [Iconos, logo transparente y fotos]
+Criterio: [usar los iconos de Google, Apple e Instagram mostrados en la referencia; quitar el fondo del logo y cambiar las fotos de “Nosotros” manteniendo el tratamiento visual. ✅]
+Aprendido: [el logo ahora tiene transparencia real; los iconos son SVG vectoriales; las tres fotos del collage muestran escenas de escucha, vinilos y exploración musical. Se mantuvo la composición y el tono de color existentes.]
+
+## [23/11] · [Un único botón principal]
+Criterio: [unir “UNLOOP — Break the listening loop” y “Encuentra tu próximo loop” en una sola caja azul que lleve a la encuesta. ✅]
+Aprendido: [el mensaje de marca y la llamada a la acción forman ahora un único enlace visual hacia la encuesta; se eliminó la segunda caja azul.]
+
+## [23/11] · [Paleta y encuesta]
+Criterio: [recuperar las imágenes anteriores de “Nosotros”, unificar los acentos con la paleta de la onda y probar un formato distinto para la encuesta. ✅]
+Aprendido: [se recuperó el collage anterior; los acentos ahora usan amarillo, naranja, rosa, lila y azul. La encuesta mantiene sus preguntas y pasos, pero pasa de una tarjeta compacta a una composición amplia con opciones en mosaico.]
+
+## [23/11] · [Tipografía Crossover y repeat]
+Criterio: [poner en blanco el texto de la tarjeta Crossover y dar a “repeat” un degradado rainbow como la onda principal. ✅]
+Aprendido: [Crossover conserva su fondo amarillo con texto blanco sombreado; “repeat” usa el degradado amarillo, naranja, rosa, lila y azul de UNLOOP.]
+
+## [23/11] · [Interacción de tarjetas y encuesta]
+Criterio: [usar el logo real en el pie, hacer más grandes y desplegables los niveles de descubrimiento, animar y enlazar las fotos de Nosotros, retirar adornos y dar más juego visual a la encuesta. ✅]
+Aprendido: [las tarjetas explican su nivel al abrirse; Crossover pasa a lila dentro de la paleta y mantiene texto blanco; las fotos se mueven, crecen al pasar el cursor y llevan a Descubre; la encuesta suma idioma como quinta pregunta y una onda rainbow.]
+
+## [23/11] · [Cuenta y conexión musical]
+Criterio: [preparar el acceso con Spotify, guardar loops como playlists privadas, crear nuevos loops a partir de artistas más escuchados, mostrar lanzamientos recientes y permitir buscar conciertos por ciudad.]
+Aprendido: [se añadió conexión OAuth PKCE en el navegador, almacenamiento de loops en playlists privadas de Spotify, lectura de artistas y lanzamientos, creación de loops por estilos, y búsqueda de conciertos con Ticketmaster. Falta añadir el Client ID de Spotify y la API key de Ticketmaster en config.js para activar las conexiones; Ticketmaster requiere además una clave y permiso de acceso.] 
+
+## [04/11] · [Preparar las instrucciones para diseñar la encuesta]
+Criterio: [definir una petición clara para crear una encuesta que recoja los gustos musicales de los usuarios, sin depender de Spotify y teniendo en cuenta los tres niveles de descubrimiento. 1 vuelta. ✅. [✅ / ❌]
+Aprendido: [antes de diseñar la encuesta, hay que definir qué información necesitamos recoger y cómo se utilizará para orientar los descubrimientos. No debemos dar por hecho que tenemos acceso al historial musical de los usuarios.].
+
+## [23/11] · [Ajustes de Descubre y encuesta]
+Criterio: [hacer más visibles los tres niveles en escritorio, sustituir la tarjeta amarilla por un color de la onda, mantener solo la estrella de Out of Comfort, enlazar y animar las fotos, desplegar más información al abrir cada nivel y dar más ritmo visual a la encuesta. ✅]
+Aprendido: [las tarjetas crecen en pantallas grandes y muestran su explicación al abrirlas; las fotos flotan y enlazan con Descubre; la encuesta suma una onda animada en la paleta UNLOOP y se retiran los adornos gráficos que no encajan.]
+
+## [23/11] · [Espaciado y ondas]
+Criterio: [dar más aire a la página, separar la onda principal del botón, cambiar la foto de “Lo que ya conoces”, quitar la onda decorativa de la encuesta y repetir en el pie la onda animada de portada. ✅]
+Aprendido: [aumentar espacios y tamaños por sección aclara la lectura sin cambiar la estructura; compartir la onda de portada en el pie mantiene la identidad visual más coherente que añadir otro dibujo.]
+
+## [23/11] · [Despliegue de niveles]
+Criterio: [abrir un solo nivel de “Descubre a tu manera” cada vez y mantener los otros cuadrados en su tamaño original. ✅]
+Aprendido: [las tarjetas de niveles deben funcionar como un acordeón exclusivo y alinearse al inicio para que el contenido abierto no estire las tarjetas vecinas.]
+
+## [23/11] · [Frase de portada]
+Criterio: [cambiar la pregunta principal por “¿POR QUÉ TENIENDO ACCESO A TANTA DIVERSIDAD MUSICAL, SEGUIMOS ESCUCHANDO LO QUE YA CONOCEMOS?”. ✅]
+Aprendido: [mantener literalmente la pregunta central elegida para UNLOOP en la portada.]
+
+## [23/11] · [Código y documentos por scrolls]
+Criterio: [ordenar el código de la página única por secciones y actualizar SOUL.md, CONTEXT.md e INSTRUCTIONS.md sin cambiar su estructura base. ✅]
+Aprendido: [las secciones de scroll se identifican en el HTML; los estilos están en style.css y el JavaScript mantiene sus interacciones separadas por función. El registro conserva su formato y añade un mapa breve de secciones.]
+
+## [23/11] · [Espaciado de portada]
+Criterio: [presentar la pregunta en cuatro líneas exactas y separar visualmente el titular, el botón y la onda. ✅]
+Aprendido: [fijar cada línea y reservar espacio vertical evita que el contenido se amontone o se cruce en distintas pantallas.]
+
+## [25/11] · [Fichas del loop]
+Criterio: [crear una ficha por cada sección de scroll trabajada, con las decisiones de Alejandra y Codex y quién verifica el resultado. ✅]
+Aprendido: [las fichas documentan el alcance de las decisiones de Codex y dejan la validación visual y de contenido en manos de Alejandra; Codex comprueba comportamiento y publicación.]
+
+## [25/11] · [Encuesta primero y menú principal]
+Criterio: [poner la encuesta al inicio, ordenar el resto según prioridad para quien visita la web y rehacer el menú desplegable a pantalla completa siguiendo las referencias. ✅]
+Aprendido: [la primera sección visible ahora es la encuesta; después se presentan la pregunta y la identidad de UNLOOP, el origen del proyecto y los tres niveles de descubrimiento. El menú abre una navegación oscura de pantalla completa con destinos grandes, números, flechas y acceso prioritario a la encuesta. Sus estilos y comportamiento quedan en menu.css y menu.js.]
+
+## [25/11] · [Orden de portada y encuesta]
+Criterio: [mantener la pregunta de UNLOOP en la primera pantalla y dejar la encuesta en el segundo scroll; el único botón azul dice «Encuentra tu próximo loop» y lleva a la encuesta. Mejorar el icono de Spotify en el acceso. ✅]
+Aprendido: [la portada vuelve a abrir la página y presenta primero la pregunta; la encuesta queda justo después. El menú refleja Inicio (01) y Encuesta (02). El acceso a Spotify usa un icono más reconocible en una pastilla oscura para separarlo del fondo verde.]
+
+## [25/11] · [Acceso, encuesta y Spotify]
+Criterio: [preparar correo, Google, Apple e Instagram con acceso real; consultar canciones de catálogo desde la encuesta y guardar los loops en Spotify. ✅ código preparado · pendiente configuración externa]
+Aprendido: [Supabase Auth gestiona el acceso por correo y redes; Spotify OAuth PKCE permite guardar canciones como playlists o añadirlas a una existente. La encuesta usa catálogos reales y guarda localmente sus respuestas para loops posteriores. Por las condiciones de Spotify no se leen playlists para perfilar gustos ni se consulta el top de artistas. Faltan el Client ID de Spotify y el proyecto/proveedores de Supabase; para probar Google, Apple e Instagram también hacen falta sus credenciales de proveedor.]
+
+## [25/11] · [Corrección final de portada e icono]
+Criterio: [dejar clara la secuencia de la web en el código: pregunta en el primer scroll, encuesta en el segundo; hacer reconocible el icono de Spotify junto al acceso. ✅]
+Aprendido: [la encuesta debe ser el destino del único botón azul, no el contenido inicial. El botón de Spotify se inserta junto al acceso y usa el símbolo verde con ondas negras sobre carbón. Para que inicien sesión Google y Apple falta configurar el proyecto y los proveedores de Supabase; para conectar Spotify falta el Client ID.]
+
+
+## [25/11] · [Resultado visual y recomendaciones de la encuesta]
+Criterio: [Al terminar la encuesta, mostrar canciones, álbumes y artistas para explorar, usando los gustos compartidos y una composición de portadas inspirada en la referencia, adaptada a la paleta de UNLOOP. ✅]
+Aprendido: [La búsqueda usa el catálogo público de música y ajusta términos con artistas favoritos, géneros, idioma, mood y distancia de descubrimiento; excluye los artistas que la persona ya escucha. El resultado ofrece portadas, enlaces y controles de vista previa cuando hay fragmento disponible. Spotify sigue siendo opcional para recomendar y requiere Client ID para guardar en playlist.]
+
+## [25/11] · [Afinar relevancia de recomendaciones]
+Criterio: [Evitar resultados que solo coincidan con palabras sueltas del mood y mostrar música coherente con el género elegido y el artista semilla. ✅]
+Aprendido: [El catálogo puede devolver resultados literales o de otros géneros. La encuesta ahora prioriza los géneros elegidos y cercanos según el nivel de descubrimiento, usa los géneros de artistas favoritos como semillas y descarta resultados fuera de esa afinidad antes de presentar canciones, álbumes y artistas.]
+
+## [25/11] · [Depuración de catálogo]
+Criterio: [Evitar artistas de relleno o álbumes sin relación con la elección musical y recomendar intérpretes que aparezcan en las canciones o álbumes sugeridos. ✅]
+Aprendido: [Las búsquedas de artistas por palabras clave pueden devolver páginas genéricas del catálogo. UNLOOP construye esa sección desde intérpretes acreditados en resultados musicales relevantes y descarta registros sin género identificable o fuera de los géneros permitidos para cada nivel.] 
+
+## [25/11] · [Selección de álbumes]
+Criterio: [Separar el mood y el idioma de la búsqueda de álbumes, y mostrar álbumes completos relacionados con los estilos, no compilaciones genéricas o singles. ✅]
+Aprendido: [Cada tipo de recomendación necesita sus propios filtros: mood e idioma enriquecen la búsqueda de canciones; las portadas de álbum se seleccionan por género, artista y nivel de exploración.] 
+
+## [25/11] · [Idioma y álbumes]
+Criterio: [Aplicar la preferencia de idioma también a la búsqueda de álbumes y evitar compilaciones sin un artista recomendado concreto. ✅]
+Aprendido: [La encuesta lleva idioma a la consulta de canciones y álbumes; además, excluye singles y recopilaciones en la sección de álbumes para reservarla a discos que se puedan explorar como álbumes.] 
+
+## [25/11] · [Cierre visible del resultado]
+Criterio: [Al terminar la encuesta, mostrar el comienzo de las recomendaciones con el titular entero, y respetar mejor el mercado correspondiente al idioma seleccionado. ✅]
+Aprendido: [La búsqueda en catálogo usa la tienda de EE. UU. si se elige únicamente inglés y la española para las demás combinaciones; el resultado se desplaza hasta su título y las miniaturas usan la URL de portada original del catálogo.] 
+
+## [25/11] · [Encuestas express, idioma y recorrido]
+Criterio: [Mantener la portada intacta, añadir una encuesta breve por nivel de descubrimiento, vistas previas y guardado en playlist; ofrecer interfaz ES/EN y avance con Enter. ✅ código preparado]
+Aprendido: [Las tres encuestas usan la búsqueda de catálogo existente con el nivel correspondiente y preferencias elegidas, y muestran sus propias canciones, álbumes, artistas y controles de audio. El selector traduce los textos de interfaz y conserva la preferencia local. El orden sigue siendo portada, encuesta principal, Descubre y Nosotros. Para guardar en Spotify todavía falta el Client ID; verificar la página publicada después de desplegar.]
+
+## [25/11] · [Estudio UNLOOP y método]
+Criterio: [Ampliar el recorrido con cartas visuales apiladas que abran la encuesta del nivel elegido, explicar el funcionamiento en tres pasos y presentar las canciones como una selección en arco con un reproductor integrado debajo. ✅]
+Aprendido: [La fila de recomendaciones destaca la canción seleccionada y sincroniza la portada central con los controles de fragmento. El Estudio UNLOOP permite elegir Familiar Territory, Crossover u Out of Comfort y abre la encuesta correspondiente. El bloque «Cómo funciona» explica respuestas, selección musical y escucha; se añadieron al menú y al mapa de scrolls. La composición deja espacio clicable para activar cada carta por separado.]
+
+## [25/11] · [Lectura de portada en móvil]
+Criterio: [Mantener la pregunta de portada completa en cuatro líneas sin recorte en pantallas estrechas. ✅]
+Aprendido: [La tipografía necesita un tamaño fluido específico para móvil; una regla final en la hoja de estilos reduce el tamaño en ese ancho sin alterar la composición de escritorio.]
+
+## [09/12] · [Portada breve, páginas de detalle y Spotify]
+Criterio: [Conservar la pregunta y la encuesta en el primer recorrido; resumir los apartados de portada y abrir páginas propias desde el menú. Añadir auras rainbow, mapa navegable, información de géneros, novedades y un estudio de playlists. ✅ código actualizado; Spotify pendiente de Client ID]
+Aprendido: [Las páginas Descubre, Cómo funciona, Sobre el proyecto, Novedades y Estudio amplían el contenido sin alargar la portada. Las recomendaciones se consultan en Spotify y los reproductores se enlazan con Spotify; para generar resultados hace falta Client ID y autorización. El estudio reordena canciones y crea una playlist para seguir con Mix desde Spotify; las transiciones no se procesan en UNLOOP. Las fotos nuevas toman como referencia la luz naranja y el movimiento de las capturas.]
+
+## [09/12] · [Menú navegable y portada concisa]
+Criterio: [Mantener la portada centrada en la pregunta y la encuesta; abrir las páginas desarrolladas desde el menú hamburguesa y facilitar el acceso desde una barra inferior. ✅]
+Aprendido: [El menú ahora usa un único control para abrir/cerrar y organiza sus destinos en columnas con descripciones. La portada conserva solo inicio y encuesta; los detalles están en páginas separadas. La barra inferior permite saltar a encuesta, Descubre, Novedades y Estudio. La conexión de Spotify y los accesos Google/Apple siguen pendientes de sus credenciales externas; Apple ID es autenticación, Apple Music requiere una integración musical aparte.]
+
+## [09/12] · [Navegación bajo la cabecera]
+Criterio: [Mover Inicio, Encuesta, Descubre, Novedades y Mezcla bajo la cabecera, junto al idioma, el acceso y el botón de tres barras. ✅]
+Aprendido: [La barra de accesos queda fija bajo la cabecera en escritorio y móvil; al abrir el menú de columnas se oculta para evitar que se solape con el panel.]

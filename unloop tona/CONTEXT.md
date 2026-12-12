@@ -1,0 +1,65 @@
+<!--
+CONTEXT.md · ¿De qué va mi proyecto y qué está decidido?
+Es el mapa de tu proyecto, no su documentación: lo mínimo para que alguien que
+no te conoce (persona o IA) entienda qué haces, con qué y qué está decidido.
+-->
+
+# CONTEXT · UNLOOP
+Última actualización: 09/12/2026
+
+## La pregunta
+¿POR QUÉ TENIENDO ACCESO A TANTA DIVERSIDAD MUSICAL, SEGUIMOS ESCUCHANDO LO QUE YA CONOCEMOS?
+
+## Los datos
+- Fuente 1: mi historial personal de Spotify (2018–2026): 1.873 horas de escucha, 53.385 reproducciones, 7.466 canciones, 2.249 artistas y 5.078 álbumes.
+- Fuente 2: encuesta de cinco preguntas integrada en la web, que recoge artistas, estilos, idiomas, moods y distancia de descubrimiento. No hay un registro centralizado de respuestas.
+- Las recomendaciones del catálogo Spotify requieren que la persona conecte la cuenta y autorice la app; la portada y encuesta siguen siendo públicas.
+- Las preferencias de encuestas guardadas se mantienen en el navegador; UNLOOP no analiza el historial de escucha ni las canciones del usuario en Spotify.
+- El inicio por correo y Google/Apple/Instagram requiere proyecto y credenciales de Supabase; Spotify requiere Client ID.
+- Spotify necesita su Client ID público en `config.js`; Google y Apple requieren proveedores configurados en Supabase. Conciertos necesita su clave de Ticketmaster.
+
+## El tono
+Cercano, curioso y dinámico, sin juzgar los gustos musicales.
+La web invita a usar lo conocido como punto de partida para explorar música nueva.
+
+## Referentes
+- Last.fm: seguimiento de las escuchas y evolución de hábitos, sin centrar la web solo en estadísticas.
+- Explore My Music Listening History y Spotify Wrapped: representación visual y narrativa progresiva, sin convertir UNLOOP en un resumen anual.
+- Contrarreferente: rankings sin contexto ni experiencia de exploración.
+
+## Decisiones
+- 18/11/2026 · UNLOOP representa la idea de romper el ciclo de escuchar siempre lo mismo.
+- 18/11/2026 · La portada principal mantiene una sola página con scrolls breves; los apartados desarrollados abren páginas propias desde el menú.
+- 25/11/2026 · La portada con la pregunta abre el recorrido; la encuesta es el segundo scroll y el CTA azul lleva hasta ella.
+- 18/11/2026 · La encuesta propia ofrece Familiar Territory, Crossover y Out of Comfort como distintos grados de descubrimiento.
+- 23/11/2026 · La identidad visual mantiene fondo negro, letras blancas, el logo UNLOOP y la onda con acentos amarillo, naranja, rosa, lila y azul.
+- 23/11/2026 · La pregunta de portada mantiene cuatro líneas exactas, con espacio claro entre el titular, el único botón y la onda.
+- 23/11/2026 · La conexión con Spotify es opcional; sin conectarla la encuesta sigue disponible.
+- 23/11/2026 · Las tarjetas de Descubre se abren de una en una y enlazan con la encuesta.
+- 25/11/2026 · Los accesos por correo y redes usan Supabase Auth; Spotify usa OAuth PKCE separado y permite añadir las canciones sugeridas a una playlist.
+- 25/11/2026 · Familiar Territory, Crossover y Out of Comfort tienen encuestas breves propias con recomendaciones del catálogo; el idioma de interfaz puede alternarse entre español e inglés.
+- 25/11/2026 · El resultado visual presenta canciones en una fila de portadas en arco con un reproductor integrado; el Estudio UNLOOP selecciona y abre una ruta de descubrimiento y «Cómo funciona» explica el proceso en tres pasos.
+- 09/12/2026 · La portada resume el proyecto y mantiene la encuesta en el segundo scroll. Descubre, Cómo funciona, Sobre el proyecto, Novedades y Estudio UNLOOP tienen páginas desarrolladas, con mapa interactivo y efectos de aura rainbow.
+- 09/12/2026 · Las recomendaciones y sus enlaces usan el catálogo Spotify, no Apple Music. El estudio ordena canciones y prepara playlists; las transiciones Mix se configuran dentro de Spotify.
+
+## Hipótesis (sin comprobar)
+- Partir de los gustos personales y ofrecer distintos niveles de descubrimiento puede animar a encontrar música nueva.
+- Una experiencia visual e interactiva puede hacer más atractivo ese descubrimiento.
+
+## Descartado
+- 23/11/2026 · Acceso automático al historial de Spotify: solo se consultan datos si cada persona conecta su cuenta y concede permisos.
+- 18/11/2026 · Crear un Spotify Wrapped personal: UNLOOP usa la información para descubrir música, no solo para mostrar rankings.
+
+## Estado
+Hecho: análisis inicial de mi historial y referentes; definición de UNLOOP; portada de scroll breve y páginas de detalle, encuesta que usa el catálogo Spotify cuando la cuenta está conectada, base de acceso con Supabase y experiencia de ordenación de playlists.
+
+Siguiente: introducir el Client ID de Spotify, configurar Supabase y Google/Apple, añadir la clave de Ticketmaster y probar el flujo publicado con las cuentas de demo autorizadas.
+
+La encuesta principal avanza con Enter. Las encuestas express muestran resultados del catálogo Spotify en reproductores integrados. Para iniciar la conexión de Spotify aún hace falta el Client ID. La función Mix pertenece a Spotify; UNLOOP deja lista la secuencia y crea la playlist.
+
+
+## Actualización · Resultado de la encuesta (25/11/2026)
+Al terminar las preguntas, UNLOOP busca canciones, álbumes y artistas del catálogo Spotify usando los artistas favoritos, géneros, idioma, mood y nivel de descubrimiento. Muestra portadas y reproductores incrustados de Spotify; para generar el resultado hay que conectar una cuenta autorizada.
+
+## Actualización · Menú y recorrido corto (09/12/2026)
+La portada se centra en la pregunta y la encuesta. El menú hamburguesa organiza los destinos en columnas y la barra de accesos fija queda bajo la cabecera para saltar entre Inicio, Encuesta, Descubre, Novedades y Estudio. Spotify, Google y Apple vuelven a UNLOOP tras autorizarse cuando estén configuradas sus credenciales. Apple ID autentica la cuenta; Apple Music requiere una conexión musical distinta con MusicKit.
