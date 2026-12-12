@@ -23,6 +23,16 @@ Una referencia concreta pesa más que un género amplio. Cada propuesta explica 
 Cercano, curioso y dinámico, sin juzgar los gustos musicales.
 La web invita a usar lo conocido como punto de partida para explorar música nueva.
 
+## Dirección visual
+
+La referencia de identidad es la [memoria de UNLOOP en Figma](https://www.figma.com/design/iaJhJueQ6Nq8lml3gM8ZzR/MEM%C3%93RIA-UNLOOP?node-id=0-1). Consultar el [Style Tile](https://www.figma.com/design/iaJhJueQ6Nq8lml3gM8ZzR/MEM%C3%93RIA-UNLOOP?node-id=171-212), el [sistema visual](https://www.figma.com/design/iaJhJueQ6Nq8lml3gM8ZzR/MEM%C3%93RIA-UNLOOP?node-id=183-212) y la [portada del prototipo](https://www.figma.com/design/iaJhJueQ6Nq8lml3gM8ZzR/MEM%C3%93RIA-UNLOOP?node-id=166-258).
+
+- **Base y acentos.** Negro `#000000`, blanco `#FFFFFF` y superficies oscuras `#1F1D1D` y `#302F2F`. Los acentos de la memoria son naranja `#FF7D00`, amarillo `#EEC800`, rosa `#FF0EB8`, lila `#A43BF1` y azul `#2037DC`. El rosa identifica la opción activa del menú. La onda combina los acentos; los textos de lectura mantienen el contraste de la base.
+- **Tipografía.** Archivo Black para los titulares, con referencias de escritorio de 128 px para display, 64 px para H1 y 40 px para H2. TikTok Sans para cuerpo y menú, con 20 px como referencia y 140 % de interlineado para el cuerpo. Ajustar la escala a cada pantalla.
+- **Portada y navegación.** Menú flotante redondeado, titular grande, una acción principal y la onda multicolor como firma y separador. Tomar del ejemplo «discover.» la claridad de la portada y de las filas de tarjetas. Usar Cosmos y Aesop como referencias de jerarquía y navegación.
+- **Encuesta y resultados.** Dar protagonismo a una pregunta cada vez, con opciones breves y estados de selección claros. En resultados, dar prioridad a la portada, el título, el artista y el motivo de la recomendación. La galería recoge el gesto de pasar discos del prototipo y debe poder recorrerse también con botones y teclado.
+- **Movimiento.** La entrada de formas y la onda acompañan el recorrido. Mantener el contenido accesible desde el inicio y ofrecer una versión sin movimiento cuando la persona lo prefiera.
+
 ## Referentes
 - Last.fm: seguimiento de las escuchas y evolución de hábitos, sin centrar la web solo en estadísticas.
 - Explore My Music Listening History y Spotify Wrapped: representación visual y narrativa progresiva, sin convertir UNLOOP en un resumen anual.
