@@ -34,16 +34,67 @@ header{position:relative;z-index:2;width:min(1100px,calc(100% - 2*var(--gutter))
 #account-nav{background:#fff;color:#161414;border-radius:99px;padding:8px 14px}.hero{margin:0;min-height:clamp(470px,70vh,760px);display:flex;justify-content:center;align-items:center;overflow:hidden;position:relative;padding:clamp(54px,9vw,116px) var(--gutter) clamp(110px,16vw,205px);text-align:center;background:#000;border-radius:0}.hero h1{max-width:11ch;margin:14px auto 18px;font-size:clamp(2.9rem,8.4vw,8rem);line-height:.98}.hero p:not(.tag){margin-inline:auto}.hero .tag{color:#fff}.action{background:var(--pink);color:#090006}.action:hover{background:#ff80d9}.hero-wave{display:block;width:100%;height:124px;position:absolute;bottom:10px;left:0;pointer-events:none}
 .section{padding-top:clamp(48px,6vw,90px);padding-bottom:clamp(48px,6vw,90px)}.map{background:radial-gradient(ellipse at 50% 50%,#2d1637,#17121a 75%)}.pin.seed,.choice:has(input:checked){background:#3d1835;border-color:var(--pink)}.modes button[aria-pressed=true],.pin[aria-pressed=true]{color:#080005}.project{background:#1f1d1d}.explorer,.profile{background:#1f1d1d}.profile{border-radius:18px}.hero .action{margin-top:25px}.shelf{border-top:1px solid #302f2f;padding-top:28px}.card:nth-child(1){--cover:#2037dc;--groove:#0f1759}.card:nth-child(2){--cover:#ff7d00;--groove:#661d06}.card:nth-child(3){--cover:#a43bf1;--groove:#411467}.card:nth-child(4){--cover:#eec800;--groove:#695708}.preview-notice{color:var(--dim);margin:0 0 18px;max-width:64ch}.survey-progress{display:flex;align-items:center;gap:14px;margin-top:20px}.survey-progress progress{max-width:160px;accent-color:var(--pink)}.survey-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.survey-actions button:disabled{opacity:.45;cursor:default}.recommendation-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 20px;gap:9px;border-bottom:1px solid var(--line)}.recommendation-list button{min-width:0;text-align:left;overflow-wrap:anywhere}.recommendation-list button[aria-pressed=true]{border-color:var(--pink);background:#3d1835}.recommendation-list small{display:block;color:var(--dim)}.why{border-left:2px solid var(--pink);padding-left:12px}.intro p{max-width:36ch}
 @media(max-width:640px){header{justify-content:center;gap:8px 12px;border-radius:22px}header nav{justify-content:center;gap:8px 14px}header nav a{font-size:.9rem}.hero-wave{height:92px}.recommendation-list{grid-template-columns:1fr}.hero{min-height:490px}}
+
+/* The frame, spacing and controls follow the memory's visual system. */
+:root{--gutter:clamp(24px,8.333vw,120px);--surface:#1f1d1d;--card-radius:24px;--muted:#c5c2c2}
+header{width:min(1200px,calc(100% - 2 * var(--gutter)));margin-block:24px 0;border-radius:999px;padding:7px 10px 7px 18px;min-height:62px}
+.wordmark img{width:53px}
+header nav{gap:clamp(13px,4vw,58px)}
+header nav a[aria-current]{color:var(--pink)}
+#account-nav{padding:9px 22px;font-weight:700}
+.hero{min-height:clamp(550px,77vh,810px);padding-bottom:clamp(145px,17vw,240px)}
+.hero h1{max-width:9ch;font-size:clamp(3rem,9vw,8rem);line-height:.95;margin:0 auto 20px}
+.hero .tag{font:400 clamp(1.2rem,2.8vw,2.5rem)/1.08 "Archivo Black","Arial Black",system-ui,sans-serif;letter-spacing:-.045em;text-transform:none}
+.hero p:not(.tag){margin-top:14px}
+.hero-wave{bottom:clamp(18px,5vw,68px);height:clamp(88px,12vw,165px)}
+.action{background:#fff;color:#171515;border-color:#fff;border-radius:999px}
+.action:hover{background:#f0ebee;border-color:#f0ebee}
+.secondary,.modes button{border-radius:999px;background:transparent;border-color:#888;color:#fff}
+.secondary:hover,.modes button:hover{border-color:var(--pink)}
+.modes button[aria-pressed=true]{background:var(--pink);color:#14000c;border-color:var(--pink)}
+.section{padding-block:clamp(60px,8.333vw,120px);border-top:1px solid #302f2f}
+.shelf{margin:0;padding:clamp(54px,8.333vw,120px) var(--gutter)}
+.shelf-heading{margin-bottom:clamp(24px,4vw,56px)}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,26px);align-items:end}
+.card:nth-child(1){--gradient:linear-gradient(142deg,#2037dc 8%,#a43bf1);--raise:0px;--tilt:-7deg}
+.card:nth-child(2){--gradient:linear-gradient(155deg,#a43bf1 8%,#ff0eb8);--raise:35px;--tilt:-4deg}
+.card:nth-child(3){--gradient:linear-gradient(152deg,#ff7d00 12%,#eec800);--raise:35px;--tilt:4deg}
+.card:nth-child(4){--gradient:linear-gradient(150deg,#ff0eb8 12%,#2037dc);--raise:0px;--tilt:7deg}
+.cover{aspect-ratio:auto;height:calc(clamp(110px,16vw,273px) + var(--raise));border-radius:var(--card-radius);background:var(--gradient);transform:rotate(var(--tilt));transition:transform .22s ease-out;backface-visibility:hidden}
+.cover::before,.cover::after{display:none}
+.card:hover .cover,.card:focus-visible .cover{transform:rotate(0deg) translateY(-4px)}
+.card h3{margin-top:18px;font-weight:700}
+.profile,.explorer{border-radius:var(--card-radius)}
+.account-form{max-width:460px;margin-inline:auto;background:#000;border:0;padding:0}
+.account-form h3,.account-form>p{text-align:center}
+.account-form .modes{justify-content:center;margin-top:20px}
+.account-form .account-fields input{border-radius:999px;background:var(--surface);padding-inline:16px}
+.account-form .action{width:100%}
+.survey-progress{margin-bottom:22px}.survey-progress progress{height:9px}.survey-progress .label{color:var(--pink)}
+.choice{border-radius:999px}
+.intro,.project{column-gap:clamp(32px,7vw,100px)}
+.intro{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:end}
+.project{grid-template-columns:minmax(0,4fr) minmax(0,8fr);background:#000}
+.recommendation-list .secondary{border-radius:var(--card-radius);padding:14px 17px}
+.entry-scene{position:fixed;z-index:8;inset:0;display:none;place-items:center;background:#000;overflow:hidden;pointer-events:none}
+.entry-scene.play{display:grid;animation:entry-release 750ms 4s both}
+.entry-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:2px;place-items:stretch}
+.entry-grid i{display:block;border-radius:50%;background:var(--blob)}
+.entry-scene strong{position:relative;font:400 clamp(2.8rem,15vw,11rem)/1 "Archivo Black","Arial Black",system-ui,sans-serif;letter-spacing:-.06em;text-shadow:0 2px 20px #0009}
+@keyframes entry-release{0%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media(max-width:720px){header{width:calc(100% - 2 * var(--gutter));border-radius:28px;justify-content:space-between;gap:6px}.wordmark img{width:42px}header nav{gap:8px 13px}.hero{min-height:560px}.intro,.project{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 17px}.card:nth-child(n){--raise:0px}.cover{height:clamp(115px,31vw,206px);border-radius:20px}.entry-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.entry-scene.play{display:none}.cover{transition:none}}
 </style>
 </head>
 <body id="inicio">
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<header><a href="#inicio" class="wordmark" aria-label="UNLOOP, inicio"><img src="unloop-logo.png" width="240" height="230" alt="UNLOOP"></a><nav aria-label="Navegación principal"><a href="#inicio">Inicio</a><a href="#mapa">Explorar</a><a href="#proyecto">El proyecto</a></nav></header>
+<header><a href="#inicio" class="wordmark" aria-label="UNLOOP, inicio"><img src="unloop-logo.png" width="240" height="230" alt="UNLOOP"></a><nav aria-label="Navegación principal"><a href="#inicio" aria-current="location">Inicio</a><a href="#mapa">Explorar</a><a href="#proyecto">El proyecto</a></nav></header>
+<div class="entry-scene" id="entry-scene" aria-hidden="true"><div class="entry-grid" id="entry-grid"></div><strong>UNLOOP</strong></div>
 <main id="contenido">
-<section class="hero" aria-labelledby="title"><div><p class="tag">Break the listening loop</p><h1 id="title">Sal de tu bucle musical.</h1><p>Parte de lo que ya escuchas y descubre canciones y artistas que te lleven a otro sitio.</p><a class="action" href="#mapa">Encuentra tu próximo loop</a></div><canvas id="hero-wave" class="hero-wave" aria-hidden="true"></canvas></section>
+<section class="hero" aria-labelledby="title"><div><h1 id="title">Sal de tu bucle musical.</h1><a class="action" href="#mapa">Encuentra tu próximo loop</a></div><canvas id="hero-wave" class="hero-wave" aria-hidden="true"></canvas></section>
 <section class="shelf" aria-labelledby="shelf-title"><div class="shelf-heading"><h2 id="shelf-title">Escuchas para empezar</h2><a href="#mapa">Explorar el mapa</a></div><div class="cards" id="cards"></div></section>
 <section class="section" id="mapa" aria-labelledby="map-title">
-<p class="label">Descubrimiento musical</p><div class="intro"><h2 id="map-title">Tu mapa musical.</h2><p>Tus gustos marcan el centro. Tú decides cuánto quieres alejarte.</p></div>
+<div class="intro"><h2 id="map-title">Tu mapa musical.</h2></div>
 <p class="preview-notice">Vista pública para probar la encuesta y el mapa. Tus respuestas se guardan solo en este navegador.</p>
 <form class="profile" id="profile" hidden>
 <h3>¿Qué escuchas en bucle?</h3>
@@ -90,7 +141,7 @@ header{position:relative;z-index:2;width:min(1100px,calc(100% - 2*var(--gutter))
 <div class="pager" id="pager"><button class="secondary" id="prev" type="button">Anterior</button><span class="counter" id="count" role="status"></span><button class="secondary" id="next" type="button">Siguiente</button></div></div>
 <p class="status" id="feedback" role="status"></p>
 </section>
-<section class="section project" id="proyecto" aria-labelledby="project-title"><div><p class="label">El proyecto</p><h2 id="project-title">¿Por qué volvemos siempre a lo mismo?</h2></div><div><p>UNLOOP parte de una pregunta de la memoria: si tenemos tanta música a mano, ¿por qué acabamos escuchando a los mismos artistas?</p><p>El mapa convierte esa costumbre en un punto de partida. En el centro está lo familiar. A medida que te alejas, cambian los géneros y las formas de escuchar.</p><details><summary>Cómo funciona esta versión</summary><p>La encuesta cruza tus gustos con un catálogo editorial provisional. El mapa excluye las canciones y los artistas que indiques que ya conoces. Las búsquedas se abren en Spotify o Apple Music.</p></details></div></section>
+<section class="section project" id="proyecto" aria-labelledby="project-title"><div><h2 id="project-title">¿Por qué volvemos siempre a lo mismo?</h2></div><div><p>UNLOOP parte de una pregunta de la memoria: si tenemos tanta música a mano, ¿por qué acabamos escuchando a los mismos artistas?</p><p>El mapa convierte esa costumbre en un punto de partida. En el centro está lo familiar. A medida que te alejas, cambian los géneros y las formas de escuchar.</p><details><summary>Cómo funciona esta versión</summary><p>La encuesta cruza tus gustos con un catálogo editorial provisional. El mapa excluye las canciones y los artistas que indiques que ya conoces. Las búsquedas se abren en Spotify o Apple Music.</p></details></div></section>
 </main>
 <footer><span>© 2026 UNLOOP</span><a href="https://www.figma.com/design/iaJhJueQ6Nq8lml3gM8ZzR/MEM%C3%93RIA-UNLOOP?node-id=0-1">Ver memoria en Figma</a><a href="#inicio">Volver arriba</a></footer>
 <style>.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</style>
@@ -509,6 +560,35 @@ for(const button of modeButtons) button.addEventListener('click',()=>{mode=Numbe
 for(const button of kindButtons) button.addEventListener('click',()=>{kind=button.dataset.kind;page=0;render()});
 byId('prev').addEventListener('click',()=>{page--;render();if(byId('prev').disabled)byId('next').focus()});
 byId('next').addEventListener('click',()=>{page++;render();if(byId('next').disabled)byId('prev').focus()});
+function setNavigation(){
+ const target = location.hash || '#inicio';
+ const navLinks = [...document.querySelectorAll('header nav a')];
+ for(const link of navLinks){
+   if(link.getAttribute('href')===target && link.id!=='account-nav') link.setAttribute('aria-current','location');
+   else link.removeAttribute('aria-current');
+ }
+}
+window.addEventListener('hashchange',setNavigation);
+setNavigation();
+
+if(!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+ let seen = false;
+ try {
+   seen = sessionStorage.getItem('unloop-entry')==='seen';
+   sessionStorage.setItem('unloop-entry','seen');
+ } catch {}
+ if(!seen){
+   const palette = ['#2037DC','#A43BF1','#FF0EB8','#FF7D00','#EEC800'];
+   const columns = [[1,2,2,3,3,4,4],[0,0,1,2,2,3,3],[0,1,2,2,3,4,4],[0,1,2,3,3,3,4]];
+   byId('entry-grid').append(...columns.flat().map((color,index)=>{
+     const circle = document.createElement('i');
+     const adjacent = Math.min(color+1,palette.length-1);
+     circle.style.setProperty('--blob',index%3===2 ? 'linear-gradient(130deg,'+palette[color]+','+palette[adjacent]+')' : palette[color]);
+     return circle;
+   }));
+   byId('entry-scene').classList.add('play');
+ }
+}
 const observer = new ResizeObserver(drawOrbit);
 observer.observe(byId('graph'));
 new ResizeObserver(drawWave).observe(byId('hero-wave'));
