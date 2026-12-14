@@ -43,6 +43,7 @@ La web invita a usar lo conocido como punto de partida para explorar música nue
 - 09/12/2026 · Las recomendaciones y sus enlaces usan el catálogo Spotify, no Apple Music. El estudio ordena canciones y prepara playlists; las transiciones Mix se configuran dentro de Spotify.
 - 14/12/2026 · La memoria de Figma concreta la paleta semántica: naranja/amarillo para lo familiar, rosa/lila para el cruce y azul para lo desconocido. Negro, blanco y carbón dominan; Archivo Black y TikTok Sans se mantienen. El aura de cada ruta puede variar según su distancia.
 - 14/12/2026 · Los frames de «Capturas de la web» y sus notas definen la secuencia real: entrada de círculos, portada, pasos, encuesta de cinco partes, mapa de resultados, recomendaciones en cartas y lista local. Seguir ese orden y sus textos al implementar.
+- 14/12/2026 · Las capturas más recientes de la web en Figma son la referencia visual directa: cabecera en una píldora con navegación y menú; portada «Break the listening loop» con la pregunta, dos CTA y onda; tarjetas de encuestas y bloque «Tus resultados».
 
 ## Hipótesis (sin comprobar)
 - Partir de los gustos personales y ofrecer distintos niveles de descubrimiento puede animar a encontrar música nueva.

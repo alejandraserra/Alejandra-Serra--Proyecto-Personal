@@ -163,3 +163,7 @@ Aprendido: [La guía ya se reflejaba en la onda y en las tarjetas; se precisó e
 ## [14/12] · [Implementación de los frames de Figma]
 Criterio: [Usar los frames y sus anotaciones como especificación de las pantallas reales, incluida la secuencia de encuesta y resultados. ✅]
 Aprendido: [Se incorporó la entrada de círculos que desaparecen, el recorrido de cinco pasos en orden artistas, estilos, energía, idioma y distancia, y una barra de distancia sincronizada con los niveles de descubrimiento. La composición de cartas conserva enlaces, guardado local y escucha de Spotify cuando hay conexión.]
+
+## [14/12] · [Ajuste a las capturas actuales de Figma]
+Criterio: [Reproducir la cabecera, portada, tarjetas de encuesta y resultados que aparecen en las capturas actuales de la web en Figma; conectar las tarjetas con sus encuestas. ✅]
+Aprendido: [La portada ahora muestra la navegación en píldora, el titular y la pregunta con dos CTA y la onda abajo. Encuestas presenta los tres formatos, sus métricas y los resultados guardados; la encuesta de descubrimiento y las dos rápidas tienen preguntas y rutas de catálogo propias.]

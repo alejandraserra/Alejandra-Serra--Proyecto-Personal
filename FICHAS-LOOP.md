@@ -121,3 +121,11 @@ La portada de UNLOOP mantiene secciones de scroll breves; los apartados desarrol
 - **Decide Alejandra:** el diseño, los textos y el orden definidos en Figma, junto con el tono visual y las interacciones preferidas.
 - **Decide Codex:** cómo trasladar cada frame a HTML, CSS y JavaScript, manteniendo accesibles las interacciones y el comportamiento móvil.
 - **Verifican:** Alejandra contrasta la composición y el contenido con los frames; Codex revisa el orden artistas, estilos, energía, idioma y distancia, el avance con Enter, la barra sincronizada y los estados de recomendaciones.
+
+## Ficha 16 · Capturas actuales de la web
+
+**Objetivo:** ajustar la portada, la cabecera, las tarjetas de Encuestas y el bloque de resultados para que sigan las capturas actuales del Figma.
+
+- **Decide Alejandra:** la composición exacta de las capturas, los nombres y textos de las tres encuestas, y el peso visual de cada apartado.
+- **Decide Codex:** adaptar esos elementos al HTML y estilos existentes, conectar las tres tarjetas con sus encuestas y mantener el menú operativo.
+- **Verifican:** Alejandra compara la web con las capturas del Figma; Codex revisa enlaces del menú, apertura de las tres encuestas, avance, consulta a Spotify y actualización del resumen de resultados.

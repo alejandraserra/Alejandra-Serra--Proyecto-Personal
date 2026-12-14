@@ -14,6 +14,7 @@ let pageLanguage = 'es';
 try { pageLanguage = localStorage.getItem('unloop_language') || 'es'; } catch { /* El idioma también funciona sin almacenamiento local. */ }
 const languagePairs = {
   'UNLOOP PRESENTA · TU MAPA MUSICAL':'UNLOOP PRESENTS · YOUR MUSIC MAP',
+  'Encuestas':'Surveys','Empezar las encuestas':'Start the surveys','Ir al tocadiscos':'Go to the turntables','Tocadiscos':'Turntables','Explorar':'Explore','Sobre UNLOOP':'About UNLOOP','5 preguntas':'5 questions','6 preguntas':'6 questions','3 preguntas':'3 questions','Encuesta de descubrimiento':'Discovery survey','¿Cuánto repites?':'How much do you repeat?','¿Qué te apetece hoy?':'What are you in the mood for?','Tres maneras de empezar. Ninguna tarda más de un minuto.':'Three ways to start. Each takes a minute or less.','Tus artistas, géneros, energía e idiomas. Te devuelve recomendaciones en tres niveles.':'Your artists, genres, energy and languages. Get recommendations across three levels.','Un test rápido para saber lo cerrado que está tu bucle de escucha.':'A quick test to see how closed your listening loop is.','Dinos el momento y el mood y te hacemos una playlist para el tocadiscos.':'Tell us the moment and mood and we’ll make a turntable playlist.','preguntas en total':'questions in total','cada una, como mucho':'each, at most','niveles de descubrimiento':'discovery levels','Tus resultados':'Your results','Lo último que has hecho en las encuestas. Se actualiza cada vez que repites una.':'Your latest survey results. They update each time you take one.','Todavía no la has hecho.':'You haven’t taken it yet.','Descubre lo cerrado que está tu bucle.':'See how closed your loop is.','Una playlist según tu momento y tu mood.':'A playlist for your moment and mood.','Empezar →':'Start →','← Volver a encuestas':'← Back to surveys','¿Qué géneros escuchas más?':'Which genres do you listen to most?','Elige los que suenen en tu día a día.':'Choose the sounds that are part of your day.','¿Cómo te gusta la música?':'How do you like your music?','Para afinar tus recomendaciones.':'To fine-tune your recommendations.','Tranquila':'Calm','Para concentrarme o relajarme.':'To focus or relax.','Equilibrada':'Balanced','Un poco de todo.':'A bit of everything.','Con energía':'Energetic','Para moverme y bailar.':'To move and dance.','Me da igual':'No preference','Sorpréndeme.':'Surprise me.','¿Cuánto quieres salir de tu bucle?':'How far do you want to get out of your loop?','Mueve el control: más a la derecha, más lejos.':'Move the control: farther right means further out.','Un poco':'A little','Bastante':'Quite a bit','Llévame lejos':'Take me far','Equilibra entre los tres niveles.':'Balance the three levels.','Reggaetón':'Reggaeton','Hip hop':'Hip hop','Pop latino':'Latin pop','Cantautor':'Singer-songwriter','Clásica':'Classical','Bossa nova':'Bossa nova','Folk':'Folk','Salsa':'Salsa','Cumbia':'Cumbia','Chanson':'Chanson','City pop':'City pop',
   '¿POR QUÉ TENIENDO ACCESO A':'WITH SO MUCH MUSIC AT OUR FINGERTIPS,',
   'TANTA DIVERSIDAD MUSICAL,':'WHY DO WE KEEP',
   'SEGUIMOS ESCUCHANDO LO QUE':'LISTENING TO THE SAME',
@@ -79,13 +80,30 @@ function applyLanguage() {
     if (translated) el.setAttribute(attr, translated);
   }));
   document.documentElement.lang = pageLanguage;
-  const selector = document.querySelector('#language-select'); if (selector && selector.value !== pageLanguage) selector.value = pageLanguage;
+  document.querySelectorAll('#language-select, #language-select-menu').forEach(selector => { if (selector.value !== pageLanguage) selector.value = pageLanguage; });
   document.title = pageLanguage === 'en' ? 'UNLOOP — Break the listening loop' : 'UNLOOP — Break the listening loop';
 }
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 }
+
+function updateSurveyResultCard(kind, count, summary) {
+  const index = kind === 'repeat' ? 1 : kind === 'mood' ? 2 : 0;
+  const card = document.querySelectorAll('.preview-result-card')[index];
+  if (!card) return;
+  card.querySelector('strong').textContent = String(count);
+  card.querySelector('p').textContent = summary;
+  try {
+    const saved = JSON.parse(localStorage.getItem('unloop_survey_results') || '{}');
+    saved[kind] = { count, summary };
+    localStorage.setItem('unloop_survey_results', JSON.stringify(saved));
+  } catch { /* El resultado visible no depende del almacenamiento. */ }
+}
+try {
+  const savedResults = JSON.parse(localStorage.getItem('unloop_survey_results') || '{}');
+  Object.entries(savedResults).forEach(([kind, result]) => updateSurveyResultCard(kind, result.count, result.summary));
+} catch { /* La página se inicia con los estados vacíos de Figma. */ }
 
 function setStep(index) {
   step = index;
@@ -226,6 +244,7 @@ async function showRecommendations() {
   document.querySelector('#player-progress').style.width = '0%';
   form.hidden = true;
   results.hidden = false;
+  updateSurveyResultCard('discovery', loop.picks.length, `Selección lista · ${loop.distance}`);
   progressFill.style.width = '100%';
   stepLabel.textContent = 'MAPA COMPLETADO';
   percentLabel.textContent = '100%';
@@ -286,11 +305,11 @@ form.addEventListener('keydown', event => {
 });
 
 // Selector de idioma y encuestas express de Descubre.
-document.querySelector('#language-select')?.addEventListener('change', event => {
+document.querySelectorAll('#language-select, #language-select-menu').forEach(selector => selector.addEventListener('change', event => {
   pageLanguage = event.target.value === 'en' ? 'en' : 'es';
   try { localStorage.setItem('unloop_language', pageLanguage); } catch { /* El idioma sigue activo durante esta visita. */ }
   applyLanguage();
-});
+}));
 applyLanguage();
 
 const pathDialog = document.querySelector('#path-quiz-dialog');
@@ -321,14 +340,43 @@ function playPathPick(index, autoplay = true) {
   pathAudio.src = pick.preview; pathAudio.currentTime = 0;
   if (autoplay) pathAudio.play().then(() => { button.textContent = 'Ⅱ'; }).catch(() => {});
 }
-function openPathQuiz(mode) {
+function openPathQuiz(mode, quickSurvey = 'path') {
   pathMode = mode;
-  document.querySelector('#path-quiz-kicker').textContent = `${pathMode.toLocaleUpperCase()} · 2 PREGUNTAS`;
-  document.querySelector('#path-quiz-title').textContent = pathMode === 'Familiar Territory' ? 'Quédate cerca.' : pathMode === 'Crossover' ? 'Prueba una conexión nueva.' : 'Sal de tu zona conocida.';
+  window.unloopQuickSurvey = quickSurvey;
+  document.querySelectorAll('.quick-repeat-field').forEach(field => { field.hidden = quickSurvey !== 'repeat'; });
+  document.querySelector('#path-quiz-kicker').textContent = quickSurvey === 'repeat' ? '6 PREGUNTAS · 1 MINUTO' : quickSurvey === 'mood' ? '3 PREGUNTAS · 1 MINUTO' : `${pathMode.toLocaleUpperCase()} · 2 PREGUNTAS`;
+  document.querySelector('#path-quiz-title').textContent = quickSurvey === 'repeat' ? '¿Cuánto repites?' : quickSurvey === 'mood' ? '¿Qué te apetece hoy?' : pathMode === 'Familiar Territory' ? 'Quédate cerca.' : pathMode === 'Crossover' ? 'Prueba una conexión nueva.' : 'Sal de tu zona conocida.';
+  document.querySelector('.path-quiz-intro').textContent = quickSurvey === 'repeat' ? 'Seis decisiones rápidas para entender tu bucle y abrirlo un poco.' : quickSurvey === 'mood' ? 'Tres decisiones y una playlist para el momento que tienes ahora.' : 'Dos decisiones rápidas y una selección musical nueva.';
   pathForm.hidden = false; document.querySelector('#path-quiz-results').hidden = true; pathForm.reset(); pathError.textContent = '';
   pathDialog.showModal();
 }
-document.querySelectorAll('[data-path-quiz]').forEach(button => button.addEventListener('click', () => openPathQuiz(button.dataset.pathQuiz)));
+document.querySelectorAll('[data-path-quiz]').forEach(button => button.addEventListener('click', event => {
+  event.preventDefault();
+  openPathQuiz(button.dataset.pathQuiz, button.dataset.quickSurvey || 'path');
+}));
+document.querySelectorAll('[name="repeat-frequency"]').forEach(radio => radio.addEventListener('change', () => {
+  if (!radio.checked) return;
+  const slider = document.querySelector('#path-distance-slider');
+  const suggestedDistance = radio.value === 'Mucho' ? 0 : radio.value === 'Poco' ? 2 : 1;
+  slider.value = String(suggestedDistance);
+  const percent = suggestedDistance * 50;
+  slider.style.setProperty('--range-progress', `${percent}%`);
+}));
+document.querySelectorAll('[data-open-main-survey]').forEach(button => button.addEventListener('click', event => {
+  event.preventDefault();
+  const section = document.querySelector('#encuesta');
+  section.classList.add('main-survey-open');
+  document.querySelector('#main-survey-layout').hidden = false;
+  document.querySelector('#results-preview').hidden = true;
+  document.querySelector('#main-survey-layout').scrollIntoView({ behavior:'smooth', block:'start' });
+  document.querySelector('#artist-query').focus({ preventScroll:true });
+}));
+document.querySelector('[data-close-main-survey]')?.addEventListener('click', () => {
+  document.querySelector('#encuesta').classList.remove('main-survey-open');
+  document.querySelector('#main-survey-layout').hidden = true;
+  document.querySelector('#results-preview').hidden = false;
+  document.querySelector('#encuesta').scrollIntoView({ behavior:'smooth', block:'start' });
+});
 const quickRoute = new URLSearchParams(location.search).get('express');
 if (['Familiar Territory', 'Crossover', 'Out of Comfort'].includes(quickRoute)) setTimeout(() => openPathQuiz(quickRoute), 80);
 document.querySelector('#path-quiz-close').addEventListener('click', () => { pathAudio.pause(); pathDialog.close(); });
@@ -339,7 +387,12 @@ pathForm.addEventListener('submit', async event => {
   if (!genres.length) { pathError.textContent = 'Elige al menos un sonido para orientar tus recomendaciones.'; return; }
   const mood = pathForm.querySelector('[name="path-mood"]:checked')?.value || 'Inspiración';
   const language = document.querySelector('#path-language').value;
-  const loop = { artists: [], genres, languages: language === 'Cualquier idioma' ? [] : [language], moods: [mood], distance: pathMode, picks: [] };
+  const quickSurvey = window.unloopQuickSurvey || 'path';
+  const distanceValues = ['Familiar Territory','Crossover','Out of Comfort'];
+  const repeatDistance = distanceValues[Number(document.querySelector('#path-distance-slider')?.value ?? 1)] || pathMode;
+  const artistSeed = quickSurvey === 'repeat' ? window.UnloopArtists.readNames(document.querySelector('#repeat-artist-seed').value) : [];
+  const loop = { artists: artistSeed, genres, languages: language === 'Cualquier idioma' ? [] : [language], moods: [mood], distance: quickSurvey === 'repeat' ? repeatDistance : pathMode, picks: [] };
+  pathMode = loop.distance;
   if (!window.UnloopSpotify?.isConnected()) {
     pathError.textContent = 'Conecta Spotify en «Inicia sesión» para consultar sus canciones y crear este loop.';
     document.querySelector('#sign-in-link').click();
@@ -354,7 +407,7 @@ pathForm.addEventListener('submit', async event => {
     document.querySelector('#path-album-recommendations').innerHTML = loop.albums.length ? renderMiniCards(loop.albums, 'ÁLBUM') : '<p class="catalog-empty">Prueba otro sonido para encontrar álbumes.</p>';
     document.querySelector('#path-artist-recommendations').innerHTML = loop.recommendedArtists.length ? renderMiniCards(loop.recommendedArtists, 'ARTISTA') : '<p class="catalog-empty">Prueba otro sonido para encontrar artistas.</p>';
     document.querySelector('#path-result-heading').textContent = pathMode === 'Familiar Territory' ? 'Nuevos sonidos familiares' : pathMode === 'Crossover' ? 'Un puente hacia otro sonido' : 'Fuera de tu loop habitual';
-    pathPicks = loop.picks; playPathPick(Math.min(2, loop.picks.length - 1), false); pathForm.hidden = true; document.querySelector('#path-quiz-results').hidden = false; applyLanguage();
+    pathPicks = loop.picks; playPathPick(Math.min(2, loop.picks.length - 1), false); pathForm.hidden = true; document.querySelector('#path-quiz-results').hidden = false; updateSurveyResultCard(quickSurvey === 'path' ? 'repeat' : quickSurvey, loop.picks.length, `Playlist lista · ${loop.distance}`); applyLanguage();
   } catch (cause) { pathError.textContent = cause.message || 'No encontramos sugerencias. Prueba con otra combinación.'; }
   finally { submit.disabled = false; submit.innerHTML = 'ENCUENTRA MI SIGUIENTE LOOP <span>↗</span>'; applyLanguage(); }
 });

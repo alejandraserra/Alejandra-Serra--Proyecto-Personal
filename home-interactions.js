@@ -50,16 +50,23 @@
   const distanceSlider = document.querySelector('#discovery-distance-slider');
   const distanceRadios = [...document.querySelectorAll('input[name="distance"]')];
   const distanceNames = ['Familiar Territory', 'Crossover', 'Out of Comfort'];
+  const paintDistanceSlider = slider => {
+    const percent = Number(slider.value) / (Number(slider.max) - Number(slider.min)) * 100;
+    slider.style.setProperty('--range-progress', `${percent}%`);
+  };
+  if (distanceSlider) paintDistanceSlider(distanceSlider);
   distanceSlider?.addEventListener('input', () => {
     const selected = Number(distanceSlider.value);
     const radio = distanceRadios.find(item => item.value === distanceNames[selected]);
     if (radio) radio.checked = true;
     distanceSlider.dataset.distance = distanceNames[selected];
+    paintDistanceSlider(distanceSlider);
   });
   distanceRadios.forEach(radio => radio.addEventListener('change', () => {
     if (!radio.checked || !distanceSlider) return;
     distanceSlider.value = String(distanceNames.indexOf(radio.value));
     distanceSlider.dataset.distance = radio.value;
+    paintDistanceSlider(distanceSlider);
   }));
 
   const fileInput = document.querySelector('#history-import-file');

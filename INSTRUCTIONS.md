@@ -197,3 +197,19 @@ NO SIRVE SI:
 - [Se muestra como conectada una función que depende de credenciales de Spotify aún pendientes.]
 
 LO SABRÉ PORQUE: [El recorrido y las interacciones de la web corresponden a las pantallas y notas de Figma, y los cambios quedan anotados en LOG.md y FICHAS-LOOP.md.]
+
+## Actualización · Capturas actuales de la web en Figma (14/12/2026)
+
+QUIERO: [Copiar la composición de las capturas actuales de Figma en la web: cabecera, portada, encuestas, pasos del formulario y resultados.]
+
+SERÁ BUENO SI:
+- [La cabecera muestra logo, Encuestas, Tocadiscos, Explorar, Sobre UNLOOP, Empezar y menú hamburguesa en la misma píldora oscura.] 
+- [La portada usa el titular grande, la pregunta del proyecto, «Empezar las encuestas», «Ir al tocadiscos» y la onda en la parte inferior.] 
+- [Encuestas presenta las tres tarjetas, las métricas y el estado de «Tus resultados» como en las capturas.] 
+- [La encuesta conserva las opciones y jerarquía visual mostradas; los accesos abren el formulario principal o su encuesta rápida correspondiente.]
+
+NO SIRVE SI:
+- [Se diseña una alternativa basándose solo en el tema o en la lámina explicativa de Figma.] 
+- [Se pierden el menú, el acceso a tocadiscos o la navegación entre las encuestas.]
+
+LO SABRÉ PORQUE: [La primera vista y los siguientes apartados reproducen las capturas de la web del Figma y se puede recorrer cada encuesta desde su tarjeta.]
