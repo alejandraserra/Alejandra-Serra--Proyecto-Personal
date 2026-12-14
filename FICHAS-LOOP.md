@@ -28,11 +28,11 @@ La portada de UNLOOP mantiene secciones de scroll breves; los apartados desarrol
 
 ## Ficha 04 · Estudio UNLOOP
 
-**Objetivo:** invitar a elegir visualmente una ruta y abrir la encuesta correspondiente.
+**Objetivo:** reunir canciones de encuestas, playlists de Spotify y búsquedas libres para crear una selección propia.
 
-- **Decide Alejandra:** la referencia de cartas apiladas, los tres niveles y la identidad negra con acentos de onda.
-- **Decide Codex:** la página propia de Estudio, sus platos y controles visuales, ordenación de canciones y creación de una playlist privada en Spotify.
-- **Verifican:** Alejandra confirma el aspecto y el juego; Codex comprueba selección, reordenación, guardado y adaptación móvil. Las transiciones de audio se terminan dentro de Spotify.
+- **Decide Alejandra:** qué canciones combinar, el orden, la personalidad visual y el tono de la mezcla.
+- **Decide Codex:** los controles para añadir desde encuestas, importar playlists o buscar en Spotify; los tres platos, la preescucha, el orden y la creación de playlist privada.
+- **Verifican:** Alejandra prueba si puede armar una mezcla a su manera; Codex comprueba selección múltiple, búsqueda, preescucha, reordenación y guardado. Las transiciones de audio se terminan dentro de Spotify.
 
 ## Ficha 05 · Cómo funciona
 
@@ -153,3 +153,11 @@ La portada de UNLOOP mantiene secciones de scroll breves; los apartados desarrol
 - **Decide Alejandra:** los colores, la referencia de círculos a pantalla completa y la cuenta de Spotify que quiere conectar.
 - **Decide Codex:** adaptar el tamaño y cantidad de círculos a la proporción de pantalla, animar su oscurecimiento hasta desaparecer, y configurar OAuth PKCE con la URL pública de retorno.
 - **Verifican:** Alejandra compara el efecto sin logo con sus capturas y prueba la autorización; Codex revisa que la retícula cubra el viewport, que el menú aparezca al terminar y que el código use la URL correcta. Spotify debe tener esa URL autorizada en su panel para que OAuth termine.
+
+## Ficha 20 · Estudio de mezclas
+
+**Objetivo:** crear una mezcla eligiendo pistas de varias fuentes, con una mesa gráfica inspirada en los platos de referencia y la estética UNLOOP.
+
+- **Decide Alejandra:** las canciones que combina, el orden y la sensación visual de la mezcla.
+- **Decide Codex:** conectar sugerencias guardadas de las encuestas, playlists y búsqueda del catálogo Spotify; permitir añadir/quitar/reordenar, preescuchar y crear una nueva playlist.
+- **Verifican:** Alejandra comprueba que puede mezclar fuentes y manejar los controles con facilidad; Codex revisa la carga de cada fuente, el preview, el orden y el guardado. La mezcla de audio y sus transiciones se ajustan en Spotify Mix.

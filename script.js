@@ -236,6 +236,7 @@ async function showRecommendations() {
     document.querySelector('#loop-thinking').hidden = true;
   }
   window.unloopPending = loop;
+  try { localStorage.setItem('unloop_latest_recommendations', JSON.stringify(loop.picks)); } catch { /* La encuesta sigue disponible aunque no haya almacenamiento. */ }
   const artistsText = artists.length ? escapeHtml(artists.join(', ')) : 'tus respuestas';
   const moodText = moods.length ? moods.join(' · ') : 'Curiosidad';
   const languageText = languages.length ? languages.join(' · ') : 'Cualquier idioma';
@@ -275,6 +276,7 @@ document.querySelectorAll('[data-result-distance]').forEach(button => button.add
     routed.picks = catalog.picks; routed.albums = catalog.albums; routed.recommendedArtists = catalog.artists;
     routed.artistSeeds = (catalog.artistSeeds || []).map(item => item.artistName);
     window.unloopPending = routed;
+    try { localStorage.setItem('unloop_latest_recommendations', JSON.stringify(routed.picks)); } catch { /* Conserva los últimos resultados mientras esta pestaña siga abierta. */ }
     shelf.innerHTML = renderSongCards(routed.picks);
     document.querySelector('#album-recommendations').innerHTML = routed.albums.length ? renderMiniCards(routed.albums, 'ÁLBUM') : '<p class="catalog-empty">Prueba con otro estilo para encontrar más álbumes.</p>';
     document.querySelector('#artist-recommendations').innerHTML = routed.recommendedArtists.length ? renderMiniCards(routed.recommendedArtists, 'ARTISTA') : '<p class="catalog-empty">Prueba con otro estilo para encontrar artistas.</p>';
@@ -438,7 +440,7 @@ pathForm.addEventListener('submit', async event => {
     document.querySelector('#path-album-recommendations').innerHTML = loop.albums.length ? renderMiniCards(loop.albums, 'ÁLBUM') : '<p class="catalog-empty">Prueba otro sonido para encontrar álbumes.</p>';
     document.querySelector('#path-artist-recommendations').innerHTML = loop.recommendedArtists.length ? renderMiniCards(loop.recommendedArtists, 'ARTISTA') : '<p class="catalog-empty">Prueba otro sonido para encontrar artistas.</p>';
     document.querySelector('#path-result-heading').textContent = quickSurvey === 'mood' ? `Tu momento: ${mood}` : pathMode === 'Familiar Territory' ? 'Nuevos sonidos familiares' : pathMode === 'Crossover' ? 'Un puente hacia otro sonido' : 'Fuera de tu loop habitual';
-    pathPicks = loop.picks; playPathPick(Math.min(2, loop.picks.length - 1), false); pathForm.hidden = true; document.querySelector('#path-quiz-results').hidden = false; updateSurveyResultCard(quickSurvey === 'path' ? 'repeat' : quickSurvey, loop.picks.length, quickSurvey === 'mood' ? `${loop.picks.length} canciones para ${mood.toLocaleLowerCase()}` : `Playlist lista · ${loop.distance}`); applyLanguage();
+    pathPicks = loop.picks; try { localStorage.setItem('unloop_latest_recommendations', JSON.stringify(loop.picks)); } catch { /* Conserva los resultados durante esta visita. */ } playPathPick(Math.min(2, loop.picks.length - 1), false); pathForm.hidden = true; document.querySelector('#path-quiz-results').hidden = false; updateSurveyResultCard(quickSurvey === 'path' ? 'repeat' : quickSurvey, loop.picks.length, quickSurvey === 'mood' ? `${loop.picks.length} canciones para ${mood.toLocaleLowerCase()}` : `Playlist lista · ${loop.distance}`); applyLanguage();
   } catch (cause) { pathError.textContent = cause.message || 'No encontramos sugerencias. Prueba con otra combinación.'; }
   finally { submit.disabled = false; submit.innerHTML = 'ENCUENTRA MI SIGUIENTE LOOP <span>↗</span>'; applyLanguage(); }
 });

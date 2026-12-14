@@ -259,3 +259,19 @@ NO SIRVE SI:
 - [Se afirma que Spotify ya puede completar la autorización antes de registrar su Redirect URI.]
 
 LO SABRÉ PORQUE: [La entrada llena la pantalla como en las referencias y, al registrar la URL de retorno, puedo volver a UNLOOP después de autorizar Spotify.]
+
+## Actualización · Estudio de mezclas (14/12/2026)
+
+QUIERO: [Poder elegir canciones de mis encuestas, playlists o búsquedas y juntarlas en mezclas chulas; la interfaz se inspira en los platos de referencia, manteniendo el estilo UNLOOP.]
+
+SERÁ BUENO SI:
+- [Puedo añadir canciones de varias fuentes y decidir cuáles entran en la mezcla.]
+- [Puedo escuchar una vista previa, quitar pistas y cambiar el orden de la secuencia.]
+- [La mesa muestra tres platos y controles con la paleta negra y rainbow de UNLOOP.]
+- [Puedo guardar la selección como playlist privada en Spotify.]
+
+NO SIRVE SI:
+- [El Estudio solo importa una playlist completa y no deja combinar fuentes o elegir pistas.]
+- [La web da a entender que mezcla audio real cuando las transiciones se editan en Spotify Mix.]
+
+LO SABRÉ PORQUE: [Puedo construir una selección con canciones de varias fuentes, probar su preescucha y guardarla en Spotify.]

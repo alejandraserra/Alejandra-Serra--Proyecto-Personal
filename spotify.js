@@ -379,6 +379,18 @@
     }));
   }
 
+  async function searchTracks(queryText) {
+    const query = new URLSearchParams({ q: queryText, type: 'track', limit: '12', market: 'ES' });
+    const data = await spotify(`/search?${query}`);
+    return (data.tracks?.items || []).filter(track => track?.uri && track.type === 'track').map(track => ({
+      id: track.id, uri: track.uri, song: track.name,
+      artist: track.artists?.map(person => person.name).join(', ') || 'Artista',
+      artwork: track.album?.images?.[1]?.url || track.album?.images?.[0]?.url || '',
+      album: track.album?.name || '',
+      spotifyUrl: track.external_urls?.spotify || `https://open.spotify.com/track/${track.id}`
+    }));
+  }
+
   async function createMixPlaylist(name, trackUris) {
     if (!trackUris?.length) throw new Error('Añade canciones a la mezcla antes de guardarla.');
     const playlist = await spotify('/me/playlists', { method: 'POST', body: JSON.stringify({
@@ -522,7 +534,7 @@
     searchConcerts(document.querySelector('#concert-city').value.trim());
   });
 
-  window.UnloopSpotify = { isConnected, saveSurveyLoop, createAnotherLoop, searchConcerts, loadArtistNews, getPlaylistTracks, createMixPlaylist, logout, getSurveyRecommendations };
+  window.UnloopSpotify = { isConnected, saveSurveyLoop, createAnotherLoop, searchConcerts, loadArtistNews, getPlaylistTracks, searchTracks, createMixPlaylist, logout, getSurveyRecommendations };
   handleCallback();
   if (isConnected() && !new URLSearchParams(location.search).has('code')) loadAccount().catch(error => announce(error.message));
 })();

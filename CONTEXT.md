@@ -40,6 +40,7 @@ La web invita a usar lo conocido como punto de partida para explorar música nue
 - 25/11/2026 · El resultado visual presenta canciones en una fila de portadas en arco con un reproductor integrado; el Estudio UNLOOP selecciona y abre una ruta de descubrimiento y «Cómo funciona» explica el proceso en tres pasos.
 - 09/12/2026 · La portada resume el proyecto y mantiene la encuesta en el segundo scroll. Descubre, Cómo funciona, Sobre el proyecto, Novedades y Estudio UNLOOP tienen páginas desarrolladas, con mapa interactivo y efectos de aura rainbow.
 - 09/12/2026 · Las recomendaciones y sus enlaces usan el catálogo Spotify, no Apple Music. El estudio ordena canciones y prepara playlists; las transiciones Mix se configuran dentro de Spotify.
+- 14/12/2026 · El Estudio permite combinar pistas de resultados de encuestas guardados, playlists conectadas y búsquedas del catálogo Spotify; muestra tres platos, preescucha, reordenación y creación de playlist. Las transiciones de audio se terminan en Spotify Mix.
 - 14/12/2026 · La memoria de Figma concreta la paleta semántica: naranja/amarillo para lo familiar, rosa/lila para el cruce y azul para lo desconocido. Negro, blanco y carbón dominan; Archivo Black y TikTok Sans se mantienen. El aura de cada ruta puede variar según su distancia.
 - 14/12/2026 · Los frames de «Capturas de la web» y sus notas definen la secuencia real: entrada de círculos, portada, pasos, encuesta de cinco partes, mapa de resultados, recomendaciones en cartas y lista local. Seguir ese orden y sus textos al implementar.
 - 14/12/2026 · Las capturas más recientes de la web en Figma son la referencia visual directa: cabecera en una píldora con navegación y menú; portada «Break the listening loop» con la pregunta, dos CTA y onda; tarjetas de encuestas y bloque «Tus resultados».
@@ -53,7 +54,7 @@ La web invita a usar lo conocido como punto de partida para explorar música nue
 - 18/11/2026 · Crear un Spotify Wrapped personal: UNLOOP usa la información para descubrir música, no solo para mostrar rankings.
 
 ## Estado
-Hecho: análisis inicial de mi historial y referentes; definición de UNLOOP; portada de scroll breve y páginas de detalle, encuesta que usa el catálogo Spotify cuando la cuenta está conectada, base de acceso con Supabase y experiencia de ordenación de playlists.
+Hecho: análisis inicial de mi historial y referentes; definición de UNLOOP; portada de scroll breve y páginas de detalle, encuesta que usa el catálogo Spotify cuando la cuenta está conectada, base de acceso con Supabase y Estudio para armar playlists con canciones de distintas fuentes.
 
 Siguiente: registrar la URL de retorno de Spotify en Spotify for Developers y probar el flujo publicado; configurar Supabase y Google/Apple y añadir la clave de Ticketmaster.
 
@@ -66,6 +67,8 @@ Actualización 14/12: al cargar, una retícula de círculos con la paleta UNLOOP
 Actualización 14/12: el Client ID público de Spotify se añadió a `config.js`. La URL de retorno publicada es `https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/` y debe añadirse literalmente a Redirect URIs en Spotify for Developers. La entrada de círculos calcula filas y columnas a partir del viewport para llenar la pantalla y bajar brillo/opacidad antes de desvanecerse.
 
 Actualización 14/12: la retícula de entrada se ajustó para cubrir el viewport sin huecos, con círculos que se desvanecen por completo. Se eliminó el logo de la animación inicial.
+
+Actualización 14/12: Estudio UNLOOP ahora reúne tres fuentes de canciones (resultados de encuesta guardados en el navegador, playlists conectadas y búsqueda libre en Spotify), con tres platos visuales, preescucha, orden manual y creación de playlist. El crossfader y los colores son controles visuales de selección; las transiciones de audio se aplican en Spotify Mix.
 
 
 ## Actualización · Resultado de la encuesta (25/11/2026)

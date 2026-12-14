@@ -183,3 +183,7 @@ Aprendido: [La retícula adapta sus filas y columnas a la proporción del viewpo
 ## [14/12] · [Ajuste de la entrada de círculos]
 Criterio: [Corregir la entrada para que las bolas cubran la pantalla completa y se desvanezcan sin mostrar el logo. ✅]
 Aprendido: [La retícula ahora usa círculos dimensionados para cubrir posibles huecos según la proporción del viewport; la animación termina con opacidad cero y después desvanece la capa completa. Se retiró el logo de la secuencia de entrada.]
+
+## [14/12] · [Estudio para mezclar canciones]
+Criterio: [Cambiar el tocadiscos para poder combinar canciones elegidas de encuestas, playlists de Spotify y búsquedas libres; acercar la gráfica a las referencias de platos, con la identidad UNLOOP. ✅]
+Aprendido: [La selección se construye pista a pista desde tres fuentes; se puede preescuchar, reordenar y quitar canciones antes de crear una playlist privada. Los tres platos y el cruce de color organizan la experiencia visual. El audio/transiciones se ajustan en Spotify Mix, no desde los controles gráficos de UNLOOP.]
