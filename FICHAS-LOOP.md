@@ -137,3 +137,11 @@ La portada de UNLOOP mantiene secciones de scroll breves; los apartados desarrol
 - **Decide Alejandra:** el carácter juguetón del movimiento y el tono de la encuesta, manteniendo el estilo UNLOOP.
 - **Decide Codex:** aplicar entradas por scroll, respuesta al cursor y movimiento de onda; validar sonido y mood antes de buscar recomendaciones en Spotify.
 - **Verifican:** Alejandra revisa si la interacción se siente fluida y si la encuesta es amena; Codex comprueba que las elecciones lleguen a la consulta, que el idioma sea opcional y que la reducción de movimiento funcione.
+
+## Ficha 18 · Entrada animada
+
+**Objetivo:** reproducir el inicio con círculos, el logo y la llegada del menú flotante que muestran las capturas de Figma.
+
+- **Decide Alejandra:** la paleta, el lenguaje de círculos y la secuencia de entrada de la marca.
+- **Decide Codex:** construir una retícula adaptable, sincronizar su disolución con la bajada del menú y respetar `prefers-reduced-motion`.
+- **Verifican:** Alejandra contrasta la sensación y el ritmo con Figma; Codex revisa la duración, la navegación tras la entrada y la versión móvil.

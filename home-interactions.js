@@ -2,17 +2,18 @@
 (() => {
   const entry = document.querySelector('#entry-screen');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let seen = false;
-  try { seen = sessionStorage.getItem('unloop_entry_seen') === '1'; } catch { /* La portada también funciona sin almacenamiento. */ }
-  if (entry && !seen && !reducedMotion) {
+  if (entry && !reducedMotion) {
     document.body.classList.add('is-entering');
     window.setTimeout(() => {
       entry.classList.add('entry-screen-out');
       document.body.classList.remove('is-entering');
-      try { sessionStorage.setItem('unloop_entry_seen', '1'); } catch { /* La animación solo se repetirá al recargar. */ }
-      window.setTimeout(() => entry.remove(), 500);
-    }, 1550);
-  } else entry?.remove();
+      document.body.classList.add('entrance-complete');
+      window.setTimeout(() => entry.remove(), 320);
+    }, 1450);
+  } else {
+    entry?.remove();
+    document.body.classList.add('entrance-complete');
+  }
 
   const query = document.querySelector('#artist-query');
   const artistField = document.querySelector('#artists');

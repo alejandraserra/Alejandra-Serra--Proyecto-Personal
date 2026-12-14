@@ -62,6 +62,8 @@ La encuesta principal avanza con Enter. Las encuestas express muestran resultado
 
 Actualización 14/12: el movimiento debe hacer la interfaz más explorable sin competir con la tipografía, el negro y la onda. Se añaden respuestas al cursor y al scroll, y la encuesta «¿Qué te apetece hoy?» pide un género y un mood para afinar la selección; el idioma sigue siendo opcional.
 
+Actualización 14/12: al cargar, una retícula de círculos con la paleta UNLOOP llena la entrada, se disuelve y da paso al menú flotante. La secuencia dura alrededor de 1,5 s; si se reduce el movimiento en el dispositivo, la web entra directamente.
+
 
 ## Actualización · Resultado de la encuesta (25/11/2026)
 Al terminar las preguntas, UNLOOP busca canciones, álbumes y artistas del catálogo Spotify usando los artistas favoritos, géneros, idioma, mood y nivel de descubrimiento. Muestra portadas y reproductores incrustados de Spotify; para generar el resultado hay que conectar una cuenta autorizada.

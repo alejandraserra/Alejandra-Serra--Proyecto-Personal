@@ -228,3 +228,18 @@ NO SIRVE SI:
 - [La encuesta da resultados sin tener en cuenta el mood elegido o ignora el sonido seleccionado.]
 
 LO SABRÉ PORQUE: [Puedo moverme por las tarjetas, verlas entrar al desplazarme y terminar la encuesta con un resultado ligado a mis elecciones.]
+
+## Actualización · Entrada de círculos y menú flotante (14/12/2026)
+
+QUIERO: [Incluir la secuencia de círculos de colores que aparece al principio de la web y el menú que baja al desaparecer, siguiendo las capturas de Figma.]
+
+SERÁ BUENO SI:
+- [Los círculos llenan una retícula con los colores de la onda, aparece el logo y la secuencia se disuelve en unos 1,5 segundos.]
+- [El menú entra desde arriba y queda flotando durante la navegación; la onda mantiene un movimiento suave.]
+- [La experiencia funciona en móvil y se omite si el dispositivo pide reducir el movimiento.]
+
+NO SIRVE SI:
+- [El inicio bloquea la web demasiado tiempo o el menú queda oculto tras la animación.]
+- [El movimiento dificulta leer, navegar o usar la encuesta.]
+
+LO SABRÉ PORQUE: [Al abrir la página veo los círculos, el logo y el menú entrando en secuencia; después puedo navegar con normalidad.]
