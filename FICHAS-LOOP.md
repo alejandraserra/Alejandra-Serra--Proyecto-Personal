@@ -105,3 +105,11 @@ La portada de UNLOOP mantiene secciones de scroll breves; los apartados desarrol
 - **Decide Alejandra:** conservar las tres barras, el estilo de las referencias y los accesos a páginas bajo la cabecera.
 - **Decide Codex:** organizar el panel en columnas, separar los destinos en páginas y hacer que el menú abra y cierre con un único control.
 - **Verifican:** Alejandra revisa que el recorrido y las etiquetas sean claros; Codex comprueba apertura, cierre, enlaces y barra superior en la web publicada.
+
+## Ficha 14 · Paleta y auras de Descubre
+
+**Objetivo:** hacer que el color de las rutas comunique visualmente su distancia, siguiendo la memoria de Figma.
+
+- **Decide Alejandra:** conservar los colores de UNLOOP y el significado de cada nivel.
+- **Decide Codex:** aplicar naranja/amarillo a lo familiar, rosa/lila al cruce y azul a lo desconocido; animar el aura con transiciones suaves.
+- **Verifican:** Alejandra confirma que la paleta y el sentido de las rutas se sienten propios; Codex revisa el contraste, la adaptación y el movimiento con reducción de animación.

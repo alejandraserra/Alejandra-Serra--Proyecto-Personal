@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#050505"><meta name="description" content="Descubre un artista distinto cada día y explora el catálogo de UNLOOP."><title>Artistas — UNLOOP</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=TikTok+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=20261214b"><link rel="stylesheet" href="menu.css?v=20261214a"><link rel="stylesheet" href="detail.css?v=20261214b"><link rel="stylesheet" href="prototipo.css"></head>
+<body class="detail-page artists-page">
+<header class="site-header"><button class="menu-button" id="menu-button" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button><a class="logo" href="index.html"><img src="assets/unloop-logo.png" alt="UNLOOP"></a><div class="header-actions"><a class="sign-in" href="index.html?login=1#encuesta">INICIA SESIÓN</a></div><nav class="menu-panel" id="menu-panel" aria-label="Navegación"><div class="menu-panel-top"><a href="index.html" class="menu-brand">UNLOOP <span>BREAK THE LISTENING LOOP</span></a><button id="menu-close" type="button" aria-label="Cerrar menú">×</button></div><div class="menu-panel-links"><a href="index.html#encuesta"><span>Encuesta</span><b>↗</b></a><a href="descubre.html"><span>Descubre</span><b>↗</b></a><a href="metodo.html"><span>Cómo funciona</span><b>↗</b></a><a href="nosotros.html"><span>Sobre el proyecto</span><b>↗</b></a></div><div class="menu-panel-bottom"><span>ESCUCHA · EXPLORA · REPITE DIFERENTE</span><div><a href="novedades.html">NOVEDADES</a><a href="estudio.html">MEZCLA UN LOOP</a><a href="index.html#encuesta">EMPEZAR ENCUESTA ↗</a></div></div></nav></header>
+<main class="artists-main">
+  <h1>Artistas</h1>
+  <p class="artists-intro">El artista del día, los de toda la semana y un catálogo para salir de tu bucle.</p>
+  <dl class="artist-stats" id="artist-stats"></dl>
+  <section class="artist-feature" id="artist-day" aria-labelledby="artist-day-title"></section>
+  <section class="artists-section" aria-labelledby="artists-week-title">
+    <h2 id="artists-week-title">Esta semana en UNLOOP</h2>
+    <p>Un artista distinto cada día. Vuelve mañana y descubre el siguiente.</p>
+    <ol class="artist-week" id="artist-week"></ol>
+  </section>
+  <section class="artists-section" aria-labelledby="artists-surprise-title">
+    <h2 id="artists-surprise-title">Sorpréndeme</h2>
+    <p>Tres artistas de géneros distintos.</p>
+    <button class="artist-pill" id="artist-surprise" type="button">Sorpréndeme ↗</button>
+    <ul class="artist-grid" id="artist-surprises" aria-live="polite"></ul>
+  </section>
+  <section class="artists-section" aria-labelledby="artists-catalog-title">
+    <h2 id="artists-catalog-title">Todo el catálogo</h2>
+    <p>Busca por nombre o canción y guarda tus descubrimientos.</p>
+    <div class="artist-filters">
+      <label>Buscar<input id="artist-search" type="search" placeholder="Artista o canción"></label>
+      <label>Género<select id="artist-genre"><option value="">Todos los géneros</option></select></label>
+      <label>Idioma<select id="artist-language"><option value="">Todos los idiomas</option></select></label>
+      <label class="artist-saved"><input id="artist-saved" type="checkbox"> Solo guardados</label>
+    </div>
+    <p id="artist-count" role="status"></p>
+    <ul class="artist-grid" id="artist-catalog"></ul>
+    <button class="artist-pill" id="artist-more" type="button">Ver más</button>
+  </section>
+</main>
+<footer><a class="footer-logo" href="index.html"><img src="assets/unloop-logo.png" alt="UNLOOP"></a><p>BREAK THE LISTENING LOOP.</p><a href="index.html">VOLVER AL INICIO ↑</a></footer>
+<script src="menu.js?v=20261214a"></script>
+<script type="module" src="artistas.js"></script>
+</body></html>

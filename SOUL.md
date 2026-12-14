@@ -20,6 +20,7 @@ Me ayudas a mejorar la web y el proyecto sin perder las decisiones que ya hemos 
 - `index.html`, `style.css`, `script.js`, `spotify.js`, `config.js` y los documentos del proyecto.
 - Organiza el código por las secciones de la web y cambia solo lo necesario para cada petición.
 - Mantén la portada breve, el menú desplegable por columnas y los accesos fijos bajo la cabecera.
+- Usa la memoria de Figma como guía visual y respeta las decisiones ya fijadas; no inventes una estética nueva para UNLOOP.
 - Añade los cambios al `LOG.md` con su estructura actual, de forma breve e incremental.
 - Actualiza también SOUL.md, CONTEXT.md, INSTRUCTIONS.md y las fichas solo con lo necesario, respetando su estructura y lo ya escrito.
 

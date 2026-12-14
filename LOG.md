@@ -155,3 +155,7 @@ Aprendido: [El menú ahora usa un único control para abrir/cerrar y organiza su
 ## [09/12] · [Navegación bajo la cabecera]
 Criterio: [Mover Inicio, Encuesta, Descubre, Novedades y Mezcla bajo la cabecera, junto al idioma, el acceso y el botón de tres barras. ✅]
 Aprendido: [La barra de accesos queda fija bajo la cabecera en escritorio y móvil; al abrir el menú de columnas se oculta para evitar que se solape con el panel.]
+
+## [14/12] · [Paleta de la memoria Figma]
+Criterio: [Aplicar a las rutas de Descubre el significado cromático de la memoria: familiar en cálidos, cruce en rosa/lila y exploración en azul; mantener la portada y estructura existentes. ✅]
+Aprendido: [La guía ya se reflejaba en la onda y en las tarjetas; se precisó el color del aura por ruta y se sustituyeron acentos heredados verdes/turquesa en encuesta y resultados. El enlace de Claude requiere inicio de sesión, así que su diseño no se pudo consultar y no se tomó como una referencia visual verificable.]

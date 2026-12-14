@@ -41,6 +41,7 @@ La web invita a usar lo conocido como punto de partida para explorar música nue
 - 25/11/2026 · El resultado visual presenta canciones en una fila de portadas en arco con un reproductor integrado; el Estudio UNLOOP selecciona y abre una ruta de descubrimiento y «Cómo funciona» explica el proceso en tres pasos.
 - 09/12/2026 · La portada resume el proyecto y mantiene la encuesta en el segundo scroll. Descubre, Cómo funciona, Sobre el proyecto, Novedades y Estudio UNLOOP tienen páginas desarrolladas, con mapa interactivo y efectos de aura rainbow.
 - 09/12/2026 · Las recomendaciones y sus enlaces usan el catálogo Spotify, no Apple Music. El estudio ordena canciones y prepara playlists; las transiciones Mix se configuran dentro de Spotify.
+- 14/12/2026 · La memoria de Figma concreta la paleta semántica: naranja/amarillo para lo familiar, rosa/lila para el cruce y azul para lo desconocido. Negro, blanco y carbón dominan; Archivo Black y TikTok Sans se mantienen. El aura de cada ruta puede variar según su distancia.
 
 ## Hipótesis (sin comprobar)
 - Partir de los gustos personales y ofrecer distintos niveles de descubrimiento puede animar a encontrar música nueva.

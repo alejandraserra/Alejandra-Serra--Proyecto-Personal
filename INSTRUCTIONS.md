@@ -178,3 +178,6 @@ NO SIRVE SI:
 - [UNLOOP afirma mezclar audio de Spotify desde la página o muestra contenido de Apple Music.]
 
 LO SABRÉ PORQUE: [Las rutas abren páginas distintas, los géneros muestran contexto y Spotify recibe la playlist reordenada. El estado pendiente de credenciales queda explicado en config.js y README.md.]
+
+## Actualización · Referencia de Figma (14/12/2026)
+La guía de color asigna naranja y amarillo a Familiar Territory, rosa y lila a Crossover y azul a Out of Comfort. Mantener el fondo oscuro, los textos claros y los acentos contenidos; las auras pueden moverse dentro de las tarjetas sin perder esa relación.
