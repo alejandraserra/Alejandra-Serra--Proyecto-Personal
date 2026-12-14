@@ -15,8 +15,7 @@ no te conoce (persona o IA) entienda qué haces, con qué y qué está decidido.
 - Fuente 2: encuesta de cinco preguntas integrada en la web, que recoge artistas, estilos, idiomas, moods y distancia de descubrimiento. No hay un registro centralizado de respuestas.
 - Las recomendaciones del catálogo Spotify requieren que la persona conecte la cuenta y autorice la app; la portada y encuesta siguen siendo públicas.
 - Las preferencias de encuestas guardadas se mantienen en el navegador; UNLOOP no analiza el historial de escucha ni las canciones del usuario en Spotify.
-- El inicio por correo y Google/Apple/Instagram requiere proyecto y credenciales de Supabase; Spotify requiere Client ID.
-- Spotify necesita su Client ID público en `config.js`; Google y Apple requieren proveedores configurados en Supabase. Conciertos necesita su clave de Ticketmaster.
+- El inicio por correo y Google/Apple/Instagram requiere proyecto y credenciales de Supabase. El Client ID público de Spotify ya está en `config.js`; falta registrar la URL de retorno en Spotify for Developers. Conciertos necesita su clave de Ticketmaster.
 
 ## El tono
 Cercano, curioso y dinámico, sin juzgar los gustos musicales.
@@ -56,13 +55,15 @@ La web invita a usar lo conocido como punto de partida para explorar música nue
 ## Estado
 Hecho: análisis inicial de mi historial y referentes; definición de UNLOOP; portada de scroll breve y páginas de detalle, encuesta que usa el catálogo Spotify cuando la cuenta está conectada, base de acceso con Supabase y experiencia de ordenación de playlists.
 
-Siguiente: introducir el Client ID de Spotify, configurar Supabase y Google/Apple, añadir la clave de Ticketmaster y probar el flujo publicado con las cuentas de demo autorizadas.
+Siguiente: registrar la URL de retorno de Spotify en Spotify for Developers y probar el flujo publicado; configurar Supabase y Google/Apple y añadir la clave de Ticketmaster.
 
-La encuesta principal avanza con Enter. Las encuestas express muestran resultados del catálogo Spotify en reproductores integrados. Para iniciar la conexión de Spotify aún hace falta el Client ID. La función Mix pertenece a Spotify; UNLOOP deja lista la secuencia y crea la playlist.
+La encuesta principal avanza con Enter. Las encuestas express muestran resultados del catálogo Spotify en reproductores integrados. El Client ID está configurado; para iniciar OAuth, la URL de retorno debe estar autorizada en Spotify for Developers. La función Mix pertenece a Spotify; UNLOOP deja lista la secuencia y crea la playlist.
 
 Actualización 14/12: el movimiento debe hacer la interfaz más explorable sin competir con la tipografía, el negro y la onda. Se añaden respuestas al cursor y al scroll, y la encuesta «¿Qué te apetece hoy?» pide un género y un mood para afinar la selección; el idioma sigue siendo opcional.
 
 Actualización 14/12: al cargar, una retícula de círculos con la paleta UNLOOP llena la entrada, se disuelve y da paso al menú flotante. La secuencia dura alrededor de 1,5 s; si se reduce el movimiento en el dispositivo, la web entra directamente.
+
+Actualización 14/12: el Client ID público de Spotify se añadió a `config.js`. La URL de retorno publicada es `https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/` y debe añadirse literalmente a Redirect URIs en Spotify for Developers. La entrada de círculos calcula filas y columnas a partir del viewport para llenar la pantalla y bajar brillo/opacidad antes de desvanecerse.
 
 
 ## Actualización · Resultado de la encuesta (25/11/2026)

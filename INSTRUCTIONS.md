@@ -243,3 +243,18 @@ NO SIRVE SI:
 - [El movimiento dificulta leer, navegar o usar la encuesta.]
 
 LO SABRÉ PORQUE: [Al abrir la página veo los círculos, el logo y el menú entrando en secuencia; después puedo navegar con normalidad.]
+
+## Actualización · Retícula de entrada y Spotify (14/12/2026)
+
+QUIERO: [Que los círculos ocupen toda la pantalla y se apaguen/desvanezcan como en las nuevas capturas; usar el Client ID que he proporcionado para Spotify.]
+
+SERÁ BUENO SI:
+- [La retícula llena el viewport en distintas proporciones y los círculos bajan brillo y opacidad antes de desaparecer.]
+- [El Client ID público queda configurado en `config.js` y la web inicia Spotify con OAuth PKCE.]
+- [Se explica que la URL de retorno debe estar autorizada exactamente en el panel de Spotify.]
+
+NO SIRVE SI:
+- [Las bolas dejan bandas negras alrededor o quedan como un panel pequeño en medio de la pantalla.]
+- [Se afirma que Spotify ya puede completar la autorización antes de registrar su Redirect URI.]
+
+LO SABRÉ PORQUE: [La entrada llena la pantalla como en las referencias y, al registrar la URL de retorno, puedo volver a UNLOOP después de autorizar Spotify.]

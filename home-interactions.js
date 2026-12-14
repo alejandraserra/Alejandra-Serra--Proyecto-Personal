@@ -3,6 +3,25 @@
   const entry = document.querySelector('#entry-screen');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (entry && !reducedMotion) {
+    const orbitField = entry.querySelector('.entry-orbits');
+    const width = window.innerWidth || 1280;
+    const height = window.innerHeight || 800;
+    const columns = width >= height ? Math.max(5, Math.round(width / height * 5)) : 5;
+    const rows = width >= height ? 5 : Math.max(5, Math.round(height / width * 5));
+    const spectrum = [['#2037dc','#2037dc'],['#2037dc','#a43bf1'],['#a43bf1','#d722da'],['#ff0eb8','#ff0eb8'],['#ff0eb8','#ff7d00'],['#ff7d00','#ff8a00'],['#ff8a00','#eec800']];
+    const rowOffsets = [0,2,0,1,1];
+    orbitField.style.setProperty('--orbit-columns', columns);
+    orbitField.style.setProperty('--orbit-rows', rows);
+    orbitField.replaceChildren();
+    for (let row = 0; row < rows; row++) for (let column = 0; column < columns; column++) {
+      const base = Math.round(column / Math.max(1, columns - 1) * 6);
+      const color = spectrum[Math.min(6, base + rowOffsets[row % rowOffsets.length])];
+      const bubble = document.createElement('i');
+      bubble.style.setProperty('--bubble-start', color[0]);
+      bubble.style.setProperty('--bubble-end', color[1]);
+      bubble.style.animationDelay = `${((row * columns + column) % 17) * .008}s`;
+      orbitField.append(bubble);
+    }
     document.body.classList.add('is-entering');
     window.setTimeout(() => {
       entry.classList.add('entry-screen-out');

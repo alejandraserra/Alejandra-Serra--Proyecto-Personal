@@ -145,3 +145,11 @@ La portada de UNLOOP mantiene secciones de scroll breves; los apartados desarrol
 - **Decide Alejandra:** la paleta, el lenguaje de círculos y la secuencia de entrada de la marca.
 - **Decide Codex:** construir una retícula adaptable, sincronizar su disolución con la bajada del menú y respetar `prefers-reduced-motion`.
 - **Verifican:** Alejandra contrasta la sensación y el ritmo con Figma; Codex revisa la duración, la navegación tras la entrada y la versión móvil.
+
+## Ficha 19 · Pantalla de entrada y conexión Spotify
+
+**Objetivo:** llenar la entrada con la retícula de círculos de las referencias y preparar la conexión OAuth de Spotify con el Client ID facilitado.
+
+- **Decide Alejandra:** los colores, la referencia de círculos a pantalla completa y la cuenta de Spotify que quiere conectar.
+- **Decide Codex:** adaptar la cantidad de círculos a la proporción de pantalla, animar su oscurecimiento y disolución, y configurar OAuth PKCE con la URL pública de retorno.
+- **Verifican:** Alejandra compara el efecto con sus capturas y prueba la autorización; Codex revisa que la retícula cubra el viewport, que el menú aparezca al terminar y que el código use la URL correcta. Spotify debe tener esa URL autorizada en su panel para que OAuth termine.
