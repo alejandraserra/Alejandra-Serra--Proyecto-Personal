@@ -61,9 +61,11 @@ La encuesta principal avanza con Enter. Las encuestas express muestran resultado
 
 Actualización 14/12: el movimiento debe hacer la interfaz más explorable sin competir con la tipografía, el negro y la onda. Se añaden respuestas al cursor y al scroll, y la encuesta «¿Qué te apetece hoy?» pide un género y un mood para afinar la selección; el idioma sigue siendo opcional.
 
-Actualización 14/12: al cargar, una retícula de círculos con la paleta UNLOOP llena la entrada, se disuelve y da paso al menú flotante. La secuencia dura alrededor de 1,5 s; si se reduce el movimiento en el dispositivo, la web entra directamente.
+Actualización 14/12: al cargar, una retícula de círculos con la paleta UNLOOP llena la entrada y se disuelve para dar paso al menú flotante. No aparece el logo durante esta secuencia; si el dispositivo pide reducir el movimiento, la web entra directamente.
 
 Actualización 14/12: el Client ID público de Spotify se añadió a `config.js`. La URL de retorno publicada es `https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/` y debe añadirse literalmente a Redirect URIs en Spotify for Developers. La entrada de círculos calcula filas y columnas a partir del viewport para llenar la pantalla y bajar brillo/opacidad antes de desvanecerse.
+
+Actualización 14/12: la retícula de entrada se ajustó para cubrir el viewport sin huecos, con círculos que se desvanecen por completo. Se eliminó el logo de la animación inicial.
 
 
 ## Actualización · Resultado de la encuesta (25/11/2026)

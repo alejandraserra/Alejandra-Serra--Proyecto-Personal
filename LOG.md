@@ -179,3 +179,7 @@ Aprendido: [El mosaico de círculos y el logo aparecen en cada carga y se disuel
 ## [14/12] · [Retícula a pantalla completa y conexión Spotify]
 Criterio: [Hacer que las bolas ocupen toda la pantalla y se apaguen/desvanezcan como en las nuevas referencias; añadir el Client ID proporcionado a la configuración pública de Spotify. ✅ código actualizado · registro externo pendiente]
 Aprendido: [La retícula adapta sus filas y columnas a la proporción del viewport; los círculos llenan la pantalla, se reducen y pierden brillo antes de desaparecer para dar paso al menú. El Client ID ya está en `config.js` y la web usa OAuth PKCE; falta registrar en Spotify for Developers la URL de retorno exacta de GitHub Pages para completar el acceso.]
+
+## [14/12] · [Ajuste de la entrada de círculos]
+Criterio: [Corregir la entrada para que las bolas cubran la pantalla completa y se desvanezcan sin mostrar el logo. ✅]
+Aprendido: [La retícula ahora usa círculos dimensionados para cubrir posibles huecos según la proporción del viewport; la animación termina con opacidad cero y después desvanece la capa completa. Se retiró el logo de la secuencia de entrada.]

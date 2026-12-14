@@ -383,17 +383,15 @@
 }
 
 /* Secuencia de entrada y menú flotante según las capturas de interacción de Figma. */
-.entry-screen { transition:opacity .3s ease,visibility .3s ease; }
-.entry-orbits { position:absolute; inset:0; width:100vw!important; height:100svh!important; aspect-ratio:auto!important; grid-template-columns:repeat(var(--orbit-columns,8),minmax(0,1fr)); grid-template-rows:repeat(var(--orbit-rows,5),minmax(0,1fr)); align-items:stretch; justify-items:stretch; gap:0; }
-.entry-orbits i,.entry-orbits i:nth-child(n) { width:100%; height:100%; min-width:0; aspect-ratio:auto; border-radius:50%; background:linear-gradient(135deg,var(--bubble-start,#2037dc),var(--bubble-end,#a43bf1))!important; box-shadow:none; animation:entry-bubble 1.3s ease-in-out both; }
-@keyframes entry-bubble { 0%,58% { opacity:1; transform:scale(1); filter:brightness(1) blur(0); } 100% { opacity:.28; transform:scale(.84); filter:brightness(.46) blur(.4px); } }
-.entry-logo { position:absolute; z-index:2; width:clamp(115px,17vw,225px); height:auto; filter:drop-shadow(0 0 25px #a43bf188); animation:entry-logo-pulse 1.3s ease-in-out both; }
-@keyframes entry-logo-pulse { 0%,55% { opacity:1; transform:scale(1); } 100% { opacity:.12; transform:scale(.96); } }
+.entry-screen { transition:opacity .45s ease,visibility .45s ease; }
+.entry-orbits { position:absolute; inset:0; width:100vw!important; height:100vh!important; height:100svh!important; aspect-ratio:auto!important; grid-template-columns:repeat(var(--orbit-columns,8),minmax(0,1fr)); grid-template-rows:repeat(var(--orbit-rows,5),minmax(0,1fr)); align-items:center; justify-items:center; gap:0; overflow:hidden; }
+.entry-orbits i,.entry-orbits i:nth-child(n) { width:var(--bubble-size,10vw); height:var(--bubble-size,10vw); min-width:0; aspect-ratio:1; border-radius:50%; background:linear-gradient(135deg,var(--bubble-start,#2037dc),var(--bubble-end,#a43bf1))!important; box-shadow:none; animation:entry-bubble 1.5s ease-in-out both; }
+@keyframes entry-bubble { 0%,48% { opacity:1; transform:scale(1); filter:brightness(1) blur(0); } 100% { opacity:0; transform:scale(.82); filter:brightness(.24) blur(1.5px); } }
 .entrance-complete .figma-header .floating-nav { animation:menu-drop .42s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes menu-drop { from { opacity:0; transform:translateY(-28px); } to { opacity:1; transform:translateY(0); } }
 .figma-home .hero .sound-lines { animation-duration:3.8s; }
 .footer-wave-lines { animation:wave-drift 4.2s ease-in-out infinite alternate; }
 @media(prefers-reduced-motion:reduce) {
- .entry-screen,.entry-orbits i,.entry-logo,.entrance-complete .figma-header .floating-nav,.figma-home .hero .sound-lines,.footer-wave-lines { animation:none!important; transition:none!important; }
+ .entry-screen,.entry-orbits i,.entrance-complete .figma-header .floating-nav,.figma-home .hero .sound-lines,.footer-wave-lines { animation:none!important; transition:none!important; }
  .entry-screen { display:none; }
 }
