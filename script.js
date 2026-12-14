@@ -19,6 +19,10 @@ const languagePairs = {
   'SEGUIMOS ESCUCHANDO LO QUE':'LISTENING TO THE SAME',
   'YA CONOCEMOS?':'THINGS WE ALREADY KNOW?',
   'ENCUENTRA TU PRÓXIMO LOOP':'FIND YOUR NEXT LOOP',
+  'Encuentra tu próximo loop ↘':'Find your next loop ↘',
+  'Explorar artistas ↗':'Explore artists ↗',
+  'ARTISTAS':'ARTISTS',
+  'Artistas':'Artists',
   'ESCUCHA · EXPLORA · REPITE DIFERENTE':'LISTEN · EXPLORE · REPEAT DIFFERENTLY',
   'INICIA SESIÓN':'SIGN IN','MI CUENTA':'MY ACCOUNT','Abrir menú':'Open menu','Cerrar menú':'Close menu',
   'Inicio':'Home','Encuesta':'Survey','Descubre a tu manera':'Discover your way','Nosotros':'About us',
@@ -107,14 +111,21 @@ async function getCatalogRecommendations(loop) {
 }
 
 function renderSongCards(picks) {
-  return picks.map((pick, index) => `<article class="cover-card${index === 2 ? ' cover-card-featured' : ''}">
-    <a class="cover-link" href="${escapeHtml(pick.catalogUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir ${escapeHtml(pick.song)} de ${escapeHtml(pick.artist)} en Spotify">
-      ${pick.artwork ? `<img src="${escapeHtml(pick.artwork)}" alt="Portada de ${escapeHtml(pick.song)}" loading="lazy">` : '<span class="cover-fallback">UN<br>LOOP</span>'}
-      <span class="cover-shade"></span><span class="cover-kind">SPOTIFY · 0${index + 1}</span>
-      <span class="cover-copy"><strong>${escapeHtml(pick.song)}</strong><small>${escapeHtml(pick.artist)}</small></span>
-    </a>
-    <button type="button" class="cover-play" data-preview-index="${index}" aria-label="Cargar ${escapeHtml(pick.song)} en el reproductor de Spotify" title="Cargar en Spotify">↗</button>
-  </article>`).join('');
+  const loop = window.unloopPending || {};
+  const taste = (loop.genres || []).filter(value => value !== 'Sorpresa').slice(0, 2).join(' · ') || 'tus artistas favoritos';
+  return picks.map((pick, index) => {
+    const query = encodeURIComponent(`${pick.artist} ${pick.song}`);
+    const spotifyUrl = pick.catalogUrl || `https://open.spotify.com/search/${query}`;
+    return `<article class="cover-card${index === 2 ? ' cover-card-featured' : ''}" data-pick-index="${index}">
+      <button type="button" class="cover-art-button" data-preview-index="${index}" aria-label="Escuchar ${escapeHtml(pick.song)} de ${escapeHtml(pick.artist)}">
+        <span class="cover-art">${pick.artwork ? `<img src="${escapeHtml(pick.artwork)}" alt="Portada de ${escapeHtml(pick.song)}" loading="lazy">` : '<i aria-hidden="true"></i>'}<b>▶</b></span>
+      </button>
+      <div class="cover-copy"><strong>${escapeHtml(pick.artist)}</strong><small>Escucha: “${escapeHtml(pick.song)}”</small></div>
+      <p class="cover-why">Porque te gusta ${escapeHtml(taste)}, esta canción abre una puerta cercana a otro sonido.</p>
+      <nav class="cover-services" aria-label="Dónde escuchar ${escapeHtml(pick.song)}"><a href="${escapeHtml(spotifyUrl)}" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://music.apple.com/search?term=${query}" target="_blank" rel="noopener noreferrer">Apple Music</a><a href="https://music.amazon.com/search/${query}" target="_blank" rel="noopener noreferrer">Amazon</a><a href="https://www.youtube.com/results?search_query=${query}" target="_blank" rel="noopener noreferrer">YouTube</a></nav>
+      <div class="cover-actions"><button type="button" data-save-pick="${index}" aria-label="Guardar ${escapeHtml(pick.song)}">♡ Guardar</button><button type="button" data-known-pick="${index}">Ya la conozco</button></div>
+    </article>`;
+  }).join('');
 }
 
 function renderMiniCards(items, kind) {
@@ -165,7 +176,7 @@ previewAudio.addEventListener('timeupdate', () => {
 });
 
 async function showRecommendations() {
-  const artists = document.querySelector('#artists').value.split(',').map(value => value.trim()).filter(Boolean).slice(0, 3);
+  const artists = window.UnloopArtists.readNames(document.querySelector('#artists').value).slice(0, 3);
   const genres = [...document.querySelectorAll('input[name="genre"]:checked')].map(input => input.value);
   const languages = [...document.querySelectorAll('input[name="language"]:checked')].map(input => input.value);
   const moods = [...document.querySelectorAll('input[name="mood"]:checked')].map(input => input.value);
@@ -202,6 +213,13 @@ async function showRecommendations() {
   const languageText = languages.length ? languages.join(' · ') : 'Cualquier idioma';
   document.querySelector('#result-details').innerHTML = `<p class="result-summary">Tu punto de partida: <strong>${artistsText}</strong> · <strong>${escapeHtml(selectedGenres.join(', '))}</strong> · <strong>${escapeHtml(moodText)}</strong> · <strong>${escapeHtml(languageText)}</strong> · <strong>${escapeHtml(distance)}</strong>.</p>`;
   document.querySelector('#track-recommendations').innerHTML = renderSongCards(loop.picks);
+  document.querySelectorAll('[data-result-distance]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.resultDistance === distance)));
+  const seedNames = [...new Set([...(artists || []), ...(loop.artistSeeds || [])])].slice(0, 6);
+  document.querySelector('#map-seed-chips').innerHTML = seedNames.map(name => `<span>${escapeHtml(name)}</span>`).join('');
+  document.querySelector('#map-core-label').textContent = (selectedGenres.slice(0, 2).join(' · ') || 'TUS ARTISTAS').toLocaleUpperCase();
+  document.querySelector('#map-description').textContent = `Tu zona de confort parte de ${artists.length ? artists.join(', ') : 'tus respuestas'}. Hemos trazado tres distancias para que elijas cuánto quieres explorar.`;
+  const mapArtists = [...new Set([...(loop.recommendedArtists || []).map(item => item.artist || item.title), ...(loop.artistSeeds || [])])].filter(Boolean).slice(0, 9);
+  document.querySelector('#map-artist-dots').innerHTML = mapArtists.map((name, index) => `<span class="map-artist-dot dot-pos-${index + 1}" title="${escapeHtml(name)}">${escapeHtml(name)}</span>`).join('');
   document.querySelector('#album-recommendations').innerHTML = loop.albums.length ? renderMiniCards(loop.albums, 'ÁLBUM') : '<p class="catalog-empty">Prueba con otro estilo para encontrar más álbumes.</p>';
   document.querySelector('#artist-recommendations').innerHTML = loop.recommendedArtists.length ? renderMiniCards(loop.recommendedArtists, 'ARTISTA') : '<p class="catalog-empty">Prueba con otro estilo para encontrar más artistas.</p>';
   activePreviewPicks = loop.picks; selectPreview(Math.min(2, loop.picks.length - 1), false);
@@ -215,13 +233,40 @@ async function showRecommendations() {
   document.querySelector('#results').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+document.querySelectorAll('[data-result-distance]').forEach(button => button.addEventListener('click', async () => {
+  const base = window.unloopPending;
+  if (!base || button.getAttribute('aria-pressed') === 'true') return;
+  const distance = button.dataset.resultDistance;
+  const shelf = document.querySelector('#track-recommendations');
+  document.querySelectorAll('[data-result-distance]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  shelf.innerHTML = '<p class="catalog-empty">Buscando esta distancia de escucha…</p>';
+  try {
+    const routed = { ...base, distance };
+    const catalog = await getCatalogRecommendations(routed);
+    routed.picks = catalog.picks; routed.albums = catalog.albums; routed.recommendedArtists = catalog.artists;
+    routed.artistSeeds = (catalog.artistSeeds || []).map(item => item.artistName);
+    window.unloopPending = routed;
+    shelf.innerHTML = renderSongCards(routed.picks);
+    document.querySelector('#album-recommendations').innerHTML = routed.albums.length ? renderMiniCards(routed.albums, 'ÁLBUM') : '<p class="catalog-empty">Prueba con otro estilo para encontrar más álbumes.</p>';
+    document.querySelector('#artist-recommendations').innerHTML = routed.recommendedArtists.length ? renderMiniCards(routed.recommendedArtists, 'ARTISTA') : '<p class="catalog-empty">Prueba con otro estilo para encontrar artistas.</p>';
+    activePreviewPicks = routed.picks; selectPreview(Math.min(2, routed.picks.length - 1), false);
+    document.querySelector('#result-details').innerHTML = `<p class="result-summary">Distancia elegida: <strong>${escapeHtml(distance)}</strong> · estilos: <strong>${escapeHtml(routed.genres.join(' · '))}</strong>.</p>`;
+  } catch (cause) {
+    shelf.innerHTML = `<p class="catalog-empty">${escapeHtml(cause.message || 'No se pudo cargar esta distancia. Inténtalo otra vez.')}</p>`;
+  }
+}));
+
 nextButton.addEventListener('click', () => {
-  if (step === 0 && !document.querySelector('#artists').value.trim()) {
+  if (step === 0 && !window.UnloopArtists.readNames(document.querySelector('#artists').value).length) {
     error.textContent = 'Escribe al menos un artista para empezar.';
-    document.querySelector('#artists').focus();
+    document.querySelector('#artist-query').focus();
     return;
   }
-  if (step === 2 && !document.querySelector('input[name="language"]:checked')) {
+  if (step === 2 && !document.querySelector('input[name="mood"]:checked')) {
+    error.textContent = 'Elige una energía para orientar tu loop.';
+    return;
+  }
+  if (step === 3 && !document.querySelector('input[name="language"]:checked')) {
     error.textContent = 'Elige al menos una opción de idioma para orientar tu loop.';
     return;
   }
@@ -231,11 +276,11 @@ nextButton.addEventListener('click', () => {
 backButton.addEventListener('click', () => setStep(Math.max(0, step - 1)));
 document.querySelector('#restart-button').addEventListener('click', () => {
   form.reset(); form.hidden = false; results.hidden = true; setStep(0);
-  document.querySelector('#artists').focus({ preventScroll: true });
+  document.querySelector('#artist-query').focus({ preventScroll: true });
 });
 form.addEventListener('submit', event => event.preventDefault());
 form.addEventListener('keydown', event => {
-  if (event.key !== 'Enter' || event.isComposing || event.target.matches('textarea, button')) return;
+  if (event.defaultPrevented || event.key !== 'Enter' || event.isComposing || event.target.matches('textarea, button')) return;
   event.preventDefault();
   if (!nextButton.disabled) nextButton.click();
 });

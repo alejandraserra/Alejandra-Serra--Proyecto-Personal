@@ -12,34 +12,33 @@
   <link rel="stylesheet" href="style.css?v=20261214b">
   <link rel="stylesheet" href="menu.css?v=20261214a">
   <link rel="stylesheet" href="detail.css?v=20261214b">
-<link rel="stylesheet" href="prototipo.css?v=20261214b">
+  <link rel="stylesheet" href="prototipo.css?v=20261214b">
+  <link rel="stylesheet" href="figma-web.css?v=20261214c">
 </head>
-<body>
-  <header class="site-header">
-    <button class="menu-button" id="menu-button" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
-    <a class="logo" href="#inicio" aria-label="UNLOOP inicio"><img src="assets/unloop-logo.png" alt="UNLOOP"></a>
-    <div class="header-actions"><label class="sr-only" for="language-select">Idioma de la página</label><select class="language-select" id="language-select" aria-label="Idioma de la página"><option value="es">ES</option><option value="en">EN</option></select><a class="sign-in" id="sign-in-link" href="#iniciar-sesion">INICIA SESIÓN</a></div>
-    <nav class="menu-panel" id="menu-panel" aria-label="Navegación">
-      <div class="menu-panel-top"><a href="#inicio" class="menu-brand">UNLOOP <span>BREAK THE LISTENING LOOP</span></a><button id="menu-close" type="button" aria-label="Cerrar menú">×</button></div>
-      <div class="menu-panel-links">
-        <a href="#encuesta"><span>Encuesta</span><b>↗</b></a>
-        <a href="descubre.html"><span>Descubre</span><b>↗</b></a>
-        <a href="metodo.html"><span>Cómo funciona</span><b>↗</b></a>
-        <a href="nosotros.html"><span>Sobre el proyecto</span><b>↗</b></a>
+<body class="figma-home">
+  <div class="entry-screen" id="entry-screen" aria-hidden="true"><div class="entry-wordmark">UNLOOP</div><div class="entry-orbits" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <header class="site-header figma-header">
+    <nav class="floating-nav" aria-label="Navegación principal">
+      <a class="logo" href="#inicio" aria-label="UNLOOP inicio"><img src="assets/unloop-logo.png" alt="UNLOOP"></a>
+      <div class="floating-nav-links">
+        <a href="#como-funciona">Cómo funciona</a><a href="descubre.html">Descubrir</a><a href="#mi-lista">Mi lista</a>
+        <label class="sr-only" for="language-select">Idioma de la página</label><select class="language-select" id="language-select" aria-label="Idioma de la página"><option value="es">ES</option><option value="en">EN</option></select>
+        <a class="floating-start" href="#empezar">Empezar</a>
       </div>
-      <div class="menu-panel-bottom"><span>ESCUCHA · EXPLORA · REPITE DIFERENTE</span><div><a href="novedades.html">NOVEDADES</a><a href="estudio.html">MEZCLA UN LOOP</a><a href="#encuesta">EMPEZAR ENCUESTA ↗</a></div></div>
     </nav>
+    <a class="sign-in figma-sign-in" id="sign-in-link" href="#iniciar-sesion">Inicia sesión</a>
   </header>
 
   <main id="inicio">
     <!-- Scroll 01 · Inicio -->
     <section class="hero" id="portada" aria-labelledby="hero-title">
-      <h1 id="hero-title"><span>¿POR QUÉ TENIENDO ACCESO A</span><span>TANTA DIVERSIDAD MUSICAL,</span><span>SEGUIMOS ESCUCHANDO LO QUE</span><span>YA CONOCEMOS?</span></h1>
-      <p class="project-tagline">UNLOOP — Break the listening loop.</p>
-      <div class="project-actions">
-        <a href="#encuesta">Encuentra tu próximo loop ↘</a>
-        <a href="artistas.html">Explorar artistas ↗</a>
+      <div class="hero-copy">
+        <p class="project-tagline">UNLOOP PRESENTA · TU MAPA MUSICAL</p>
+        <h1 id="hero-title">Break the<br>listening loop.</h1>
+        <p class="hero-question">¿POR QUÉ TENIENDO ACCESO A<br>TANTA DIVERSIDAD MUSICAL,<br>SEGUIMOS ESCUCHANDO LO QUE<br>YA CONOCEMOS?</p>
+        <div class="project-actions"><a class="action-primary" href="#empezar">Hacer la encuesta</a><a class="action-secondary" href="#empezar">Usar mi Spotify, Apple Music o Amazon</a></div>
       </div>
+      <div class="hero-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="wave-art" aria-hidden="true">
         <svg viewBox="0 0 1200 280" preserveAspectRatio="none">
           <defs>
@@ -62,24 +61,53 @@
     </section>
 
 
+    <!-- Pantalla 03 · Cómo funciona: tres pasos y tres distancias -->
+    <section class="figma-section how-section" id="como-funciona" aria-labelledby="how-title">
+      <p class="figma-eyebrow">EL RECORRIDO UNLOOP</p><h2 id="how-title">Una ruta nueva empieza con lo que ya te mueve.</h2>
+      <div class="how-steps">
+        <article><span class="color-dot dot-orange"></span><small>01 · CUENTA LO QUE TE MUEVE</small><h3>Empieza por tus artistas.</h3><p>Elige las voces, estilos y emociones que ya forman parte de tu día.</p></article>
+        <article><span class="color-dot dot-pink"></span><small>02 · ENCUENTRA EL HILO</small><h3>Explora tres distancias.</h3><p>UNLOOP conecta tus gustos con artistas cercanos, cruces inesperados y sonidos fuera de tu mapa.</p></article>
+        <article><span class="color-dot dot-blue"></span><small>03 · DALE AL PLAY</small><h3>Escucha y guarda.</h3><p>Abre cada canción en tu plataforma y guarda los descubrimientos que quieras volver a encontrar.</p></article>
+      </div>
+      <div class="distance-strip" aria-label="Tres niveles de descubrimiento"><span>FAMILIAR TERRITORY</span><i></i><span>CROSSOVER</span><i></i><span>OUT OF COMFORT</span></div>
+    </section>
+
+    <!-- Pantalla 04 · Empezar: encuesta o historial local -->
+    <section class="figma-section start-section" id="empezar" aria-labelledby="start-title">
+      <p class="figma-eyebrow">PASO PREVIO</p><h2 id="start-title">¿Cómo quieres empezar?</h2>
+      <p class="start-privacy">Puedes hacerlo sin cuenta. Tus datos se quedan en tu navegador; no se envían a ningún sitio.</p>
+      <div class="start-options">
+        <a class="start-option start-option-primary" href="#encuesta"><span class="option-icon">?</span><span><b>Hacer la encuesta</b><small>Cinco preguntas, un minuto. Recomendado.</small></span><i>→</i></a>
+        <button class="start-option" type="button" data-history-source="Spotify"><span class="option-icon spotify-dot">S</span><span><b>Usar mi historial de Spotify</b><small>Sube el archivo de tus datos de escucha</small></span><i>→</i></button>
+        <button class="start-option" type="button" data-history-source="Apple Music"><span class="option-icon apple-dot">A</span><span><b>Usar mi historial de Apple Music</b><small>Sube el archivo de actividad de reproducción</small></span><i>→</i></button>
+        <button class="start-option" type="button" data-history-source="Amazon Music"><span class="option-icon amazon-dot">a</span><span><b>Usar mi historial de Amazon Music</b><small>Sube el archivo de historial de escucha</small></span><i>→</i></button>
+        <input id="history-import-file" type="file" accept=".json,.csv,.txt,application/json,text/csv,text/plain" hidden>
+      </div>
+      <p id="history-import-status" class="history-import-status" role="status" aria-live="polite"></p>
+    </section>
+
     <!-- Scroll 02 · Encuesta -->
-    <section class="survey-section" id="encuesta"><div class="section-bar"><h2>EMPIEZA POR TU OÍDO.</h2></div><div class="survey-layout"><div class="survey-copy"><h3>Tu próximo descubrimiento empieza aquí.</h3><p>Cuéntanos qué escuchas y qué te apetece probar. Te proponemos un loop a tu medida.</p><div class="privacy-note"><p><strong>Tú eliges el punto de partida.</strong><br>Conecta Spotify solo si quieres guardar tus loops en playlists privadas.</p></div><span class="survey-time">5 PREGUNTAS · 2 MINUTOS</span></div>
-      <div class="survey-card"><div class="survey-progress"><span id="step-label">PASO 01 / 05</span><span id="percent-label">20%</span></div><div class="progress-track"><i id="progress-fill"></i></div><form id="taste-form">
-        <fieldset class="question" data-step="0"><legend>¿Qué artistas tienes<br>en <em>repeat</em>?</legend><p>Escribe hasta tres de tus favoritos.</p><label class="field-label" for="artists">ARTISTAS</label><div class="artist-autocomplete"><input id="artists" name="artists" type="text" placeholder="Ej. Rosalía, Frank Ocean…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="artist-options"><ul id="artist-options" role="listbox" hidden></ul></div><span id="artist-lookup-status" class="sr-only" role="status"></span><small>Sepáralos con comas.</small></fieldset>
+    <section class="survey-section figma-section" id="encuesta"><p class="figma-eyebrow">PASO 1 DE 5</p><h2 class="survey-title">¿Qué artistas tienes en repeat?</h2><p class="survey-deck">Escribe al menos uno. Puedes añadir varios.</p><div class="survey-layout"><div class="survey-card"><div class="survey-progress"><span id="step-label">PASO 01 / 05</span><span id="percent-label">20%</span></div><div class="progress-track"><i id="progress-fill"></i></div><form id="taste-form">
+        <fieldset class="question" data-step="0"><legend>¿Qué artistas tienes<br>en <em>repeat</em>?</legend><p>Escribe al menos uno. Puedes añadir varios.</p><label class="field-label" for="artist-query">ARTISTAS</label><div class="artist-entry"><div class="artist-autocomplete"><input id="artist-query" type="text" placeholder="Ej. Rosalía, Bad Bunny, Arctic Monkeys…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="artist-options"><ul id="artist-options" role="listbox" hidden></ul></div><button id="artist-add" type="button" class="pill-add">Añadir</button></div><input id="artists" name="artists" type="hidden"><div id="artist-chip-list" class="artist-chip-list" aria-label="Artistas añadidos"></div><span id="artist-lookup-status" class="sr-only" role="status"></span><small>Se guardan en este navegador.</small></fieldset>
         <fieldset class="question" data-step="1" hidden><legend>¿Qué sonidos<br>te <em>llaman</em>?</legend><p>Elige todos los que te apetezcan.</p><div class="choice-grid"><label><input type="checkbox" name="genre" value="Pop"><span>Pop</span></label><label><input type="checkbox" name="genre" value="Indie"><span>Indie</span></label><label><input type="checkbox" name="genre" value="R&B"><span>R&B / Soul</span></label><label><input type="checkbox" name="genre" value="Electrónica"><span>Electrónica</span></label><label><input type="checkbox" name="genre" value="Hip-hop"><span>Hip-hop</span></label><label><input type="checkbox" name="genre" value="Rock"><span>Rock</span></label><label><input type="checkbox" name="genre" value="Jazz"><span>Jazz</span></label><label><input type="checkbox" name="genre" value="Sorpresa"><span>¡Sorpréndeme!</span></label></div></fieldset>
-        <fieldset class="question" data-step="2" hidden><legend>¿En qué idioma<br>te apetece <em>explorar</em>?</legend><p>Marca todos los que te gustaría escuchar.</p><div class="choice-grid"><label><input type="checkbox" name="language" value="Español"><span>Español</span></label><label><input type="checkbox" name="language" value="Inglés"><span>Inglés</span></label><label><input type="checkbox" name="language" value="Otros idiomas"><span>Otros idiomas</span></label><label><input type="checkbox" name="language" value="Cualquier idioma"><span>Me da igual ✳</span></label></div></fieldset>
-        <fieldset class="question" data-step="3" hidden><legend>¿Qué buscas<br>cuando <em>escuchas</em>?</legend><p>Puedes elegir más de uno.</p><div class="choice-grid"><label><input type="checkbox" name="mood" value="Desconectar"><span>Desconectar</span></label><label><input type="checkbox" name="mood" value="Energía"><span>Subidón</span></label><label><input type="checkbox" name="mood" value="Acompañamiento"><span>Acompañamiento</span></label><label><input type="checkbox" name="mood" value="Inspiración"><span>Inspiración</span></label><label><input type="checkbox" name="mood" value="Movimiento"><span>Moverme</span></label><label><input type="checkbox" name="mood" value="Todo"><span>Un poco de todo</span></label></div></fieldset>
-        <fieldset class="question" data-step="4" hidden><legend>¿Hasta dónde<br>quieres <em>llegar</em>?</legend><p>Marca la distancia que te apetece hoy.</p><div class="distance-list"><label><input type="radio" name="distance" value="Familiar Territory" checked><span>01</span><b>Algo familiar</b><small>Quiero sentirme en casa.</small><i>◦</i></label><label><input type="radio" name="distance" value="Crossover"><span>02</span><b>Un paso al lado</b><small>Sorpréndeme un poco.</small><i>◦</i></label><label><input type="radio" name="distance" value="Out of Comfort"><span>03</span><b>Sin mapa</b><small>Hoy me atrevo con todo.</small><i>✳</i></label></div></fieldset>
+        <fieldset class="question" data-step="2" hidden><legend>¿Qué buscas<br>cuando <em>escuchas</em>?</legend><p>Elige la energía que te apetece.</p><div class="choice-grid energy-grid"><label><input type="checkbox" name="mood" value="Desconectar"><span>Desconectar<small>Sonidos para bajar el ritmo.</small></span></label><label><input type="checkbox" name="mood" value="Energía"><span>Subidón<small>Ritmo y energía arriba.</small></span></label><label><input type="checkbox" name="mood" value="Acompañamiento"><span>Acompañamiento<small>Algo que esté contigo.</small></span></label><label><input type="checkbox" name="mood" value="Inspiración"><span>Inspiración<small>Ideas y nuevas atmósferas.</small></span></label><label><input type="checkbox" name="mood" value="Movimiento"><span>Moverme<small>Que el cuerpo siga el beat.</small></span></label><label><input type="checkbox" name="mood" value="Todo"><span>Un poco de todo<small>Déjate sorprender.</small></span></label></div></fieldset>
+        <fieldset class="question" data-step="3" hidden><legend>¿En qué idioma<br>te apetece <em>explorar</em>?</legend><p>Marca todos los que te gustaría escuchar.</p><div class="choice-grid"><label><input type="checkbox" name="language" value="Español"><span>Español</span></label><label><input type="checkbox" name="language" value="Inglés"><span>Inglés</span></label><label><input type="checkbox" name="language" value="Otros idiomas"><span>Otros idiomas</span></label><label><input type="checkbox" name="language" value="Cualquier idioma"><span>Me da igual ✳</span></label></div></fieldset>
+        <fieldset class="question distance-question" data-step="4" hidden><legend>¿Hasta dónde<br>quieres <em>llegar</em>?</legend><p>Desliza para elegir cuánto quieres salir de tu loop.</p><div class="distance-slider-wrap"><input id="discovery-distance-slider" type="range" min="0" max="2" step="1" value="0" aria-label="Distancia de descubrimiento"><div class="distance-slider-labels"><span>Familiar</span><span>Crossover</span><span>Sin mapa</span></div></div><div class="distance-list"><label><input type="radio" name="distance" value="Familiar Territory" checked><span>01</span><b>Algo familiar</b><small>Quiero sentirme en casa.</small><i>◦</i></label><label><input type="radio" name="distance" value="Crossover"><span>02</span><b>Un paso al lado</b><small>Sorpréndeme un poco.</small><i>◦</i></label><label><input type="radio" name="distance" value="Out of Comfort"><span>03</span><b>Sin mapa</b><small>Hoy me atrevo con todo.</small><i>✳</i></label></div></fieldset>
         <p class="form-error" id="form-error" role="alert"></p><div class="loop-thinking" id="loop-thinking" hidden role="status"><div class="thinking-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>BUSCANDO EL HILO ENTRE TUS GUSTOS Y SPOTIFY…</span></div><div class="form-controls"><button class="back-button" type="button" id="back-button" hidden>← ATRÁS</button><span class="step-dots"><i class="on"></i><i></i><i></i><i></i><i></i></span><button class="next-button" type="button" id="next-button">SIGUIENTE <span>→</span></button></div>
       </form><div class="results" id="results" hidden>
         <header class="result-header"><div><p class="result-kicker">TU PRÓXIMO LOOP</p><h3>Sal de repeat.<br><span>Entra en play.</span></h3></div><p class="result-source">SELECCIÓN PERSONALIZADA<br>SEGÚN TUS RESPUESTAS</p></header>
+        <div class="result-map" id="result-map"><div class="map-intro"><p class="result-kicker">TU BUCLE</p><h3>Esto es lo<br>que escuchas.</h3><p id="map-description">Tu zona de confort marca el centro. Desde ahí, exploramos nuevas distancias.</p><div id="map-seed-chips" class="map-seed-chips"></div></div><div class="music-map" aria-label="Mapa de tus distancias musicales"><span class="map-ring-label map-far-label">Out of Comfort</span><span class="map-ring-label map-cross-label">Crossover</span><span class="map-ring-label map-near-label">Familiar Territory</span><i class="map-ring ring-far"></i><i class="map-ring ring-cross"></i><i class="map-ring ring-near"></i><span class="map-core"><b>Tu bucle</b><small id="map-core-label">TUS ARTISTAS</small></span><div id="map-artist-dots" class="map-artist-dots"></div></div></div>
+        <div class="result-distance-tabs" role="group" aria-label="Elige una distancia"><button type="button" data-result-distance="Familiar Territory" aria-pressed="true"><i></i> Familiar Territory</button><button type="button" data-result-distance="Crossover" aria-pressed="false"><i></i> Crossover</button><button type="button" data-result-distance="Out of Comfort" aria-pressed="false"><i></i> Out of Comfort</button></div>
         <div id="result-details" class="result-details"></div>
         <section class="result-shelf" aria-labelledby="tracks-title"><div class="result-shelf-heading"><h4 id="tracks-title">Empieza por aquí</h4><span>CANCIONES PARA TI · SPOTIFY</span></div><div class="result-stage"><div class="cover-carousel" id="track-recommendations"></div><div class="preview-player" aria-label="Reproductor de Spotify"><button type="button" id="player-prev" class="player-skip" aria-label="Canción anterior">◀</button><img id="player-art" class="player-art" alt="" hidden><div class="player-copy"><strong id="player-title">Tu próxima canción</strong><span id="player-artist">UNLOOP</span><div class="player-progress"><i id="player-progress"></i></div><small id="player-status">SPOTIFY · REPRODUCTOR INTEGRADO</small></div><button type="button" id="player-toggle" class="player-toggle" aria-label="Abrir canción en Spotify">↗</button><button type="button" id="player-next" class="player-skip" aria-label="Siguiente canción">▶▶</button><a id="player-link" class="player-open" href="#" target="_blank" rel="noopener noreferrer" aria-label="Abrir en Spotify">SPOTIFY ↗</a><audio id="preview-audio" preload="none"></audio></div><iframe id="spotify-embed" class="spotify-embed" title="Reproductor integrado de Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div></section>
         <div class="result-discoveries"><section class="result-mini-shelf"><div class="result-shelf-heading"><h4>Escucha un álbum</h4><span>ÁLBUMES</span></div><div class="mini-card-list" id="album-recommendations"></div></section><section class="result-mini-shelf"><div class="result-shelf-heading"><h4>Conoce otra voz</h4><span>ARTISTAS</span></div><div class="mini-card-list" id="artist-recommendations"></div></section></div>
 <p class="prototype-note">Las recomendaciones se buscan directamente en Spotify según tus artistas, estilos, idioma, energía y distancia. Pulsa una portada para cargar su reproductor; el audio y las condiciones de escucha dependen de Spotify y de tu cuenta.</p>
-        <label class="playlist-target" for="save-target-playlist">DESTINO EN SPOTIFY<select id="save-target-playlist"><option value="">Crear una playlist privada nueva</option></select></label><p id="save-loop-message" class="login-message" aria-live="polite"></p><button type="button" id="save-loop-button" class="next-button">AÑADIR A MI PLAYLIST DE SPOTIFY <span>↗</span></button><button type="button" id="restart-button" class="back-button">EMPEZAR DE NUEVO ↺</button></div></div></div></div></section>
+        <label class="playlist-target" for="save-target-playlist">DESTINO EN SPOTIFY<select id="save-target-playlist"><option value="">Crear una playlist privada nueva</option></select></label><p id="save-loop-message" class="login-message" aria-live="polite"></p><button type="button" id="save-loop-button" class="next-button">AÑADIR A MI PLAYLIST DE SPOTIFY <span>↗</span></button><button type="button" id="restart-button" class="back-button">EMPEZAR DE NUEVO ↺</button></div></div></div></section>
 
-    <!-- Scroll 05 · Mi espacio, visible tras conectar la cuenta -->
+    <!-- Pantalla 11 · Mi lista, tus descubrimientos guardados en este navegador -->
+    <section class="figma-section my-list-section" id="mi-lista" aria-labelledby="my-list-title"><p class="figma-eyebrow">MIS DESCUBRIMIENTOS</p><h2 id="my-list-title">Mi lista</h2><p>Lo que guardas con ♥ se queda aquí, en este navegador.</p><div id="my-list-items" class="my-list-items"><p class="empty-list">Todavía no has guardado ninguna canción. Empieza por la encuesta y guarda las que quieras volver a escuchar.</p></div><div class="my-list-actions"><button type="button" id="copy-list-button" class="action-primary">Copiar lista</button><a class="action-secondary" href="#empezar">Descubrir más</a><a class="list-sign-in" id="sign-in-link-secondary" href="#iniciar-sesion">Inicia sesión</a></div><p id="copy-list-status" class="history-import-status" role="status" aria-live="polite"></p></section>
+
+    <!-- Mi espacio conectado · novedades y playlists de Spotify -->
     <section class="account-section" id="account-panel" hidden><div class="section-bar"><span>UNLOOP</span><h2>MI ESPACIO</h2></div><div class="account-heading"><div><p class="account-kicker">TU MÚSICA, A TU MANERA</p><h3>Hola, <span id="account-name">melómana</span>.</h3></div><button type="button" id="logout-button" class="back-button">CERRAR SESIÓN</button></div><div class="account-toolbar"><p id="spotify-link-status">Conecta Spotify para guardar y ver tus loops personales.</p><button type="button" id="connect-spotify-from-account" class="next-button">CONECTAR SPOTIFY <span>↗</span></button><button type="button" id="create-from-tops" class="next-button" hidden>CREAR Y GUARDAR UN NUEVO LOOP <span>↗</span></button></div><div class="account-columns"><section><h4>LOOPS GUARDADOS</h4><div id="saved-loop-list" class="account-list"><p class="empty-account">Conecta Spotify para ver tus loops guardados.</p></div></section><section><h4>NOVEDADES DE TUS ARTISTAS</h4><div id="artist-news" class="account-list"><p class="empty-account">Las novedades aparecerán aquí a partir de los artistas de tus loops.</p></div></section></div><section class="concerts-panel"><div><h4>PRÓXIMOS CONCIERTOS</h4><p>Busca fechas en una ciudad para los artistas que ya loopeaste.</p></div><form id="concert-form"><label class="sr-only" for="concert-city">Ciudad</label><input id="concert-city" type="text" placeholder="Ciudad · ej. Barcelona"><button type="submit" class="next-button">BUSCAR <span>↗</span></button></form><div id="concert-results" class="concert-results"><p class="empty-account">Añade tu clave de Ticketmaster a config.js para activar la búsqueda de conciertos.</p></div></section></section>
 
     <!-- Pie · Onda de UNLOOP y regreso al inicio -->
@@ -106,6 +134,7 @@
   <script src="config.js?v=20261209a"></script>
   <script src="artist-autocomplete.js"></script>
   <script src="script.js?v=20261214b"></script>
+  <script src="home-interactions.js?v=20261214c"></script>
   <script src="menu.js?v=20261214a"></script>
   <script src="spotify.js?v=20261209b"></script>
   <script type="module" src="auth.js?v=20261209b"></script>

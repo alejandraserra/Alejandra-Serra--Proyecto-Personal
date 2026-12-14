@@ -159,3 +159,7 @@ Aprendido: [La barra de accesos queda fija bajo la cabecera en escritorio y móv
 ## [14/12] · [Paleta de la memoria Figma]
 Criterio: [Aplicar a las rutas de Descubre el significado cromático de la memoria: familiar en cálidos, cruce en rosa/lila y exploración en azul; mantener la portada y estructura existentes. ✅]
 Aprendido: [La guía ya se reflejaba en la onda y en las tarjetas; se precisó el color del aura por ruta y se sustituyeron acentos heredados verdes/turquesa en encuesta y resultados. El enlace de Claude requiere inicio de sesión, así que su diseño no se pudo consultar y no se tomó como una referencia visual verificable.]
+
+## [14/12] · [Implementación de los frames de Figma]
+Criterio: [Usar los frames y sus anotaciones como especificación de las pantallas reales, incluida la secuencia de encuesta y resultados. ✅]
+Aprendido: [Se incorporó la entrada de círculos que desaparecen, el recorrido de cinco pasos en orden artistas, estilos, energía, idioma y distancia, y una barra de distancia sincronizada con los niveles de descubrimiento. La composición de cartas conserva enlaces, guardado local y escucha de Spotify cuando hay conexión.]

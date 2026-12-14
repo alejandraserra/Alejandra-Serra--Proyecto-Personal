@@ -181,3 +181,19 @@ LO SABRÉ PORQUE: [Las rutas abren páginas distintas, los géneros muestran con
 
 ## Actualización · Referencia de Figma (14/12/2026)
 La guía de color asigna naranja y amarillo a Familiar Territory, rosa y lila a Crossover y azul a Out of Comfort. Mantener el fondo oscuro, los textos claros y los acentos contenidos; las auras pueden moverse dentro de las tarjetas sin perder esa relación.
+
+## Actualización · Frames de la web en Figma (14/12/2026)
+
+QUIERO: [Implementar las pantallas y explicaciones del frame «PROTOTIPADO · 08 Capturas de la web» como están diseñadas, respetando la identidad y las interacciones descritas en Figma.]
+
+SERÁ BUENO SI:
+- [La secuencia incluye la entrada de círculos, la portada con onda, tres pasos, elección de inicio, encuesta, mapa de resultados, cartas musicales y Mi lista.]
+- [La encuesta sigue el orden artistas, estilos, energía, idioma y distancia; Enter avanza y la escala de distancia actualiza la respuesta seleccionada.]
+- [Las cartas de canciones explican la recomendación y conservan sus enlaces, guardado y reproductor Spotify disponible.]
+- [Negro, blanco, tipografía y paleta se mantienen conforme a los frames y a la memoria de Figma.]
+
+NO SIRVE SI:
+- [Se toman los frames como inspiración genérica y se sustituyen por pantallas o textos inventados.]
+- [Se muestra como conectada una función que depende de credenciales de Spotify aún pendientes.]
+
+LO SABRÉ PORQUE: [El recorrido y las interacciones de la web corresponden a las pantallas y notas de Figma, y los cambios quedan anotados en LOG.md y FICHAS-LOOP.md.]

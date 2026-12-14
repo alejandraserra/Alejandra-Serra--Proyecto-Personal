@@ -113,3 +113,11 @@ La portada de UNLOOP mantiene secciones de scroll breves; los apartados desarrol
 - **Decide Alejandra:** conservar los colores de UNLOOP y el significado de cada nivel.
 - **Decide Codex:** aplicar naranja/amarillo a lo familiar, rosa/lila al cruce y azul a lo desconocido; animar el aura con transiciones suaves.
 - **Verifican:** Alejandra confirma que la paleta y el sentido de las rutas se sienten propios; Codex revisa el contraste, la adaptación y el movimiento con reducción de animación.
+
+## Ficha 15 · Frames y recorrido de Figma
+
+**Objetivo:** llevar a la web las pantallas y notas del frame «PROTOTIPADO · 08 Capturas de la web» respetando la identidad ya acordada.
+
+- **Decide Alejandra:** el diseño, los textos y el orden definidos en Figma, junto con el tono visual y las interacciones preferidas.
+- **Decide Codex:** cómo trasladar cada frame a HTML, CSS y JavaScript, manteniendo accesibles las interacciones y el comportamiento móvil.
+- **Verifican:** Alejandra contrasta la composición y el contenido con los frames; Codex revisa el orden artistas, estilos, energía, idioma y distancia, el avance con Enter, la barra sincronizada y los estados de recomendaciones.
