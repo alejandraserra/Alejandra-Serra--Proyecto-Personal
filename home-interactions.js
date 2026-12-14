@@ -156,4 +156,63 @@
     catch { document.querySelector('#copy-list-status').textContent = text; }
   });
   renderSaved();
+
+  // Movimiento suave de lectura y respuesta directa al cursor, sin bloquear navegación.
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    document.body.classList.add('motion-ready');
+    const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in-view');
+      revealObserver.unobserve(entry.target);
+    }), { threshold:0.14, rootMargin:'0px 0px -35px 0px' });
+    const seenMotionElements = new WeakSet();
+    const pointerBoundElements = new WeakSet();
+    const watchMotion = root => {
+      const motionSelector = '.survey-choice-card,.survey-metrics>div,.results-preview-heading,.preview-result-card,.how-steps article,.studio-card,.path-card,.mini-music-card,.cover-card';
+      const elements = [...(root.matches?.(motionSelector) ? [root] : []), ...(root.querySelectorAll?.(motionSelector) || [])];
+      elements.forEach(element => {
+        if (!seenMotionElements.has(element)) {
+          seenMotionElements.add(element);
+          element.classList.add('motion-reveal');
+          revealObserver.observe(element);
+        }
+        if (!pointerBoundElements.has(element) && element.matches('.survey-choice-card,.preview-result-card,.studio-card,.path-card,.cover-card')) {
+          pointerBoundElements.add(element);
+          element.addEventListener('pointermove', event => {
+            if (event.pointerType === 'touch') return;
+            const bounds = element.getBoundingClientRect();
+            element.style.setProperty('--pointer-x', `${(event.clientX - bounds.left) / bounds.width * 100}%`);
+            element.style.setProperty('--pointer-y', `${(event.clientY - bounds.top) / bounds.height * 100}%`);
+          });
+          element.addEventListener('pointerleave', () => {
+            element.style.removeProperty('--pointer-x');
+            element.style.removeProperty('--pointer-y');
+          });
+        }
+      });
+    };
+    watchMotion(document);
+    new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(node => {
+      if (node.nodeType === 1) watchMotion(node);
+    }))).observe(document.body, { childList:true, subtree:true });
+
+    const hero = document.querySelector('.hero');
+    const wave = hero?.querySelector('.wave-art svg');
+    let waveFrame = 0;
+    hero?.addEventListener('pointermove', event => {
+      if (!wave || event.pointerType === 'touch' || waveFrame) return;
+      waveFrame = requestAnimationFrame(() => {
+        const bounds = hero.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - .5;
+        const y = (event.clientY - bounds.top) / bounds.height - .5;
+        wave.style.setProperty('--wave-x', `${x * 16}px`);
+        wave.style.setProperty('--wave-y', `${y * 9}px`);
+        waveFrame = 0;
+      });
+    });
+    hero?.addEventListener('pointerleave', () => {
+      wave?.style.setProperty('--wave-x', '0px');
+      wave?.style.setProperty('--wave-y', '0px');
+    });
+  }
 })();

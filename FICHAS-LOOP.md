@@ -129,3 +129,11 @@ La portada de UNLOOP mantiene secciones de scroll breves; los apartados desarrol
 - **Decide Alejandra:** la composición exacta de las capturas, los nombres y textos de las tres encuestas, y el peso visual de cada apartado.
 - **Decide Codex:** adaptar esos elementos al HTML y estilos existentes, conectar las tres tarjetas con sus encuestas y mantener el menú operativo.
 - **Verifican:** Alejandra compara la web con las capturas del Figma; Codex revisa enlaces del menú, apertura de las tres encuestas, avance, consulta a Spotify y actualización del resumen de resultados.
+
+## Ficha 17 · Movimiento y encuesta de mood
+
+**Objetivo:** dar una sensación de exploración a la web y completar el recorrido «¿Qué te apetece hoy?» sin cambiar la identidad visual.
+
+- **Decide Alejandra:** el carácter juguetón del movimiento y el tono de la encuesta, manteniendo el estilo UNLOOP.
+- **Decide Codex:** aplicar entradas por scroll, respuesta al cursor y movimiento de onda; validar sonido y mood antes de buscar recomendaciones en Spotify.
+- **Verifican:** Alejandra revisa si la interacción se siente fluida y si la encuesta es amena; Codex comprueba que las elecciones lleguen a la consulta, que el idioma sea opcional y que la reducción de movimiento funcione.

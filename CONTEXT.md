@@ -60,6 +60,8 @@ Siguiente: introducir el Client ID de Spotify, configurar Supabase y Google/Appl
 
 La encuesta principal avanza con Enter. Las encuestas express muestran resultados del catálogo Spotify en reproductores integrados. Para iniciar la conexión de Spotify aún hace falta el Client ID. La función Mix pertenece a Spotify; UNLOOP deja lista la secuencia y crea la playlist.
 
+Actualización 14/12: el movimiento debe hacer la interfaz más explorable sin competir con la tipografía, el negro y la onda. Se añaden respuestas al cursor y al scroll, y la encuesta «¿Qué te apetece hoy?» pide un género y un mood para afinar la selección; el idioma sigue siendo opcional.
+
 
 ## Actualización · Resultado de la encuesta (25/11/2026)
 Al terminar las preguntas, UNLOOP busca canciones, álbumes y artistas del catálogo Spotify usando los artistas favoritos, géneros, idioma, mood y nivel de descubrimiento. Muestra portadas y reproductores incrustados de Spotify; para generar el resultado hay que conectar una cuenta autorizada.

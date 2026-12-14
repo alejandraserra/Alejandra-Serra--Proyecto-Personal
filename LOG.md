@@ -167,3 +167,7 @@ Aprendido: [Se incorporó la entrada de círculos que desaparecen, el recorrido 
 ## [14/12] · [Ajuste a las capturas actuales de Figma]
 Criterio: [Reproducir la cabecera, portada, tarjetas de encuesta y resultados que aparecen en las capturas actuales de la web en Figma; conectar las tarjetas con sus encuestas. ✅]
 Aprendido: [La portada ahora muestra la navegación en píldora, el titular y la pregunta con dos CTA y la onda abajo. Encuestas presenta los tres formatos, sus métricas y los resultados guardados; la encuesta de descubrimiento y las dos rápidas tienen preguntas y rutas de catálogo propias.]
+
+## [14/12] · [Movimiento e interacción de «¿Qué te apetece hoy?»]
+Criterio: [Hacer la web más dinámica con movimiento suave inspirado en la navegación de producto de Apple, y terminar la encuesta de mood. ✅]
+Aprendido: [La onda responde al cursor; las tarjetas entran al aparecer en pantalla y reaccionan al puntero; elecciones y portadas tienen estados claros. «¿Qué te apetece hoy?» valida género y mood y busca en Spotify una selección de cruce basada en ambos, con idioma opcional. Se conserva la reducción de movimiento del dispositivo.]

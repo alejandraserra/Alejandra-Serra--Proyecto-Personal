@@ -213,3 +213,18 @@ NO SIRVE SI:
 - [Se pierden el menú, el acceso a tocadiscos o la navegación entre las encuestas.]
 
 LO SABRÉ PORQUE: [La primera vista y los siguientes apartados reproducen las capturas de la web del Figma y se puede recorrer cada encuesta desde su tarjeta.]
+
+## Actualización · Movimiento y encuesta de mood (14/12/2026)
+
+QUIERO: [Dar más vida a la web con interacciones suaves y terminar la encuesta «¿Qué te apetece hoy?» sin apartarme de la identidad de UNLOOP.]
+
+SERÁ BUENO SI:
+- [Las entradas al hacer scroll, las respuestas al cursor y la onda hacen que la web se sienta activa y fácil de explorar.]
+- [La encuesta guía por sonido, mood e idioma; usa el mood para preparar una selección del catálogo Spotify.]
+- [El movimiento respeta la opción de reducir animaciones y no tapa controles ni texto.]
+
+NO SIRVE SI:
+- [Las animaciones distraen, mueven la página sin control o dificultan leer y pulsar.]
+- [La encuesta da resultados sin tener en cuenta el mood elegido o ignora el sonido seleccionado.]
+
+LO SABRÉ PORQUE: [Puedo moverme por las tarjetas, verlas entrar al desplazarme y terminar la encuesta con un resultado ligado a mis elecciones.]
