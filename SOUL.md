@@ -17,7 +17,8 @@ Me ayudas a mejorar la web y el proyecto sin perder las decisiones que ya hemos 
 
 ## Qué puedes tocar
 - HTML, CSS y JavaScript de UNLOOP, con una portada de scroll breve y páginas propias para desarrollar cada apartado.
-- `index.html`, `style.css`, `script.js`, `spotify.js`, `config.js` y los documentos del proyecto.
+- Las páginas `.html`, los estilos de `css/`, el código de `javascript/` y los documentos del proyecto.
+- Mantén el repositorio ordenado: cada `.js` nuevo va en `javascript/` y cada `.css` en `css/`; no dejes archivos `.md` sueltos sin una función clara.
 - Organiza el código por las secciones de la web y cambia solo lo necesario para cada petición.
 - Mantén la portada breve, el menú desplegable por columnas y los accesos fijos bajo la cabecera.
 - Usa la memoria de Figma como guía visual y respeta las decisiones ya fijadas; no inventes una estética nueva para UNLOOP.

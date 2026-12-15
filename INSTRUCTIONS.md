@@ -275,3 +275,19 @@ NO SIRVE SI:
 - [La web da a entender que mezcla audio real cuando las transiciones se editan en Spotify Mix.]
 
 LO SABRÉ PORQUE: [Puedo construir una selección con canciones de varias fuentes, probar su preescucha y guardarla en Spotify.]
+
+## [15/12] · [Orden del repositorio según la corrección del profesor]
+
+QUIERO: [Ordenar el GitHub como pidió el profesor: archivos JavaScript en una carpeta `javascript`, CSS en `css` y los `.md` con una función clara, sin cambiar el formato de las fichas.]
+
+SERÁ BUENO SI:
+- [Todos los `.js` están en `javascript/` y todos los `.css` en `css/`, y las páginas los cargan sin errores.]
+- [En la raíz solo quedan las páginas `.html`, README y las fichas CONTEXT, INSTRUCTIONS, SOUL, LOG y FICHAS-LOOP.]
+- [El README explica qué hay en cada carpeta.]
+- [Las fichas mantienen su estructura y reciben entradas breves.]
+
+NO SIRVE SI:
+- [Algún enlace o script deja de cargar después de mover los archivos.]
+- [Se reescriben las fichas o se cambia su formato.]
+
+LO SABRÉ PORQUE: [Al abrir el repositorio se entiende la estructura de un vistazo y la web publicada funciona igual que antes.]

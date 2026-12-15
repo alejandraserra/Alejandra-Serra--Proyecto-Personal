@@ -43,6 +43,7 @@ La web invita a usar lo conocido como punto de partida para explorar música nue
 - 14/12/2026 · El Estudio permite combinar pistas de resultados de encuestas guardados, playlists conectadas y búsquedas del catálogo Spotify; muestra tres platos, preescucha, reordenación y creación de playlist. Las transiciones de audio se terminan en Spotify Mix.
 - 14/12/2026 · La memoria de Figma concreta la paleta semántica: naranja/amarillo para lo familiar, rosa/lila para el cruce y azul para lo desconocido. Negro, blanco y carbón dominan; Archivo Black y TikTok Sans se mantienen. El aura de cada ruta puede variar según su distancia.
 - 14/12/2026 · Los frames de «Capturas de la web» y sus notas definen la secuencia real: entrada de círculos, portada, pasos, encuesta de cinco partes, mapa de resultados, recomendaciones en cartas y lista local. Seguir ese orden y sus textos al implementar.
+- 15/12/2026 · Siguiendo la corrección del profesor, el repositorio se ordena: JavaScript en `javascript/`, estilos en `css/` y solo README y las cinco fichas como `.md` en la raíz. Se retiran `logo.md`, la carpeta `unloop tona` y `artistas.html`.
 - 14/12/2026 · Las capturas más recientes de la web en Figma son la referencia visual directa: cabecera en una píldora con navegación y menú; portada «Break the listening loop» con la pregunta, dos CTA y onda; tarjetas de encuestas y bloque «Tus resultados».
 
 ## Hipótesis (sin comprobar)

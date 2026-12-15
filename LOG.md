@@ -191,3 +191,7 @@ Aprendido: [La selección se construye pista a pista desde tres fuentes; se pued
 ## [15/12] · [Encuesta principal desbloqueada]
 Criterio: [Que el primer paso de la encuesta («¿Qué artistas tienes en repeat?») deje avanzar y que el campo sugiera artistas al escribir. ✅]
 Aprendido: [La portada cargaba `artist-autocomplete.js` y `prototipo.css`, que no estaban en el repositorio; sin el primero la encuesta se paraba en el paso 1 y la encuesta rápida «¿Cuánto repites?» daba error. Se añadió el archivo: lee los artistas escritos y muestra sugerencias (del catálogo de Spotify con la cuenta conectada; si no, una lista breve). Enter añade el artista escrito y, con el campo vacío, pasa a la siguiente pregunta. Se quitó el enlace a `prototipo.css`. `artistas.html` sigue sin su `artistas.js` y no está enlazada desde ninguna página.]
+
+## [15/12] · [Orden del repositorio]
+Criterio: [Aplicar la corrección del profesor: JavaScript en `javascript/`, CSS en `css/` y `.md` con función clara, sin cambiar el formato de las fichas. ✅]
+Aprendido: [Se movieron los diez `.js` y los cinco `.css` y se actualizaron sus rutas en todas las páginas; se revisaron en ordenador y móvil sin archivos que falten. Se borraron `logo.md` (un registro de sesiones antiguo, sustituido por LOG.md), la carpeta `unloop tona` (copias de las fichas de la versión TONA) y `artistas.html` (vacía y sin enlaces). El README incluye ahora la estructura de carpetas.]
