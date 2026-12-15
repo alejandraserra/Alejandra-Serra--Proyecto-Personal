@@ -243,3 +243,7 @@ Aprendido: [Los registros sí llegaban a la hoja, pero a la pestaña «Registros
 ## [15/12] · [Portadas de las canciones en un solo color]
 Criterio: [Que la lista del tocadiscos y el buscador enseñen la portada de cada canción, tratada con un color de la web, en vez de un cuadrado negro. ✅]
 Aprendido: [La portada no salía porque se escribía dentro de un atributo style con comillas dobles y el HTML se cortaba. Ahora es una imagen: se pasa a blanco y negro con más contraste y se tiñe con un solo color de la paleta (morado, rosa, azul o naranja), como la referencia de «Personas a salvar». Si no hay portada, se ve la bola de color.]
+
+## [16/12] · [Investigación con más color y fotos de los referentes]
+Criterio: [Que «De dónde sale todo esto» tenga más color siguiendo la estética de la web y que cada referente lleve su imagen del Figma. ✅]
+Aprendido: [Las cinco imágenes se sacaron de la capa «Imagen» de cada referente abierto en el Figma (memoria UNLOOP) y se guardan en assets/referentes. Cada referente es ahora una tarjeta con su imagen dentro de un disco de un color de la paleta, como en el Figma, alternando lado. «Qué me llevo y qué no» despliega lo que me interesa, lo que no usaría y mi conclusión. Se añaden bolas de colores bajo el título, cifras en colores, una marca de color en cada bloque y la cita sobre un degradado lila-rosa.]

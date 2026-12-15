@@ -26,7 +26,7 @@ La web se adapta a móvil, tableta (iPad en vertical y horizontal), portátil y 
 | `index.html` | La web: todas las pantallas |
 | `css/unloop.css` | Estilos |
 | `javascript/unloop.js` | Funcionamiento: encuestas, resultados, tocadiscos, novedades y conexión con Spotify |
-| `assets/` | Logo e icono de Spotify |
+| `assets/` | Logo, icono de Spotify y, en `assets/referentes/`, las imágenes de los cinco referentes (sacadas del Figma) |
 | `google-sheets/` | Script para reunir los datos de todos los usuarios en una hoja de Google Sheets (Excel compartido) y cómo conectarlo |
 | `CONTEXT.md`, `INSTRUCTIONS.md`, `SOUL.md`, `LOG.md` | Fichas del proyecto |
 
