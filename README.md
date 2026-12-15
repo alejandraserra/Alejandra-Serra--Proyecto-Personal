@@ -8,7 +8,7 @@ Consulta las [fichas del loop por sección](FICHAS-LOOP.md) para ver qué decide
 
 ## Qué hace
 
-- **Entrada**: bolas de colores que llenan la pantalla y desaparecen. Se entra con Spotify, con una cuenta de email o como invitado (sin guardar nada).
+- **Entrada**: las bolas de colores se quedan detrás mientras eliges cómo entrar: conectar Spotify, subir tu historial de Apple Music o Amazon Music, registrarte o iniciar sesión con tu email, o entrar como anónimo (no se guarda nada y las recomendaciones son menos exactas). Al entrar, las bolas desaparecen.
 - **Encuestas**: encuesta de descubrimiento (5 pasos: artistas, géneros, energía, idioma y distancia), «¿Cuánto repites?» (índice de bucle) y «¿Qué te apetece hoy?» (playlist según tu mood).
 - **Resultados**: tu bucle en el centro de un mapa y artistas en tres niveles: Familiar Territory, Crossover y Out of Comfort.
 - **Tocadiscos**: mezcla canciones de tus encuestas, tu mood, tu lista, una playlist tuya, al azar o cualquier canción que busques. Suenan fragmentos de 30 segundos, con mezcla entre canciones, scratch, velocidad y efectos.
@@ -24,6 +24,7 @@ Consulta las [fichas del loop por sección](FICHAS-LOOP.md) para ver qué decide
 | `css/unloop.css` | Estilos |
 | `javascript/unloop.js` | Funcionamiento: encuestas, resultados, tocadiscos, novedades y conexión con Spotify |
 | `assets/` | Logo e icono de Spotify |
+| `google-sheets/` | Script para reunir los datos de todos los usuarios en una hoja de Google Sheets (Excel compartido) y cómo conectarlo |
 | `CONTEXT.md`, `INSTRUCTIONS.md`, `SOUL.md`, `LOG.md`, `FICHAS-LOOP.md` | Fichas del proyecto |
 
 ## Spotify
@@ -34,7 +35,13 @@ El inicio de sesión con Spotify usa el Client ID de la app de Spotify for Devel
 https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/
 ```
 
-La app está en modo desarrollo: solo pueden entrar las cuentas añadidas en *User Management* (máximo 5).
+La app está en modo desarrollo: la titular necesita Spotify Premium y solo pueden entrar las cuentas añadidas en *User Management* (máximo 5). Spotify ya no comparte el email de la cuenta, así que la web lo pide aparte (opcional).
+
+Apple Music y Amazon Music no permiten que otras webs lean la cuenta de una persona: se usa el historial que cada servicio deja descargar, y la web lo lee en el navegador.
+
+## Excel compartido
+
+Los datos de cada usuario registrado se reúnen en una hoja de Google Sheets, que se descarga como Excel. La web usa los recuentos anónimos de esa hoja para mejorar las recomendaciones. Los pasos para conectarla están en [google-sheets/README.md](google-sheets/README.md).
 
 ## Grafismo
 

@@ -561,3 +561,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .hero{padding-top:clamp(150px,20vh,200px)}
 @media (max-width:640px){.hero{padding-top:128px}}
 @media (max-width:480px){nav.top>.btn{display:none}}
+
+/* Entrada: conecta tu música, regístrate o entra como anónimo */
+.gsec{font-family:var(--h);font-size:17px;margin:0 0 10px}
+.gsec span{font-family:var(--b);font-size:14px;color:var(--mut)}
+.gapps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gapps .gspot{font-size:16px;min-height:52px;gap:8px;padding:0 10px}
+.gapp{min-height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:var(--g1);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px}
+.gapp i{width:14px;height:14px;border-radius:50%;flex:none}
+.gapp:hover,.gapp[aria-pressed=true]{border-color:#fff}
+.gappnote{background:var(--g1);border-radius:16px;padding:12px 16px;margin:10px 0 0;font-size:14px;line-height:1.5}
+.ganon{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+.ganon .gwarn{margin-bottom:12px}
+.ganon .gwarn p{margin-bottom:0}
+.ganon-b{width:100%;min-height:52px;border-radius:999px;background:transparent;border:1.5px solid var(--ama);color:var(--ama);font-family:var(--h);font-size:17px}
+.ganon-b:hover{background:var(--ama);color:#000}
+@media (max-width:480px){.gapps{grid-template-columns:1fr}}

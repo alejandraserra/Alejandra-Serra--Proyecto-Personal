@@ -19,13 +19,19 @@
   <div class="gcard">
     <span class="glogo">UNLOOP</span>
     <h1 id="gtit">Break the listening loop.</h1>
-    <p class="gl" id="gsub">Para entrar, crea tu cuenta o inicia sesión. Así guardamos tus encuestas, tu mood y tus descubrimientos.</p>
+    <p class="gl" id="gsub">Entra para guardar tus encuestas y recibir recomendaciones a tu medida.</p>
     <div class="gwho" id="gwho" hidden><button class="gsub" id="gcont">Continuar como <span id="gname"></span></button><button class="glink" id="gother">No soy yo · usar otra cuenta</button></div>
     <div id="gforms">
-      <button type="button" class="gspot" id="gspot"><span></span>Continuar con Spotify</button>
+      <p class="gsec">Conecta tu música <span>· recomendado</span></p>
+      <div class="gapps">
+        <button type="button" class="gspot" id="gspot"><span></span>Spotify</button>
+        <button type="button" class="gapp" data-gapp="apple"><i style="background:#FA2D48"></i>Apple Music</button>
+        <button type="button" class="gapp" data-gapp="amazon"><i style="background:#25D1DA"></i>Amazon Music</button>
+      </div>
+      <p class="gappnote" id="gappnote" hidden></p>
       <p class="gor"><span>o con tu email</span></p>
-      <div class="gtabs" role="tablist"><button role="tab" data-gt="reg" aria-selected="true">Crear cuenta</button><button role="tab" data-gt="log" aria-selected="false">Iniciar sesión</button></div>
-      <form class="gf" id="greg" novalidate>
+      <div class="gtabs" role="tablist"><button role="tab" data-gt="reg" aria-selected="false">Regístrate</button><button role="tab" data-gt="log" aria-selected="false">Inicia sesión</button></div>
+      <form class="gf" id="greg" novalidate hidden>
         <label>Nombre<input type="text" id="r-nombre" autocomplete="given-name" required maxlength="60"></label>
         <label>Email<input type="email" id="r-email" autocomplete="email" required maxlength="120"></label>
         <label>¿Con qué app escuchas música?<select id="r-app"><option value="">Elige</option><option>Spotify</option><option>Apple Music</option><option>Amazon Music</option><option>YouTube Music</option><option>Otra</option></select></label>
@@ -35,19 +41,16 @@
         </div>
         <label>Tus géneros favoritos (hasta 3)<div class="rgpills" id="r-gen"></div></label>
         <label class="gchk"><input type="checkbox" id="r-ok"> Acepto que UNLOOP guarde estos datos y mis respuestas para este proyecto de clase.</label>
-        <button class="gsub" type="submit">Crear cuenta y entrar</button>
+        <button class="gsub" type="submit">Registrarme y entrar</button>
       </form>
       <form class="gf" id="glog" novalidate hidden>
         <label>Email<input type="email" id="l-email" autocomplete="email" required maxlength="120"></label>
         <button class="gsub" type="submit">Entrar</button>
       </form>
-      <div class="gguest"><button type="button" class="glink" id="gguest" style="justify-self:center">Entrar como invitado</button></div>
-    </div>
-    <div id="gguestp" hidden>
-      <div class="gwarn"><b>Modo invitado</b><p>Puedes probar toda la web: las encuestas, el tocadiscos, los artistas… Pero ten en cuenta que:</p>
-        <ul><li><strong>No se guarda nada.</strong> Tus encuestas, tus resultados y tu lista desaparecen al cerrar la web.</li><li><strong>El feedback es más general.</strong> Sin cuenta ni Spotify no conocemos de verdad lo que escuchas, así que las recomendaciones son menos reales y menos específicas.</li></ul></div>
-      <button class="gsub" id="gguestgo" style="width:100%">Entrar como invitado</button>
-      <button class="glink" id="gguestback" style="display:block;margin:10px auto 0">← Mejor crear una cuenta</button>
+      <div class="ganon">
+        <div class="gwarn"><b>Entrar como anónimo</b><p>Puedes usar toda la web sin registrarte, pero <strong>tus respuestas no se guardan y las recomendaciones de las encuestas no serán tan exactas</strong>, porque no sabemos lo que escuchas.</p></div>
+        <button type="button" class="ganon-b" id="gguest">Entrar como anónimo</button>
+      </div>
     </div>
     <div id="gsp" hidden>
       <div class="gsp-top"><span class="sdot2"></span><div><strong>Conecta tu Spotify</strong><span>UNLOOP leerá tus artistas más escuchados para crear tu cuenta.</span></div></div>
@@ -57,11 +60,11 @@
         <label class="gchk"><input type="checkbox" id="s-ok"> Acepto que UNLOOP guarde estos datos y mis respuestas para este proyecto de clase.</label>
         <button class="gsub gsub-sp" type="submit">Conectar con Spotify</button>
       </form>
-      <p class="gfine" style="margin-top:12px">Simulación para la presentación: no se conecta a tu cuenta real de Spotify. Se usa un perfil de escucha de ejemplo.</p>
+      <p class="gfine" style="margin-top:12px">Vista de prueba: el inicio de sesión real de Spotify funciona en la web publicada.</p>
       <button class="glink" id="gspback" type="button">← Volver</button>
     </div>
     <p id="gstat" role="status" aria-live="polite"></p>
-    <p class="gfine" id="gfine">Es un prototipo de clase: entras con Spotify o solo con tu email, sin contraseña. Tus datos solo los ve la autora del proyecto.</p>
+    <p class="gfine" id="gfine">Es un prototipo de clase: entras con Spotify o con tu email, sin contraseña. Tus datos solo los ve la autora del proyecto y sirven para mejorar las recomendaciones.</p>
   </div>
 </div>
 
@@ -73,7 +76,7 @@
   <a class="l hide" href="#generos" data-v="explorar">Explorar</a>
   <a class="l hide" href="#about" data-v="sobre">Sobre UNLOOP</a>
   <a class="btn" href="#encuestas">Empezar</a>
-  <button class="gpill" id="gpill" data-tocuenta hidden title="Estás como invitado: no se guarda nada. Pulsa para crear tu cuenta.">● <span>Invitado ·</span> Crear cuenta</button>
+  <button class="gpill" id="gpill" data-tocuenta hidden title="Estás en modo anónimo: no se guarda nada. Pulsa para crear tu cuenta.">● <span>Anónimo ·</span> Crear cuenta</button>
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
 </nav>
 <div class="fmenu" id="dmenu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
@@ -170,16 +173,16 @@
   <p class="lead" style="margin:0">Elige cómo nos cuentas lo que escuchas. Con cualquiera de las tres opciones llegas a tus recomendaciones en tres niveles.</p>
   <div class="opts">
     <a class="opt" href="#encuesta"><span class="ic" style="background:var(--rosa);color:#fff"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5"/><path d="M4 12l1.5 1.5L8 11"/><path d="M4 18l1.5 1.5L8 17"/><path d="M11 6h9M11 12h9M11 18h9"/></svg></span><span>Hacer la encuesta<small>Cinco preguntas, un minuto. Recomendado.</small></span><span class="ar">→</span></a>
-    <button class="opt" data-svc="spotify"><span class="ic" style="background:#1ED760;color:#000"></span><span>Conectar con Spotify<small>Demo de inicio de sesión · o sube tu historial real</small></span><span class="ar">→</span></button>
-    <button class="opt" data-svc="apple"><span class="ic" style="background:#FA2D48;color:#fff"></span><span>Conectar con Apple Music<small>Demo de inicio de sesión · o sube tu historial real</small></span><span class="ar">→</span></button>
-    <button class="opt" data-svc="amazon"><span class="ic" style="background:#25D1DA;color:#000"></span><span>Conectar con Amazon Music<small>Demo de inicio de sesión · o sube tu historial real</small></span><span class="ar">→</span></button>
+    <button class="opt" data-svc="spotify"><span class="ic" style="background:#1ED760;color:#000"></span><span>Conectar con Spotify<small>Inicia sesión con tu cuenta · o sube tu historial</small></span><span class="ar">→</span></button>
+    <button class="opt" data-svc="apple"><span class="ic" style="background:#FA2D48;color:#fff"></span><span>Subir mi historial de Apple Music<small>Descarga tus datos de Apple y súbelos aquí</small></span><span class="ar">→</span></button>
+    <button class="opt" data-svc="amazon"><span class="ic" style="background:#25D1DA;color:#000"></span><span>Subir mi historial de Amazon Music<small>Descarga tus datos de Amazon y súbelos aquí</small></span><span class="ar">→</span></button>
   </div>
 </div></div>
 <div class="band"><div class="wrap">
   <div class="ab-head"><h2>Compara las opciones</h2><p class="lead">Todas llevan al mismo sitio. Cambia lo que necesitas y lo precisas que son.</p></div>
   <div class="cmp-w"><table class="cmp"><thead><tr><th>Opción</th><th>Tiempo</th><th>Qué necesitas</th><th>Qué obtienes</th></tr></thead><tbody>
     <tr><td style="color:var(--rosa)">Hacer la encuesta</td><td data-l="Tiempo">1 minuto</td><td data-l="Qué necesitas">Nada: solo responder</td><td data-l="Qué obtienes">Recomendaciones según lo que nos cuentas</td></tr>
-    <tr><td style="color:var(--nar)">Conectar tu app</td><td data-l="Tiempo">30 segundos</td><td data-l="Qué necesitas">Tu email</td><td data-l="Qué obtienes">Un perfil de escucha de ejemplo (demo) y recomendaciones</td></tr>
+    <tr><td style="color:var(--nar)">Conectar tu app</td><td data-l="Tiempo">30 segundos</td><td data-l="Qué necesitas">Tu cuenta de Spotify</td><td data-l="Qué obtienes">Tus artistas y canciones más escuchados, y recomendaciones a partir de ellos</td></tr>
     <tr><td style="color:var(--azul)">Subir tu historial</td><td data-l="Tiempo">Unos días para recibir tus datos de la app, y luego 1 minuto</td><td data-l="Qué necesitas">El archivo de datos que te da Spotify, Apple Music o Amazon Music</td><td data-l="Qué obtienes">Recomendaciones a partir de lo que escuchas de verdad</td></tr>
   </tbody></table></div>
 </div></div>
@@ -226,7 +229,7 @@
       <p class="mut">Tu bucle</p>
       <h1 id="rtitle">Esto es lo que escuchas.</h1>
       <p class="lead" id="rsum" style="margin:0 0 16px"></p>
-  <p class="gnote" data-guest hidden><span>Estás como invitado: estos resultados no se guardan y son más generales. Con una cuenta o tu Spotify serían más reales y específicos.</span><button data-tocuenta>Crear mi cuenta</button></p>
+  <p class="gnote" data-guest hidden><span>Estás en modo anónimo: estos resultados no se guardan y son más generales. Con una cuenta o tu Spotify serían más reales y específicos.</span><button data-tocuenta>Crear mi cuenta</button></p>
       <div class="chips" id="rchips"></div>
       <div class="rowbtns" style="margin-top:24px"><button class="btn" id="again">Otra ronda</button><a class="btn o" href="#encuesta">Cambiar respuestas</a></div>
     </div>
@@ -249,7 +252,7 @@
   <p class="mut">Mis descubrimientos</p>
   <h1>Mi lista</h1>
   <p class="lead" style="margin:0">Lo que guardas con ♥ se queda aquí, en este navegador.</p>
-  <p class="gnote" data-guest hidden><span>Estás como invitado: tu lista se borra al cerrar la web.</span><button data-tocuenta>Crear mi cuenta</button></p>
+  <p class="gnote" data-guest hidden><span>Estás en modo anónimo: tu lista se borra al cerrar la web.</span><button data-tocuenta>Crear mi cuenta</button></p>
   <div class="saved" id="saved"></div>
   <div class="rowbtns"><button class="btn" id="copy">Copiar lista</button><a class="btn o" href="#empezar">Descubrir más</a></div>
   <p class="note" id="copystat" aria-live="polite"></p>
@@ -336,7 +339,7 @@
   <p class="mut">Encuestas</p>
   <h1>Encuestas</h1>
   <p class="lead" style="margin:0">Tres maneras de empezar. Ninguna tarda más de un minuto.</p>
-  <p class="gnote" data-guest hidden><span>Estás como invitado: puedes hacer las encuestas, pero tus respuestas no se guardan.</span><button data-tocuenta>Crear mi cuenta</button></p>
+  <p class="gnote" data-guest hidden><span>Estás en modo anónimo: puedes hacer las encuestas, pero tus respuestas no se guardan.</span><button data-tocuenta>Crear mi cuenta</button></p>
   <div class="qhub" id="qhub">
     <a class="qh" href="#encuesta" style="--r:-1deg"><span class="pill" style="align-self:flex-start"><i class="dot" style="background:var(--rosa)"></i>5 preguntas</span><h3>Encuesta de descubrimiento</h3><p>Tus artistas, géneros, energía e idiomas. Te devuelve recomendaciones en tres niveles.</p><span class="go">→</span></a>
     <button class="qh" data-quiz="loop" style="--r:.8deg"><span class="pill" style="align-self:flex-start"><i class="dot" style="background:var(--nar)"></i>6 preguntas</span><h3>¿Cuánto repites?</h3><p>Un test rápido para saber lo cerrado que está tu bucle de escucha.</p><span class="go">→</span></button>
@@ -365,7 +368,7 @@
   <p class="mut">Tocadiscos</p>
   <h1>Pincha tu propio bucle</h1>
   <p class="lead" style="margin:0">Haz de DJ con las canciones que te ha descubierto UNLOOP. No hace falta saber nada: son cuatro pasos.</p>
-  <p class="gnote" data-guest hidden><span>Estás como invitado: puedes pinchar todo lo que quieras, pero tus playlists no se guardan.</span><button data-tocuenta>Crear mi cuenta</button></p>
+  <p class="gnote" data-guest hidden><span>Estás en modo anónimo: puedes pinchar todo lo que quieras, pero tus playlists no se guardan.</span><button data-tocuenta>Crear mi cuenta</button></p>
   <ol class="djsteps">
     <li><b style="background:var(--rosa)">1</b><strong>Elige las canciones</strong><span>Busca cualquier canción o carga una lista: tus resultados, tu mood, tu lista, una playlist tuya o al azar. Aparecen en la cola.</span></li>
     <li><b style="background:var(--nar)">2</b><strong>Pon el disco</strong><span>Dale a «start - stop» y el disco empieza a girar con la primera canción. También puedes tocar cualquier canción de la cola.</span></li>
@@ -580,7 +583,7 @@
     <p class="mut">Novedades</p>
     <h1>Novedades de tus artistas</h1>
     <p class="lead" style="margin:0" id="novlead">Lo último que han sacado y dónde mirar si tienen conciertos cerca.</p>
-  <p class="gnote" data-guest hidden><span>Estás como invitado: aquí salen artistas de ejemplo. Con tu cuenta y tu Spotify verías los de tus artistas.</span><button data-tocuenta>Crear mi cuenta</button></p>
+  <p class="gnote" data-guest hidden><span>Estás en modo anónimo: aquí salen artistas de ejemplo. Con tu cuenta y tu Spotify verías los de tus artistas.</span><button data-tocuenta>Crear mi cuenta</button></p>
     <div class="nov-con" id="novcon" hidden></div>
     <div class="stats4" id="novstats"></div>
     <form class="nov-add" id="novadd" autocomplete="off"><label for="novin">Sigue a un artista</label><div><input id="novin" type="text" placeholder="Escribe un artista, por ejemplo Rosalía"><button class="btn" type="submit">Seguir</button></div></form>
@@ -602,7 +605,8 @@
 <section id="v-admin" class="view"><div class="page"><div class="wrap">
   <p class="mut">Solo para la autora</p>
   <h1>Registros de UNLOOP</h1>
-  <p class="lead" style="margin:0">Todas las personas que se han registrado, con sus datos y sus respuestas. Descárgalo como Excel cuando quieras.</p>
+  <p class="lead" style="margin:0">Las personas registradas, con sus datos y sus respuestas. El registro completo de todos los usuarios está en la hoja de Google Sheets de UNLOOP (Archivo → Descargar → Microsoft Excel). Aquí ves los registros hechos en este navegador.</p>
+  <p class="mut" id="admsheet" style="margin:12px 0 0"></p>
   <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><button class="btn pri" id="admxl">Descargar Excel (.xlsx)</button><button class="btn" id="admre">Actualizar</button></div>
   <p class="mut" id="admst" role="status" style="margin-top:16px"></p>
   <div class="adm-wrap" id="admw" hidden><table class="adm-t" id="admt"></table></div>

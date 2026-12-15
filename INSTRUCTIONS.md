@@ -309,3 +309,20 @@ NO SIRVE SI:
 - [El repositorio vuelve a llenarse de archivos sueltos.]
 
 LO SABRÉ PORQUE: [Puedo entrar, hacer una encuesta, pinchar canciones en el tocadiscos y ver las novedades de un artista que sigo, en ordenador y en móvil.]
+
+## [15/12] · [Entrada, conexión con la música y Excel compartido]
+
+QUIERO: [Que las bolas de la entrada se queden mientras eliges cómo entrar (regístrate, inicia sesión o anónimo), que la web se conecte a la cuenta de música de cada persona para afinar las recomendaciones y que los datos de todos se acumulen en un Excel para que la web aprenda.]
+
+SERÁ BUENO SI:
+- [Las bolas siguen detrás de la ventana de entrada y desaparecen al entrar.]
+- [Regístrate, Inicia sesión y Entrar como anónimo se ven a la vez, y la opción anónima avisa de que las respuestas no se guardan y las recomendaciones no serán tan exactas.]
+- [Spotify inicia sesión de verdad y lee artistas y canciones más escuchados.]
+- [Los datos de cada persona registrada llegan a una misma hoja que se puede descargar como Excel.]
+- [Las recomendaciones tienen en cuenta lo que han guardado otras personas.]
+
+NO SIRVE SI:
+- [Se simula una conexión con Apple Music o Amazon Music que no existe.]
+- [La web enseña nombres o emails de otras personas.]
+
+LO SABRÉ PORQUE: [Al entrar con Spotify veo mis artistas; al registrarme aparece mi fila en la hoja; en los resultados veo «Lo han guardado X personas en UNLOOP».]

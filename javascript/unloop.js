@@ -178,6 +178,8 @@ let saved=store.get('unloop.saved',[]);
 
 /* ---------- Spotify de verdad (solo cuando la web está publicada fuera de Claude, p. ej. GitHub Pages) ---------- */
 const SPOTIFY_CLIENT_ID='f01880ef34e24d0b986dd422de44d657';
+/* Excel compartido: dirección de la app web de Google Apps Script (ver google-sheets/README.md). Vacío = solo se guarda en este navegador. */
+const SHEET_URL='';
 const SP_REAL=/^[0-9a-f]{32}$/i.test(SPOTIFY_CLIENT_ID)&&location.protocol==='https:'&&!/claude|anthropic/i.test(location.hostname);
 const SPICON='assets/spotify-icon.png';
 const SP_CANON='https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/';
@@ -197,24 +199,27 @@ async function spFinish(){const q=spQ;history.replaceState(null,'',SP_REDIRECT+l
   const api=async u=>{const r=await fetch('https://api.spotify.com/v1/'+u,{headers:{Authorization:'Bearer '+tk.access_token}});if(r.status===403)throw new Error('Esta cuenta de Spotify no está autorizada en la app de UNLOOP. La autora tiene que añadir su email en el panel de Spotify for Developers.');if(!r.ok)throw new Error('Spotify no ha respondido ('+r.status+').');return r.json()};
   const me=await api('me');let arts=[];
   for(const tr2 of ['medium_term','short_term','long_term']){try{const t=await api('me/top/artists?limit=20&time_range='+tr2);arts=(t.items||[]).map(a=>({n:a.name,id:a.id,g:a.genres||[]}));if(arts.length)break}catch(e){if(/autorizada/.test(e.message))throw e}}
+  let tracks=[];try{const tt=await api('me/top/tracks?limit=10&time_range=medium_term');tracks=(tt.items||[]).map(t=>(t.artists&&t.artists[0]?t.artists[0].name+' – ':'')+t.name)}catch(e){}
   if(!arts.length){try{const rp=await api('me/player/recently-played?limit=50');const seen=new Set();(rp.items||[]).forEach(it=>{const a=it.track&&it.track.artists&&it.track.artists[0];if(a&&!seen.has(a.name)){seen.add(a.name);arts.push({n:a.name,g:[]})}})}catch(e){}}
   const gc={};arts.forEach((a,i)=>{const w=20-i;const c=BYK.get(norm(a.n));if(c)c.g.forEach(g=>gc[g]=(gc[g]||0)+w);a.g.forEach(s=>{const m=SPG.find(([re])=>new RegExp(re,'i').test(s));if(m)gc[m[1]]=(gc[m[1]]||0)+w})});
   const gk=Object.entries(gc).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);
   let after='';try{after=localStorage.getItem('unloop.sp.after')||'';['ver','state','after'].forEach(k=>localStorage.removeItem('unloop.sp.'+k))}catch(e){}
-  return {name:me.display_name||(me.email||'').split('@')[0]||'Oyente',email:(me.email||(me.id+'@spotify')).toLowerCase(),arts:arts.slice(0,12).map(a=>a.n),ids:arts.slice(0,12).filter(a=>a.id).map(a=>({n:a.n,id:a.id})),gk,after}}
+  return {name:me.display_name||(me.email||'').split('@')[0]||'Oyente',email:(me.email||(me.id+'@spotify')).toLowerCase(),arts:arts.slice(0,12).map(a=>a.n),ids:arts.slice(0,12).filter(a=>a.id).map(a=>({n:a.n,id:a.id})),gk,tracks,after}}
 function spApply(d){if(d.ids)store.set('unloop.sp.ids',d.ids);S.seeds=d.arts.slice(0,10);S.genres=d.gk.length?d.gk.slice():S.genres;save();S.res=null}
 /* ---------- intro balls + cuenta obligatoria ---------- */
 const intro=$('#intro');
 const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
 let ACC=store.get('unloop.accounts',{}), ME=ACC[store.get('unloop.user','')]||null;
-const COLS=[['nombre','Nombre'],['email','Email'],['edad','Edad'],['app','App de música'],['horas','Música al día'],['generos_fav','Géneros favoritos'],['registro','Cómo se registró'],['spotify_top','Top artistas de Spotify'],['alta','Fecha de registro'],['ultimo_acceso','Último acceso'],['accesos','Nº de accesos'],['enc_artistas','Encuesta · artistas'],['enc_generos','Encuesta · géneros'],['enc_energia','Encuesta · energía'],['enc_idiomas','Encuesta · idiomas'],['enc_distancia','Encuesta · distancia'],['res_familiar','Resultados · Familiar'],['res_crossover','Resultados · Crossover'],['res_out','Resultados · Out of Comfort'],['indice_bucle','Índice de bucle'],['mood','Playlist mood'],['mi_lista','Mi lista'],['guardado_en','Guardado en']];
+let KNOWN=store.get('unloop.known',[])||[];
+const COLS=[['nombre','Nombre'],['email','Email'],['edad','Edad'],['app','App de música'],['horas','Música al día'],['generos_fav','Géneros favoritos'],['registro','Cómo se registró'],['spotify_top','Top artistas de Spotify'],['spotify_canciones','Top canciones de Spotify'],['historial_top','Top del historial subido'],['alta','Fecha de registro'],['ultimo_acceso','Último acceso'],['accesos','Nº de accesos'],['enc_artistas','Encuesta · artistas'],['enc_generos','Encuesta · géneros'],['enc_energia','Encuesta · energía'],['enc_idiomas','Encuesta · idiomas'],['enc_distancia','Encuesta · distancia'],['res_familiar','Resultados · Familiar'],['res_crossover','Resultados · Crossover'],['res_out','Resultados · Out of Comfort'],['indice_bucle','Índice de bucle'],['mood','Playlist mood'],['mi_lista','Mi lista'],['conocidos','Ya los conocía'],['guardado_en','Guardado en']];
 let dbP=null;function getDB(){if(!dbP)dbP=Promise.race([(async()=>{try{return (window.claude&&claude.use)?await claude.use('db'):null}catch(e){return null}})(),new Promise(r=>setTimeout(()=>r(null),9000))]);return dbP}
 setTimeout(getDB,0);
 const nowS=()=>new Date().toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'});
 async function uid(email){const t=email.trim().toLowerCase();try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return 'u'+[...new Uint8Array(d)].slice(0,10).map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){return 'u'+Math.abs(hash(t)).toString(16)}}
 function keepLocal(){ACC[ME.id]=ME;store.set('unloop.accounts',ACC);store.set('unloop.user',ME.id)}
 let wq=Promise.resolve();
-function dbWrite(full){const rec=Object.assign({},ME);delete rec.id;wq=wq.then(async()=>{const db=await getDB();if(!db)return;const ref=db.doc('registros/'+ME.id);
+function sheetSend(){if(!SHEET_URL||!ME||window.__guest)return;const rec=Object.assign({},ME);delete rec.gen_keys;try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)}).catch(()=>{})}catch(e){}}
+function dbWrite(full){sheetSend();const rec=Object.assign({},ME);delete rec.id;wq=wq.then(async()=>{const db=await getDB();if(!db)return;const ref=db.doc('registros/'+ME.id);
   try{if(full)throw 0;await ref.update(rec)}catch(e){try{rec.guardado_en='Base de datos';await ref.set(rec);if(ME.guardado_en!=='Base de datos'){ME.guardado_en='Base de datos';keepLocal()}}catch(e2){}}})}
 function push(f){if(!ME||window.__guest)return;Object.assign(ME,f);keepLocal();dbWrite(false)}
 (function(){
@@ -237,16 +242,18 @@ function push(f){if(!ME||window.__guest)return;Object.assign(ME,f);keepLocal();d
   const enter=(first)=>{ss.set('unloop.in',ME.id);gate.hidden=true;intro.classList.add('out');document.body.classList.remove('gated');setTimeout(()=>{intro.remove();gate.remove()},950);
     if(!first)push({ultimo_acceso:nowS(),accesos:(+ME.accesos||0)+1});
     if(ME.generos_fav&&!S.genres.length){S.genres=ME.gen_keys||[];save()}
-    $('#fmuser').textContent='Hola, '+ME.nombre;location.hash=location.hash||'#inicio'};
+    $('#fmuser').textContent='Hola, '+ME.nombre;if(goImport){svc=goImport;goImport='';location.hash='importar'}else location.hash=location.hash||'#inicio'};
   $('#gcont').addEventListener('click',()=>enter(false));
-  $('#gguest').addEventListener('click',()=>{$('#gforms').hidden=true;$('#gwho').hidden=true;$('#gguestp').hidden=false;$('#gstat').textContent='';$('#gguestgo').focus()});
-  $('#gguestback').addEventListener('click',()=>{$('#gguestp').hidden=true;$('#gforms').hidden=false;tab('reg')});
-  $('#gguestgo').addEventListener('click',()=>{window.__guest=true;ME=null;ss.set('unloop.in','guest');Object.assign(S,{seeds:[],genres:[],energy:0,langs:[],adv:2,fileTop:[],res:null});saved=[];moodList=[];
+  let goImport='';
+  $$('[data-gapp]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.gapp,n=k==='apple'?'Apple Music':'Amazon Music';goImport=k;$$('[data-gapp]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $('#gappnote').hidden=false;$('#gappnote').innerHTML=`${n} no deja que otras webs lean tu cuenta. Regístrate y, al entrar, te enseñamos cómo descargar tu historial de ${n} y subirlo: UNLOOP lo lee en tu navegador.`;
+    $('#r-app').value=n;tab('reg')}));
+  $('#gguest').addEventListener('click',()=>{window.__guest=true;ME=null;ss.set('unloop.in','guest');Object.assign(S,{seeds:[],genres:[],energy:0,langs:[],adv:2,fileTop:[],res:null});saved=[];moodList=[];
     gate.hidden=true;intro.classList.add('out');document.body.classList.remove('gated');setTimeout(()=>{intro.remove();gate.remove()},950);guestUI();location.hash=location.hash||'#inicio';route()});
   const spConnected=(d)=>{const box=$('#gsp');box.hidden=false;$('#gforms').hidden=true;$('#gwho').hidden=true;
-    box.innerHTML='<div class="gsp-top"><span class="sdot2"></span><div><strong>Conectado con Spotify</strong><span>'+esc(d.name)+', esto es lo que más escuchas:</span></div></div><div class="gchips">'+(d.arts.length?d.arts.map(a=>'<span>'+esc(a)+'</span>').join(''):'<span>Todavía no hay suficientes escuchas en esta cuenta</span>')+'</div><label class="gchk" style="display:flex;gap:10px;margin-bottom:14px;font-size:14px"><input type="checkbox" id="sp-ok"> Acepto que UNLOOP guarde estos datos y mis respuestas para este proyecto de clase.</label><button class="gsub" id="gspgo" style="width:100%">Entrar en UNLOOP</button>';
+    box.innerHTML='<div class="gsp-top"><span class="sdot2"></span><div><strong>Conectado con Spotify</strong><span>'+esc(d.name)+', esto es lo que más escuchas:</span></div></div><div class="gchips">'+(d.arts.length?d.arts.map(a=>'<span>'+esc(a)+'</span>').join(''):'<span>Todavía no hay suficientes escuchas en esta cuenta</span>')+'</div><label style="display:grid;gap:6px;font-size:14px;color:var(--mut);margin-bottom:14px">Tu email (opcional, para volver a entrar)<input type="email" id="sp-mail" autocomplete="email" maxlength="120" style="min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:var(--g1);color:#fff;padding:0 14px;font:inherit"></label><label class="gchk" style="display:flex;gap:10px;margin-bottom:14px;font-size:14px"><input type="checkbox" id="sp-ok"> Acepto que UNLOOP guarde estos datos y mis respuestas para este proyecto de clase.</label><button class="gsub" id="gspgo" style="width:100%">Entrar en UNLOOP</button>';
     $('#gspgo').addEventListener('click',async()=>{if(!$('#sp-ok').checked){$('#gstat').textContent='Para entrar tienes que aceptar que guardemos tus datos.';return}
-      const id=await uid(d.email),old=ACC[id];ME=Object.assign({},old||{},{id,nombre:d.name,email:d.email,app:'Spotify',registro:'Spotify',spotify_top:d.arts.join(', '),generos_fav:d.gk.slice(0,3).map(k=>G[k][0]).join(', '),gen_keys:d.gk.slice(0,3),alta:(old&&old.alta)||nowS(),ultimo_acceso:nowS(),accesos:old?(+old.accesos||0)+1:1,guardado_en:(old&&old.guardado_en)||'Este navegador'});
+      const mail=($('#sp-mail').value||'').trim().toLowerCase();const em=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)?mail:d.email;const id=await uid(d.email),old=ACC[id];ME=Object.assign({},old||{},{id,nombre:d.name,email:em,app:'Spotify',registro:'Spotify',spotify_top:d.arts.join(', '),spotify_canciones:(d.tracks||[]).join(' | '),generos_fav:d.gk.slice(0,3).map(k=>G[k][0]).join(', '),gen_keys:d.gk.slice(0,3),alta:(old&&old.alta)||nowS(),ultimo_acceso:nowS(),accesos:old?(+old.accesos||0)+1:1,guardado_en:(old&&old.guardado_en)||'Este navegador'});
       keepLocal();spApply(d);dbWrite(true);await Promise.race([wq,new Promise(r=>setTimeout(r,3000))]);enter(true);if(d.arts.length){compute();location.hash='resultados'}})};
   if(SP_REAL){const sp=$('#gspot span');sp.style.background='url('+SPICON+') center/cover';$('#gspot').classList.add('real');gate.classList.add('spreal');gate.style.setProperty('--spi','url('+SPICON+')')}
   if(SP_REAL){$('#gspot').addEventListener('click',()=>{$('#gstat').textContent='Abriendo Spotify…';spLogin('gate')})}
@@ -277,11 +284,11 @@ function push(f){if(!ME||window.__guest)return;Object.assign(ME,f);keepLocal();d
     st.textContent='No encontramos esa cuenta. Créala en «Crear cuenta», solo es un momento.'});
   if(SP_RET){gate.hidden=false;$('#gforms').hidden=true;const box=$('#gsp');box.hidden=false;box.innerHTML='<div class="gsp-top"><span class="sdot2"></span><div><strong>Conectando con Spotify…</strong><span>Leyendo tus artistas más escuchados</span></div></div><div class="gbar"><i style="width:70%"></i></div>';
     spFinish().then(spConnected).catch(err=>{box.hidden=true;$('#gforms').hidden=false;$('#gstat').textContent=err.message});}
-  else setTimeout(()=>{gate.hidden=false;if(ME)showWho();else $('#r-nombre').focus()},reduce?0:1100);
+  else setTimeout(()=>{gate.hidden=false;if(ME)showWho();else $('#gspot').focus()},reduce?0:1100);
 })();
 if(ME)$('#fmuser').textContent='Hola, '+ME.nombre;
 $('#flogoimg').src=$('.mark img').src;$('#ftop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
-function guestUI(){const g=!!window.__guest;$$('[data-guest]').forEach(e=>e.hidden=!g);const p=$('#gpill');if(p)p.hidden=!g;if(g){$('#fmuser').textContent='Modo invitado';$('#logout').textContent='Crear cuenta'}}
+function guestUI(){const g=!!window.__guest;$$('[data-guest]').forEach(e=>e.hidden=!g);const p=$('#gpill');if(p)p.hidden=!g;if(g){$('#fmuser').textContent='Modo anónimo';$('#logout').textContent='Crear cuenta'}}
 function toAccount(){try{sessionStorage.removeItem('unloop.in')}catch(e){}location.hash='';location.reload()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-tocuenta]')){e.preventDefault();toAccount()}});
 setTimeout(guestUI,0);
@@ -319,7 +326,7 @@ async function renderNov(){const list=novArtists(),tok=spTok();
   $('#novrel').innerHTML=NOVC.length?NOVC.map((r,i)=>`<a class="rel" style="--c:${r.ty==='album'?'#FF7D00':'#FF0EB8'}" href="${r.u&&/^https:\/\//.test(r.u)?esc(r.u):'https://open.spotify.com'}" target="_blank" rel="noopener">${r.img&&/^https:\/\//.test(r.img)?`<img src="${esc(r.img)}" alt="" loading="lazy">`:art(r.a,COL.rosa)}<span class="tag">${r.ty==='album'?'Álbum':'Single'}</span><b>${esc(r.t)}</b><small>${esc(r.a)} · ${fdate(r.d)}</small></a>`).join(''):'<p class="mut nov-empty">No hemos encontrado lanzamientos recientes de tus artistas.</p>'}
 /* ---------- panel de registros + Excel ---------- */
 let ADM=[];
-async function renderAdmin(){const st=$('#admst');st.textContent='Cargando registros…';const rows=new Map(Object.values(ACC).map(r=>[r.id,r]));let fromDB=0;
+async function renderAdmin(){$('#admsheet').textContent=SHEET_URL?(COMM.users?`La hoja compartida tiene ${COMM.users} ${COMM.users===1?'persona':'personas'}.`:'La hoja compartida está conectada.'):'La hoja compartida todavía no está conectada: falta pegar su dirección en SHEET_URL (javascript/unloop.js).';const st=$('#admst');st.textContent='Cargando registros…';const rows=new Map(Object.values(ACC).map(r=>[r.id,r]));let fromDB=0;
   const db=await getDB();if(db){try{const q=await Promise.race([db.collection('registros').get(),new Promise((_,j)=>setTimeout(()=>j(0),10000))]);q.docs.forEach(d=>{rows.set(d.id,Object.assign({id:d.id},d.data()));fromDB++})}catch(e){}}
   ADM=[...rows.values()].sort((a,b)=>String(b.alta).localeCompare(String(a.alta)));
   st.textContent=ADM.length?`${ADM.length} ${ADM.length===1?'persona registrada':'personas registradas'}${fromDB?` · ${fromDB} en la base de datos de la web`:''}${ADM.length>fromDB?` · ${ADM.length-fromDB} solo en este navegador`:''}.`:'Todavía no hay registros.';
@@ -375,7 +382,7 @@ const HOW={spotify:['Spotify','En spotify.com, entra en tu cuenta → Privacidad
  amazon:['Amazon Music','En Amazon, abre «Solicitar mis datos» (Request My Data).','Elige Amazon Music y envía la solicitud.','Recibirás un enlace para descargar tus archivos.','Sube aquí el .csv con tu historial de escucha.']};
 
 const SVC={spotify:['Spotify','#1ED760',['Bad Bunny','Rosalía','Quevedo','Rels B','Karol G','Feid','C. Tangana','Bad Gyal']],apple:['Apple Music','#FA2D48',['Taylor Swift','Harry Styles','Olivia Rodrigo','Dua Lipa','Lorde','Billie Eilish','Sabrina Carpenter','The Weeknd']],amazon:['Amazon Music','#25D1DA',['Arctic Monkeys','The Strokes','Tame Impala','Vetusta Morla','Phoebe Bridgers','Mitski','Love of Lesbian','Radiohead']]};
-function renderConn(){const [n,c,arts]=SVC[svc];if(SP_REAL&&svc==='spotify'){$('#imph').textContent='Conecta tu Spotify';$('#conn').innerHTML=`<div class="top"><span class="sdot" style="background:radial-gradient(circle at 30% 30%,#fff3,${c} 60%)"></span><div><strong style="font-family:var(--h);font-size:22px">Spotify</strong><div class="mut" style="font-size:15px">Inicia sesión y UNLOOP leerá tus artistas más escuchados de verdad</div></div></div><button class="btn" id="spgo" style="justify-self:start">Conectar con Spotify</button><p class="demo" id="sperr"></p>`;$('#spgo').addEventListener('click',()=>spLogin('importar'));return}$('#imph').textContent='Conecta tu '+n;
+function renderConn(){const [n,c,arts]=SVC[svc];if(svc!=='spotify'){$('#imph').textContent='Sube tu historial de '+n;$('#conn').innerHTML=`<div class="top"><span class="sdot" style="background:radial-gradient(circle at 30% 30%,#fff3,${c} 60%)"></span><div><strong style="font-family:var(--h);font-size:22px">${n}</strong><div class="mut" style="font-size:15px">${n} no deja que otras webs lean tu cuenta. Descarga tu historial siguiendo los pasos de abajo y súbelo: UNLOOP lo lee aquí mismo, en tu navegador, y lo usa junto a tus encuestas.</div></div></div>`;return}if(SP_REAL&&svc==='spotify'){$('#imph').textContent='Conecta tu Spotify';$('#conn').innerHTML=`<div class="top"><span class="sdot" style="background:radial-gradient(circle at 30% 30%,#fff3,${c} 60%)"></span><div><strong style="font-family:var(--h);font-size:22px">Spotify</strong><div class="mut" style="font-size:15px">Inicia sesión y UNLOOP leerá tus artistas más escuchados de verdad</div></div></div><button class="btn" id="spgo" style="justify-self:start">Conectar con Spotify</button><p class="demo" id="sperr"></p>`;$('#spgo').addEventListener('click',()=>spLogin('importar'));return}$('#imph').textContent='Conecta tu '+n;
   $('#conn').innerHTML=`<div class="top"><span class="sdot" style="background:radial-gradient(circle at 30% 30%,#fff3,${c} 60%)"></span><div class="link"><i></i><span class="mark" style="width:56px;height:42px"><img src="${$('.mark img').src}" alt="" style="height:42px"><span style="font-size:11px">UNLOOP</span></span></div><div><strong style="font-family:var(--h);font-size:22px">${n}</strong><div class="mut" style="font-size:15px">Inicia sesión para que UNLOOP lea lo que escuchas</div></div></div>
   <form id="cf" style="display:grid;gap:12px"><input type="email" placeholder="Correo de tu cuenta de ${n}" aria-label="Correo" autocomplete="off"><button class="btn" type="submit" style="justify-self:start">Conectar con ${n}</button></form>
   <p class="demo">Simulación para la presentación: no se envía nada ni se conecta a tu cuenta real. Se usa un perfil de escucha de ejemplo.</p>`;
@@ -406,7 +413,7 @@ async function readFiles(list){const files=[...list];if(!files.length)return;con
   if(!top.length){out.innerHTML=`<p>No hemos encontrado artistas en ${bad.length?esc(bad.join(', ')):'estos archivos'}. Comprueba que sea el archivo de historial de escucha.</p>`;return}
   const matched=top.filter(a=>BYK.has(norm(a)));const gc={};
   matched.forEach(a=>BYK.get(norm(a)).g.forEach(g=>gc[g]=(gc[g]||0)+1));
-  S.fileTop=top;S.seeds=[...new Set([...top.slice(0,15),...S.seeds])].slice(0,20);
+  push({historial_top:top.slice(0,15).join(', '),app:ME&&ME.app?ME.app:({spotify:'Spotify',apple:'Apple Music',amazon:'Amazon Music'})[svc]});S.fileTop=top;S.seeds=[...new Set([...top.slice(0,15),...S.seeds])].slice(0,20);
   const gs=Object.entries(gc).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);S.genres=[...new Set([...gs,...S.genres])];save();S.res=null;
   out.innerHTML=`<p><strong>${rowsN.toLocaleString('es')}</strong> reproducciones leídas de ${cnt.size.toLocaleString('es')} artistas.</p><p class="mut">Tu top de escucha:</p><div class="chips">${top.slice(0,12).map(a=>`<span class="pill">${esc(a)}</span>`).join('')}</div>${matched.length?'':'<p class="note">Ninguno de tus artistas está en nuestro catálogo de muestra: en el siguiente paso elige tus géneros para afinar.</p>'}<p style="margin-top:20px"><a class="btn" href="#encuesta" id="tosurvey">Seguir con 3 preguntas rápidas →</a></p>`;
   $('#tosurvey').addEventListener('click',()=>{qi=1});
@@ -447,6 +454,11 @@ $('#qbody').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('#qprev').addEventListener('click',()=>{qi--;renderQ()});
 $('#qnext').addEventListener('click',()=>{if(qi===0&&$('#ain')&&$('#ain').value.trim())addSeed($('#ain').value);if(qi<4){qi++;renderQ()}else{S.seen=new Set();compute();location.hash='resultados';const R=S.res,L=k=>R[k].map(c=>c.a.n+' – '+c.a.s).join(' | ');push({enc_artistas:S.seeds.join(', '),enc_generos:S.genres.map(g=>G[g][0]).join(', '),enc_energia:['Me da igual','Tranquila','Equilibrada','Con energía'][S.energy]||'',enc_idiomas:S.langs.join(', '),enc_distancia:['Un poco','Bastante','Muy lejos'][S.adv-1]||'',res_familiar:L('fam'),res_crossover:L('cro'),res_out:L('out')})}});
 
+/* ---------- lo que aprende UNLOOP de todos los usuarios ---------- */
+let COMM={users:0,saved:{},known:{}};
+if(SHEET_URL){fetch(SHEET_URL+'?stats=1').then(r=>r.json()).then(d=>{if(d&&d.saved){COMM=d;try{if(S.res&&$('#v-resultados').classList.contains('on'))renderRes()}catch(e){}}}).catch(()=>{})}
+const commN=n=>COMM.saved[norm(n)]||0;
+
 /* ---------- recommendation engine ---------- */
 const dist=(a,b)=>Math.hypot(G[a][1]-G[b][1],G[a][2]-G[b][2]);
 function profile(){const w={};S.genres.forEach(g=>w[g]=(w[g]||0)+2);
@@ -455,7 +467,8 @@ function profile(){const w={};S.genres.forEach(g=>w[g]=(w[g]||0)+2);
 function compute(){const pg=profile().slice(0,6);const seedK=new Set(S.seeds.map(norm));
   const cands=ART.filter(a=>!seedK.has(a.k)).map(a=>{let best=1e9,from=pg[0],to=a.g[0];for(const x of a.g)for(const p of pg){const d=dist(x,p);if(d<best){best=d;from=p;to=x}}
     let pen=0;if(S.energy)pen+=Math.abs(a.e-S.energy)*5;if(S.langs.length&&!S.langs.includes(a.l))pen+=a.l==='instr'?3:9;
-    return {a,d:best,from,to,s:best+pen+Math.random()*6}});
+    const liked=Math.min(5,commN(a.n)*1.5),known=Math.min(3,(COMM.known[norm(a.n)]||0)*.5);
+    return {a,d:best,from,to,s:best+pen+Math.random()*6-liked+known}});
   const t1=[14,13,11][S.adv-1],t2=[34,36,38][S.adv-1],far=[38,46,58][S.adv-1];
   const pick=(arr,n,by)=>{const out=[],used=new Set();arr.sort(by);for(const c of arr){if(out.length>=n)break;if(S.seen.has(c.a.id))continue;if(used.has(c.to)&&arr.length>n*2)continue;used.add(c.to);out.push(c)}
     for(const c of arr){if(out.length>=n)break;if(!out.includes(c)&&!S.seen.has(c.a.id))out.push(c)}return out};
@@ -483,7 +496,7 @@ function renderRes(){const R=S.res;if(!R)return;
   $('#rtitle').textContent=S.seeds.length?'Esto es lo que escuchas.':'Tu punto de partida.';
   $('#rsum').textContent=`Tu zona de confort gira alrededor de ${top.slice(0,-1).join(', ')}${top.length>1?' y ':''}${top[top.length-1]}. Hemos buscado a tres distancias de ahí.`;
   $('#rchips').innerHTML=S.seeds.slice(0,10).map(s=>`<span class="pill">${esc(s)}</span>`).join('');
-  cur={};$('#levels').innerHTML=LV.map(([k,t,d,c])=>{const list=R[k].map(x=>({n:x.a.n,s:x.a.s,g:x.to,why:reason(x,k),col:c}));cur[k]=list;
+  cur={};$('#levels').innerHTML=LV.map(([k,t,d,c])=>{const list=R[k].map(x=>{const cn=commN(x.a.n);return {n:x.a.n,s:x.a.s,g:x.to,why:reason(x,k)+(cn?` Lo han guardado ${cn} ${cn===1?'persona':'personas'} en UNLOOP.`:''),col:c}});cur[k]=list;
     return `<section class="lvl"><div class="lvl-h"><div><span class="pill"><i class="dot" style="background:${c}"></i>${d}</span><h2 style="margin-top:12px">${t}</h2></div><span class="mut">${list.length} artistas</span></div><div class="row" id="row-${k}">${list.length?list.map((o,i)=>cardHTML(o,k,c,i)).join(''):'<p class="mut">No hay más en este nivel con tus filtros. Prueba «Otra ronda» o cambia la distancia.</p>'}</div></section>`}).join('');
   drawMap();aiReady();}
 function drawMap(){const R=S.res,svg=$('#map'),Wd=1200,MID=195;
@@ -503,7 +516,7 @@ function drawMap(){const R=S.res,svg=$('#map'),Wd=1200,MID=195;
   svg.innerHTML=h}
 $('#levels').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.save){const [k,i]=b.dataset.save.split(':');toggleSave(cur[k][+i]);b.setAttribute('aria-pressed',isSaved(cur[k][+i].n))}
-  if(b.dataset.know){const [k,i]=b.dataset.know.split(':');const o=cur[k][+i];if(!S.seeds.some(s=>norm(s)===norm(o.n)))S.seeds.push(o.n);save();
+  if(b.dataset.know){const [k,i]=b.dataset.know.split(':');const o=cur[k][+i];if(!S.seeds.some(s=>norm(s)===norm(o.n)))S.seeds.push(o.n);save();KNOWN=[...new Set([...KNOWN,o.n])];store.set('unloop.known',KNOWN);push({conocidos:KNOWN.join(' | ')});
     const keep=S.seen;compute();S.seen=keep;renderRes();}});
 $('#again').addEventListener('click',()=>{compute();renderRes();scrollTo({top:$('#levels').offsetTop-90})});
 function toggleSave(o){if(isSaved(o.n))saved=saved.filter(x=>norm(x.n)!==norm(o.n));else saved.push({n:o.n,s:o.s,col:o.col||COL.lila});store.set('unloop.saved',saved);push({mi_lista:saved.map(o=>o.n+' – '+o.s).join(' | ')})}
