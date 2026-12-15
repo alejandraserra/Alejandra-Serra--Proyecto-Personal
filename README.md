@@ -11,7 +11,7 @@ Web de descubrimiento musical para salir del bucle de escuchar siempre lo mismo.
 - **Resultados**: tu bucle en el centro de un mapa y artistas en tres niveles: Familiar Territory, Crossover y Out of Comfort.
 - **Tocadiscos**: dos platos (A y B) y una mesa de mezclas, con una guía de tres pasos (elige, pon a sonar, mezcla). En el modo sencillo cada plato tiene su canción, brazo, barra de avance, «Poner» e «Inicio»; la mesa tiene crossfader, «Mezclar al otro plato», Auto DJ, efectos y vinilos. «Más controles» añade ecualizador y filtro por plato, bucle, memorias, igualar y velocidad. Además: pads, caja de ritmos y grabación de la mezcla.
 - **Novedades**: tus artistas y los que decidas seguir. De cada lanzamiento sale su canción más reciente: se escucha ahí mismo, se abre en Spotify o Apple Music o se lleva al tocadiscos. También conciertos (Songkick, Bandsintown y Ticketmaster) y noticias y vídeos nuevos.
-- **Fotos de artistas**: salen del catálogo público de Deezer y se muestran en duotono con los colores de UNLOOP y una de sus bolas, para que encajen con la estética.
+- **Fotos de artistas**: salen del catálogo público de Deezer y, si no responde, de Wikipedia; aparecen en todas las fichas de artista y se muestran en duotono con los colores de UNLOOP y una de sus bolas, para que encajen con la estética.
 - **Explorar**: artista del día, catálogo de unos 140 artistas, mapa de géneros y Mi lista.
 - **Sobre UNLOOP**: el proyecto, la investigación y preguntas frecuentes.
 

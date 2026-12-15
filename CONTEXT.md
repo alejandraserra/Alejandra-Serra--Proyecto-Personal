@@ -52,6 +52,7 @@ La web invita a usar lo conocido como punto de partida para explorar música nue
 - 15/12/2026 · En Encuestas, las cifras se sustituyen por una guía de por cuál empezar.
 - 15/12/2026 · Novedades muestra lanzamientos reales sin iniciar sesión (catálogo público de Apple Music); con Spotify conectado usa Spotify. Se arregla la vuelta de Spotify en modo anónimo.
 - 15/12/2026 · Las fotos de artistas vienen de Deezer y se tratan en duotono con la paleta de UNLOOP y una bola encima. Se retira FICHAS-LOOP.md.
+- 15/12/2026 · Si Deezer no responde, las fotos se buscan en Wikipedia (solo si el título coincide con el artista). El mapa de géneros pasa a ser una constelación de bolas con la paleta, líneas entre géneros vecinos y anillos de cerca / a medio camino / lejos.
 - 15/12/2026 · El tocadiscos pasa a tener dos platos y mesa de mezclas, inspirado en you.dj pero más sencillo. Novedades enlaza a la canción concreta, no al perfil del artista. La hoja de Google Sheets queda conectada.
 - 15/12/2026 · Siguiendo la corrección del profesor, el repositorio se ordena: JavaScript en `javascript/`, estilos en `css/` y solo README y las cinco fichas como `.md` en la raíz. Se retiran `logo.md`, la carpeta de copias antiguas de las fichas y `artistas.html`.
 - 14/12/2026 · Las capturas más recientes de la web en Figma son la referencia visual directa: cabecera en una píldora con navegación y menú; portada «Break the listening loop» con la pregunta, dos CTA y onda; tarjetas de encuestas y bloque «Tus resultados».

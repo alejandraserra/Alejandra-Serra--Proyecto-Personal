@@ -475,12 +475,16 @@ if(SHEET_URL){fetch(SHEET_URL+'?stats=1').then(r=>r.json()).then(d=>{if(d&&d.sav
 const commN=n=>COMM.saved[norm(n)]||0;
 
 /* ---------- fotos de artistas (catálogo público de Deezer), en duotono con los colores de UNLOOP ---------- */
-const PH=(()=>{try{return JSON.parse(localStorage.getItem('unloop.photos')||'{}')}catch(e){return {}}})();let phQ=[],phRun=0,phOff=false;
-function phSave(){try{localStorage.setItem('unloop.photos',JSON.stringify(PH))}catch(e){}}
+const PH=(()=>{try{localStorage.removeItem('unloop.photos');return JSON.parse(localStorage.getItem('unloop.photos2')||'{}')}catch(e){return {}}})();let phQ=[],phRun=0,phOff=false,dzOff=false;
+function phSave(){try{localStorage.setItem('unloop.photos2',JSON.stringify(PH))}catch(e){}}
+async function phDeezer(n,k){if(dzOff)return null;try{const d=await jsonp('https://api.deezer.com/search/artist?limit=5&output=jsonp&q='+encodeURIComponent(n),5000);
+    const rs=(d&&d.data||[]).filter(r=>r.picture_md5&&/^https:\/\//.test(r.picture_big||''));const r=rs.find(x=>norm(x.name)===k)||rs.find(x=>norm(x.name).replace(/^the /,'')===k.replace(/^the /,''));return r?r.picture_big:''}catch(e){dzOff=true;return null}}
+async function phWiki(n,k,lang){try{const u=`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&generator=search&gsrlimit=4&gsrsearch=${encodeURIComponent(n+' '+(lang==='es'?'cantante OR banda OR músico OR rapero':'singer OR band OR musician OR rapper OR DJ'))}&prop=pageimages&piprop=thumbnail&pithumbsize=600`;
+    const r=await fetch(u);if(!r.ok)return null;const d=await r.json();const ps=Object.values(d.query&&d.query.pages||{}).sort((x,y)=>(x.index||0)-(y.index||0));
+    const kk=k.replace(/^the /,''),tt=p=>norm(p.title).replace(/^the /,'');const pg=ps.find(p=>p.thumbnail&&tt(p)===kk)||ps.find(p=>p.thumbnail&&tt(p).startsWith(kk+' (')&&!/discograf|discograph|album|song|cancion/.test(tt(p)));return pg?pg.thumbnail.source:''}catch(e){return null}}
 async function phFind(n){const k=norm(n);if(k in PH)return PH[k];if(phOff)return null;
-  try{const d=await jsonp('https://api.deezer.com/search/artist?limit=5&output=jsonp&q='+encodeURIComponent(n),6000);
-    const rs=(d&&d.data||[]).filter(r=>r.picture_md5&&/^https:\/\//.test(r.picture_big||''));const r=rs.find(x=>norm(x.name)===k)||rs.find(x=>norm(x.name).replace(/^the /,'')===k.replace(/^the /,''));
-    PH[k]=r?r.picture_big:'';phSave();return PH[k]}catch(e){if(e==='error')phOff=true;return null}}
+  let u=await phDeezer(n,k);if(!u)u=await phWiki(n,k,'en');if(!u)u=await phWiki(n,k,'es');
+  if(u===null){return null}PH[k]=u||'';phSave();return PH[k]}
 function phPaint(el,url){if(!url||el.querySelector('.ph'))return;const h=hash(el.dataset.ph),pal=Object.values(COL);if(!el.style.getPropertyValue('--c1'))el.style.setProperty('--c1',pal[h%5]);if(!el.style.getPropertyValue('--c2'))el.style.setProperty('--c2',pal[(h>>3)%5]);
   const im=new Image();im.className='ph';im.alt='';im.loading='lazy';im.onload=()=>{el.classList.add('has-ph')};im.src=url;el.appendChild(im);const t=document.createElement('i');t.className='ph-tint';el.appendChild(t)}
 async function phPump(){while(phQ.length&&phRun<3){const el=phQ.shift();if(!el.isConnected)continue;phRun++;phFind(el.dataset.ph).then(u=>{phRun--;if(u)document.querySelectorAll('[data-ph]').forEach(x=>{if(norm(x.dataset.ph)===norm(el.dataset.ph))phPaint(x,u)});phPump()})}}
@@ -595,16 +599,35 @@ $('#bolas')&&$('#bolas').addEventListener('click',e=>{const b=e.target.closest('
 /* ---------- genres ---------- */
 let gSel=null;
 function renderGen(){ if(!gSel){const p=(S.genres&&S.genres[0])||'pop';gSel=G[p]?p:'pop'}
-  {const pal=['#FF7D00','#EEC800','#FF0EB8','#A43BF1','#2037DC'],mix=(t)=>{const i=Math.min(3,Math.floor(t*4)),f=t*4-i,a=pal[i],b=pal[i+1],c=k=>Math.round(parseInt(a.substr(k,2),16)*(1-f)+parseInt(b.substr(k,2),16)*f).toString(16).padStart(2,'0');return '#'+c(1)+c(3)+c(5)};
-   let s='';for(const k of Object.keys(G)){const n=ART.filter(a=>a.g.includes(k)).length,x=60+G[k][1]*8.8,y=40+G[k][2]*5.2,r=10+n*1.6,sel=k===gSel,mine=S.genres.includes(k);
-     s+=`<g data-gg="${k}" tabindex="0" role="button" aria-label="${G[k][0]}"><circle class="c" cx="${x}" cy="${y}" r="${r}" fill="${mix(G[k][1]/100)}" opacity="${sel?1:.85}" ${sel?'stroke="#fff" stroke-width="4"':mine?'stroke="#FF0EB8" stroke-width="4"':''}/><text x="${x}" y="${y+r+17}" text-anchor="middle" style="${sel?'font-weight:700':''}">${G[k][0]}</text></g>`}
-   $('#gmap').innerHTML=s}
+  drawGenMap();
   $('#gpills').innerHTML=GPOP.map(g=>`<button class="ch" data-gg="${g}" aria-pressed="${g===gSel}">${G[g][0]} <span class="mut" style="font-size:13px">${ART.filter(a=>a.g.includes(g)).length}</span></button>`).join('');
   const arts=ART.filter(a=>a.g.includes(gSel)); const others=Object.keys(G).filter(k=>k!==gSel).sort((a,b)=>dist(gSel,a)-dist(gSel,b));
   cur.gen=arts.map(a=>({n:a.n,s:a.s,why:'Uno de los nombres de '+G[gSel][0]+(a.g.length>1?', con algo de '+a.g.filter(x=>x!==gSel).map(x=>G[x][0]).join(' y '):'')+'.',col:COL.nar,nk:true}));
   $('#gsel').innerHTML=`<h2>${G[gSel][0]}</h2><p class="mut" style="margin:8px 0 0">${arts.length} artistas en el catálogo</p><div class="row" id="grow">${cur.gen.map((o,i)=>cardHTML(o,'gen',o.col,i)).join('')}</div>
    <div class="near"><div><span class="pill"><i class="dot" style="background:var(--rosa)"></i>Al lado</span><p class="mut" style="margin:12px 0 0">Para dar un paso corto.</p><div class="chips">${others.slice(0,4).map(k=>`<button class="pill" data-gg="${k}">${G[k][0]}</button>`).join('')}</div></div>
    <div><span class="pill"><i class="dot" style="background:var(--azul)"></i>Lejos</span><p class="mut" style="margin:12px 0 0">Para salir del todo.</p><div class="chips">${others.slice(-4).reverse().map(k=>`<button class="pill" data-gg="${k}">${G[k][0]}</button>`).join('')}</div></div></div>`; }
+const gPal=['#FF7D00','#EEC800','#FF0EB8','#A43BF1','#2037DC'];
+function gMix(t){const i=Math.min(3,Math.floor(t*4)),f=t*4-i,a=gPal[i],b=gPal[i+1],c=k=>Math.round(parseInt(a.substr(k,2),16)*(1-f)+parseInt(b.substr(k,2),16)*f).toString(16).padStart(2,'0');return '#'+c(1)+c(3)+c(5)}
+let gPos=null;
+function genLayout(){if(gPos)return gPos;const K=Object.keys(G);const P={};K.forEach(k=>{const n=ART.filter(a=>a.g.includes(k)).length;P[k]={x:70+G[k][1]*8.6,y:60+G[k][2]*4.8,r:13+Math.sqrt(n)*4.2,w:G[k][0].length*7.4+22}});
+  for(let it=0;it<160;it++){for(let i=0;i<K.length;i++)for(let j=i+1;j<K.length;j++){const a=P[K[i]],b=P[K[j]];const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;const need=Math.max(a.r+b.r+36,(a.w+b.w)/2+8);
+      if(d<need&&Math.abs(dy)<a.r+b.r+40){const m=(need-d)/2,ux=dx/d,uy=dy/d;a.x-=ux*m;a.y-=uy*m*.8;b.x+=ux*m;b.y+=uy*m*.8}}
+    K.forEach(k=>{const p=P[k];p.x=Math.max(60,Math.min(940,p.x));p.y=Math.max(50,Math.min(520,p.y))})}
+  return gPos=P}
+function drawGenMap(){const P=genLayout(),K=Object.keys(G),sel=gSel,sp=P[sel];
+  const near=k=>K.filter(x=>x!==k).sort((a,b)=>dist(k,a)-dist(k,b)).slice(0,2);const edges=new Set();K.forEach(k=>near(k).forEach(o=>edges.add([k,o].sort().join('|'))));
+  let defs='<filter id="gglow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter><filter id="gzone" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>';
+  K.forEach(k=>{const t=G[k][1]/100,c1=gMix(Math.max(0,t-.1)),c2=gMix(Math.min(.999,t+.14));defs+=`<radialGradient id="go-${k}" cx="30%" cy="30%" r="80%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>`});
+  let h=`<defs>${defs}</defs>`;
+  [[150,300,'#FF7D00'],[420,250,'#EEC800'],[520,330,'#FF0EB8'],[720,420,'#A43BF1'],[850,180,'#2037DC']].forEach(([x,y,c])=>h+=`<circle cx="${x}" cy="${y}" r="150" fill="${c}" opacity=".13" filter="url(#gzone)"/>`);
+  [[150,'Cerca'],[300,'A medio camino'],[460,'Lejos']].forEach(([r,t],i)=>{h+=`<circle class="gring" cx="${sp.x}" cy="${sp.y}" r="${r}" fill="none" stroke="rgba(255,255,255,${.22-i*.05})" stroke-dasharray="3 9"/>`;const ang=sp.x>500?Math.PI*1.18:-Math.PI*.18,tx=sp.x+Math.cos(ang)*r,ty=sp.y+Math.sin(ang)*r;if(tx>20&&tx<980&&ty>16&&ty<590)h+=`<text class="gringt" x="${tx}" y="${ty}" text-anchor="middle" transform="rotate(${(ang*180/Math.PI+90)%180-90} ${tx} ${ty})" dy="-6">${t}</text>`});
+  edges.forEach(e=>{const [a,b]=e.split('|'),on=a===sel||b===sel;h+=`<line x1="${P[a].x}" y1="${P[a].y}" x2="${P[b].x}" y2="${P[b].y}" stroke="${on?'#fff':'rgba(255,255,255,.16)'}" stroke-width="${on?1.6:1}" ${on?'':'stroke-dasharray="2 5"'}/>`});
+  K.forEach(k=>{const p=P[k],isSel=k===sel,mine=S.genres.includes(k),c=gMix(G[k][1]/100),n=ART.filter(a=>a.g.includes(k)).length,lw=p.w,ly=p.y+p.r+12;
+    h+=`<g class="gnode${isSel?' sel':''}" data-gg="${k}" tabindex="0" role="button" aria-label="${G[k][0]}, ${n} artistas">${isSel?`<circle cx="${p.x}" cy="${p.y}" r="${p.r+18}" fill="${c}" opacity=".7" filter="url(#gglow)"/>`:''}
+      <circle class="gorb" cx="${p.x}" cy="${p.y}" r="${p.r}" fill="url(#go-${k})"/>${isSel?`<circle cx="${p.x}" cy="${p.y}" r="${p.r+6}" fill="none" stroke="#fff" stroke-width="2.5"/>`:mine?`<circle cx="${p.x}" cy="${p.y}" r="${p.r+6}" fill="none" stroke="#FF0EB8" stroke-width="2.5" stroke-dasharray="4 4"/>`:''}
+      <rect x="${p.x-lw/2}" y="${ly}" width="${lw}" height="24" rx="12" fill="${isSel?'#fff':'rgba(0,0,0,.6)'}" stroke="${isSel?'#fff':'rgba(255,255,255,.18)'}"/><text x="${p.x}" y="${ly+16.5}" text-anchor="middle" class="glab" style="fill:${isSel?'#000':'#fff'}">${G[k][0]}</text></g>`});
+  $('#gmap').innerHTML=h}
+$('#v-generos').addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('g[data-gg]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 $('#v-generos').addEventListener('click',e=>{const g=e.target.closest('[data-gg]');if(g){gSel=g.dataset.gg;renderGen();$('#gsel').scrollIntoView({behavior:'smooth'});return}
   const b=e.target.closest('[data-save]');if(b){const i=+b.dataset.save.split(':')[1];toggleSave(cur.gen[i]);b.setAttribute('aria-pressed',isSaved(cur.gen[i].n))}});
 /* ---------- new artists ---------- */

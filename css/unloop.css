@@ -810,3 +810,13 @@ div.rel{cursor:default}
 @media (max-width:900px){.dj-guide{gap:8px}.dj-guide li{grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;padding:12px 14px}.dj-guide b{grid-row:span 2;width:30px;height:30px}.dj-guide strong{font-size:17px}.dj-guide span{font-size:14px}}
 h1,h2,h3{overflow-wrap:break-word}
 .how{overflow-wrap:anywhere}@media (max-width:480px){.how{padding:20px}}
+/* Mapa de géneros: constelación */
+.gmap{background:radial-gradient(circle at 50% 50%,#1a1818,#0b0b0b 75%);border:1px solid rgba(255,255,255,.08)}
+.gmap .glab{font:600 13px var(--b);pointer-events:none}
+.gmap .gringt{font:12px var(--b);fill:rgba(255,255,255,.45);letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+.gmap .gnode{cursor:pointer;outline:none}
+.gmap .gorb{transition:transform .35s ease-in-out;transform-box:fill-box;transform-origin:center}
+.gmap .gnode:hover .gorb,.gmap .gnode:focus-visible .gorb{transform:scale(1.18)}
+.gmap .gnode:focus-visible rect{stroke:var(--rosa);stroke-width:2}
+.gmap g:hover circle.c{stroke:none}
+@media (prefers-reduced-motion:reduce){.gmap .gorb{transition:none}}
