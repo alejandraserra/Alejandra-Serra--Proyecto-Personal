@@ -115,9 +115,9 @@
     <div class="ab-head"><h2>Tocadiscos</h2><p class="lead">Mezcla tus canciones como un DJ: las de tus encuestas, las que te recomendamos o las que quieras.</p></div>
     <ol class="djsteps" style="margin-top:0">
       <li><b style="background:var(--rosa)">1</b><strong>Elige las canciones</strong><span>Tus resultados, tu mood, tu lista, una playlist tuya o cualquier canción que busques.</span></li>
-      <li><b style="background:var(--nar)">2</b><strong>Pon el disco</strong><span>Dale a «start - stop» y el disco empieza a girar.</span></li>
+      <li><b style="background:var(--nar)">2</b><strong>Pon el disco</strong><span>Baja el brazo sobre el vinilo y empieza a sonar.</span></li>
       <li><b style="background:var(--lila)">3</b><strong>Mezcla</strong><span>Pasa poco a poco a la siguiente canción, como un DJ.</span></li>
-      <li><b style="background:var(--azul);color:#fff">4</b><strong>Juega</strong><span>Filtro, eco, corte, scratch y velocidad.</span></li>
+      <li><b style="background:var(--azul);color:#fff">4</b><strong>Juega</strong><span>Efectos, scratch, pads, tu propio ritmo y grabar tu mezcla.</span></li>
     </ol>
     <div class="rowbtns" style="margin-top:28px"><a class="btn" href="#tocadiscos">Ir al tocadiscos</a></div>
   </div></div>
@@ -347,7 +347,7 @@
   </div>
   <p style="margin:20px 0 0"><a href="#empezar" style="color:var(--rosa)">¿Prefieres usar tu Spotify, Apple Music o Amazon Music? Conecta tu app →</a></p>
   <div class="quiz" id="quiz" aria-live="polite"></div>
-  <div class="stats4"><div><b style="color:var(--rosa)">3</b><span>encuestas</span></div><div><b style="color:var(--nar)">14</b><span>preguntas en total</span></div><div><b style="color:var(--lila)">1 min</b><span>cada una, como mucho</span></div><div><b style="color:var(--azul)">3</b><span>niveles de descubrimiento</span></div></div>
+  <div class="stats4 enc-guide"><a href="#encuesta"><b style="color:var(--rosa)">¿Primera vez?</b><span>Empieza por la encuesta de descubrimiento →</span></a><a href="#test-bucle"><b style="color:var(--nar)">¿Repites mucho?</b><span>Descúbrelo con «¿Cuánto repites?» →</span></a><a href="#mood"><b style="color:var(--azul)">¿Algo para ahora?</b><span>«¿Qué te apetece hoy?» te hace una playlist →</span></a><a href="#tocadiscos"><b style="color:var(--lila)">¿Y después?</b><span>Lleva lo que descubras al tocadiscos →</span></a></div>
 </div></div>
 <div class="band"><div class="wrap">
   <div class="ab-head"><h2>Tus resultados</h2><p class="lead">Lo último que has hecho en las encuestas. Se actualiza cada vez que repites una.</p></div>
@@ -367,51 +367,87 @@
 <section id="v-tocadiscos" class="view"><div class="page"><div class="wrap">
   <p class="mut">Tocadiscos</p>
   <h1>Pincha tu propio bucle</h1>
-  <p class="lead" style="margin:0">Haz de DJ con las canciones que te ha descubierto UNLOOP. No hace falta saber nada: son cuatro pasos.</p>
+  <p class="lead" style="margin:0">Pon tus canciones, mézclalas y juega con el sonido. Todo se toca: el brazo, el disco, los efectos, los pads y el ritmo.</p>
   <p class="gnote" data-guest hidden><span>Estás en modo anónimo: puedes pinchar todo lo que quieras, pero tus playlists no se guardan.</span><button data-tocuenta>Crear mi cuenta</button></p>
-  <ol class="djsteps">
-    <li><b style="background:var(--rosa)">1</b><strong>Elige las canciones</strong><span>Busca cualquier canción o carga una lista: tus resultados, tu mood, tu lista, una playlist tuya o al azar. Aparecen en la cola.</span></li>
-    <li><b style="background:var(--nar)">2</b><strong>Pon el disco</strong><span>Dale a «start - stop» y el disco empieza a girar con la primera canción. También puedes tocar cualquier canción de la cola.</span></li>
-    <li><b style="background:var(--lila)">3</b><strong>Mezcla</strong><span>«Mezclar con la siguiente» pasa poco a poco a la próxima canción, como un DJ. Si lo prefieres, mueve tú la barra de A a B.</span></li>
-    <li><b style="background:var(--azul);color:#fff">4</b><strong>Juega</strong><span>Filtro, Eco y Corte cambian el sonido. Arrastra el disco para hacer scratch y usa la barra vertical para ir más rápido o más lento.</span></li>
-  </ol>
-  <div class="djwrap">
-    <div>
-      <p class="djdemo" id="djdemo" hidden>En esta versión no se pueden reproducir las canciones reales: suena un ritmo generado. Para escucharlas de verdad, abre <a href="https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/#tocadiscos" target="_blank" rel="noopener">la web de UNLOOP ↗</a>.</p>
-      <p class="djlab"><i>1</i>Busca lo que quieras pinchar</p>
-      <form class="djsearch" id="djsf" role="search"><input type="search" id="djq" placeholder="Canción o artista, p. ej. Goteo" aria-label="Buscar canción o artista" autocomplete="off"><button type="submit">Buscar</button></form>
-      <div class="djres" id="djres" aria-live="polite"></div>
-      <p class="djlab" style="margin-top:18px">O carga una lista entera</p>
-      <div class="srcs" id="srcs">
-        <button data-src="res">Mis resultados</button><button data-src="mood">Mi mood</button><button data-src="saved">Mi lista</button><button data-src="paste">Mi playlist</button><button data-src="rand">Al azar</button>
+  <div class="st" id="studio">
+    <p class="djdemo" id="djdemo" hidden>En esta versión no se pueden reproducir las canciones reales: suena un ritmo generado. Para escucharlas de verdad, abre <a href="https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/#tocadiscos" target="_blank" rel="noopener">la web de UNLOOP ↗</a>.</p>
+    <div class="st-now">
+      <span class="st-cover" id="nowcv" aria-hidden="true"></span>
+      <div class="st-nowt">
+        <span class="st-k">Ahora suena</span>
+        <b id="nowt">Elige una canción</b>
+        <span id="nowa" class="st-art"></span>
+        <div class="st-prog" aria-hidden="true"><i id="nowbar"></i></div>
+        <span id="nowsrc" class="st-src"></span>
       </div>
-      <div class="paste" id="paste" hidden><p style="margin:14px 0 8px;font-size:15px">Pega tu playlist: una canción por línea, como «Artista - Canción».</p><textarea id="ptxt" placeholder="Rosalía - Malamente&#10;Bad Bunny - Tití Me Preguntó&#10;Arctic Monkeys - Do I Wanna Know?"></textarea><button class="btn" id="pgo" style="margin-top:10px;background:#111;color:#fff;border-color:#111">Cargar playlist</button></div>
-      <p class="djlab" style="margin-top:20px">Cola · toca una para ponerla</p>
-      <div class="queue" id="queue"></div>
+      <a id="nowl" class="st-sp" href="https://open.spotify.com" target="_blank" rel="noopener">Escuchar entera en Spotify ↗</a>
+      <canvas id="viz" class="st-viz" aria-hidden="true"></canvas>
     </div>
-    <div>
-      <p class="djhint" id="djhint" role="status">Empieza eligiendo de dónde salen las canciones.</p>
-      <p class="djlab"><i>2</i>Pon el disco</p>
-      <div class="now-p"><div><span style="font-size:13px;color:#555">Sonando</span><br><b id="nowt">Elige una canción</b><br><span id="nowsrc" style="font-size:12px;color:#555"></span></div><a id="nowl" class="btn" style="background:#111;color:#fff;border-color:#111;min-height:40px;padding:8px 16px;font-size:14px" href="https://open.spotify.com" target="_blank" rel="noopener">Escuchar en Spotify ↗</a></div>
-      <div class="deck" id="deck">
-        <div class="platter" id="platter" aria-label="Plato: arrastra para hacer scratch">
-          <svg class="dots" viewBox="0 0 100 100" id="dots" aria-hidden="true"></svg>
-          <div class="rec" id="rec"><div class="grooves"></div><div class="lab" id="lab"></div></div>
+    <p class="djhint" id="djhint" role="status">Empieza eligiendo tus canciones.</p>
+    <div class="st-grid">
+      <section class="st-box st-lib">
+        <h3><i>1</i>Elige tus canciones</h3>
+        <form class="djsearch" id="djsf" role="search"><input type="search" id="djq" placeholder="Busca una canción o un artista" aria-label="Buscar canción o artista" autocomplete="off"><button type="submit">Buscar</button></form>
+        <div class="djres" id="djres" aria-live="polite"></div>
+        <p class="st-k" style="margin:16px 0 8px">O carga una lista</p>
+        <div class="srcs" id="srcs"><button data-src="res">Mis resultados</button><button data-src="mood">Mi mood</button><button data-src="saved">Mi lista</button><button data-src="rand">Al azar</button><button data-src="paste">Pegar playlist</button></div>
+        <div class="paste" id="paste" hidden><p style="margin:14px 0 8px;font-size:15px">Una canción por línea, como «Artista - Canción».</p><textarea id="ptxt" placeholder="Rosalía - Malamente&#10;Bad Bunny - Tití Me Preguntó&#10;Arctic Monkeys - Do I Wanna Know?"></textarea><button class="btn" id="pgo" style="margin-top:10px">Cargar playlist</button></div>
+        <p class="st-k" style="margin:18px 0 8px">Cola · toca una para ponerla</p>
+        <div class="queue" id="queue"></div>
+      </section>
+      <section class="st-box st-tt">
+        <h3><i>2</i>Pon el disco</h3>
+        <div class="deck" id="deck">
+          <div class="platter" id="platter" aria-label="Disco: arrástralo para hacer scratch">
+            <svg class="dots" viewBox="0 0 100 100" id="dots" aria-hidden="true"></svg>
+            <div class="rec" id="rec"><div class="grooves"></div><div class="lab" id="lab"><span id="labt"></span></div></div>
+          </div>
+          <div class="arm" id="arm" role="button" tabindex="0" aria-label="Brazo del tocadiscos: ponlo sobre el disco para que suene y quítalo para pararlo"><svg viewBox="0 0 100 100"><circle cx="76" cy="22" r="15" fill="#302F2F" stroke="#555" stroke-width="2"/><circle cx="76" cy="22" r="6" fill="#ddd"/><g class="rot" id="armrot"><path d="M76 22 L70 60 Q66 84 44 96" fill="none" stroke="#e6e6e6" stroke-width="4" stroke-linecap="round"/><rect x="34" y="89" width="17" height="10" rx="2" transform="rotate(-35 42 94)" fill="#FF0EB8"/><rect x="80" y="2" width="9" height="16" rx="2" transform="rotate(30 84 10)" fill="#888"/></g></svg></div>
+          <span class="st-armtip" id="armtip">Arrastra el brazo al disco ↓</span>
         </div>
-        <div class="arm" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="76" cy="22" r="16" fill="#222"/><circle cx="76" cy="22" r="7" fill="#ddd"/><g class="rot"><path d="M76 22 L70 60 Q66 84 44 96" fill="none" stroke="#9b9b97" stroke-width="4" stroke-linecap="round"/><rect x="34" y="90" width="16" height="9" rx="2" transform="rotate(-35 42 94)" fill="#555"/><rect x="80" y="2" width="9" height="16" rx="2" transform="rotate(30 84 10)" fill="#777"/></g></svg></div>
-        <button class="ss" id="ss" title="Empieza o para el disco">start - stop</button>
-        <div class="pitch"><input type="range" id="pitch" min="0.8" max="1.2" step="0.01" value="1" aria-label="Velocidad"></div>
-      </div>
-      <div class="mats" id="mats" role="group" aria-label="Slipmat"></div>
-      <p class="djlab" style="margin-top:20px"><i>3</i>Mezcla y efectos</p>
-      <div class="pads" style="margin-top:0">
-        <button id="mix" title="Pasa poco a poco a la siguiente canción de la cola">Mezclar con la siguiente</button><button data-fx="filter" data-tip="Apaga los agudos, como si sonara desde otra habitación" title="Apaga los agudos, como si sonara desde otra habitación">Filtro</button><button data-fx="echo" data-tip="Repite el sonido como un eco" title="Repite el sonido como un eco">Eco</button><button data-fx="cut" data-tip="Corta el sonido a ritmo" title="Corta el sonido a ritmo">Corte</button>
-      </div>
-      <div class="xf" title="Crossfader: mezcla entre la canción A y la B"><span>A</span><input type="range" id="xf" min="0" max="1" step="0.01" value="0" aria-label="Crossfader"><span>B</span></div>
-      <p class="djnote">Suenan fragmentos de 30 segundos de cada canción (vistas previas de Apple Music). Cuando un fragmento se acaba, UNLOOP mezcla solo con la siguiente. Si una canción no tiene vista previa, suena un ritmo generado. Para escucharla entera, usa «Escuchar en Spotify».</p>
+        <div class="st-ctrl">
+          <button class="ss" id="ss" aria-pressed="false">▶ Poner</button>
+          <label class="st-sl">Velocidad<input type="range" id="pitch" min="0.75" max="1.25" step="0.01" value="1"><output id="pitchv">100 %</output></label>
+        </div>
+        <div class="st-skins"><span class="st-k">Vinilo</span><div class="mats" id="mats" role="group" aria-label="Color del vinilo"></div></div>
+      </section>
+      <section class="st-box st-mix">
+        <h3><i>3</i>Mezcla y efectos</h3>
+        <div class="st-ab"><div class="st-a"><span>A</span><b id="deckA">—</b></div><div class="st-b"><span>B</span><b id="deckB">—</b></div></div>
+        <input type="range" id="xf" min="0" max="1" step="0.01" value="0" aria-label="Crossfader: de la canción A a la B" class="st-xf">
+        <button class="st-mixb" id="mix">Mezclar con la siguiente ⇄</button>
+        <p class="st-k" style="margin:18px 0 8px">Efectos · se encienden y se apagan</p>
+        <div class="pads st-fx">
+          <button data-fx="filter" data-tip="Quita los agudos, como si sonara en otra habitación" title="Quita los agudos, como si sonara en otra habitación"><b>Filtro</b><small>otra habitación</small></button>
+          <button data-fx="echo" data-tip="Repite el sonido como un eco" title="Repite el sonido como un eco"><b>Eco</b><small>se repite</small></button>
+          <button data-fx="cut" data-tip="Corta el sonido a ritmo" title="Corta el sonido a ritmo"><b>Corte</b><small>a trozos</small></button>
+          <button data-fx="bass" data-tip="Sube los graves" title="Sube los graves"><b>Graves</b><small>más bajo</small></button>
+          <button data-fx="verb" data-tip="Suena como en una sala grande" title="Suena como en una sala grande"><b>Sala</b><small>reverberación</small></button>
+          <button data-fx="phone" data-tip="Suena como por teléfono" title="Suena como por teléfono"><b>Teléfono</b><small>lo-fi</small></button>
+        </div>
+      </section>
+      <section class="st-box st-pad">
+        <h3><i>4</i>Toca encima</h3>
+        <p class="st-p">Pulsa los pads o las teclas <kbd>1</kbd> a <kbd>8</kbd> mientras suena la canción.</p>
+        <div class="st-pads" id="spads"></div>
+      </section>
+      <section class="st-box st-seq">
+        <h3><i>5</i>Crea un ritmo</h3>
+        <p class="st-p">Enciende casillas y dale a «Ritmo»: se repite en bucle encima de tu canción.</p>
+        <div class="st-seqtop"><button id="seqgo" aria-pressed="false">▶ Ritmo</button><label class="st-sl">Tempo<input type="range" id="bpm" min="70" max="160" step="1" value="100"><output id="bpmv">100</output></label><button id="seqrnd">Al azar</button><button id="seqclr">Borrar</button></div>
+        <div class="st-seqg" id="seq"></div>
+      </section>
+      <section class="st-box st-recb">
+        <h3><i>6</i>Graba tu mezcla</h3>
+        <p class="st-p">Graba lo que suena (canción, efectos, pads y ritmo) y descárgalo.</p>
+        <div class="st-rrow"><button id="recb" aria-pressed="false">● Grabar</button><span id="recst" class="st-src"></span></div>
+        <a id="recdl" class="btn" hidden download="mi-mezcla-unloop.webm">Descargar mi mezcla</a>
+      </section>
     </div>
+    <p class="djnote">Suenan fragmentos de 30 segundos de cada canción (vistas previas de Apple Music). Cuando un fragmento se acaba, UNLOOP mezcla solo con la siguiente. Si una canción no tiene vista previa, suena un ritmo generado. Para escucharla entera, usa «Escuchar entera en Spotify».</p>
   </div>
-</div></div></section>
+</div></div>
+</section>
 
 <!-- ============ SOBRE UNLOOP ============ -->
 <section id="v-about" class="view">

@@ -48,6 +48,8 @@ La web invita a usar lo conocido como punto de partida para explorar música nue
 - 15/12/2026 · Entrada: las bolas se quedan mientras se elige cómo entrar (Spotify, historial de Apple Music o Amazon Music, registro, inicio de sesión o anónimo) y desaparecen al entrar. Entrar como anónimo avisa de que no se guarda nada y de que las recomendaciones serán menos exactas.
 - 15/12/2026 · Spotify se conecta de verdad con el Client ID público (OAuth PKCE). Apple Music y Amazon Music no permiten conectar cuentas desde otras webs: se usa el historial descargado, sin simular conexiones.
 - 15/12/2026 · Los datos de todos los usuarios registrados se reúnen en una hoja de Google Sheets (Excel compartido) mediante Google Apps Script. La web solo recibe recuentos anónimos (artistas guardados y ya conocidos) y los usa para ordenar las recomendaciones.
+- 15/12/2026 · El tocadiscos pasa a ser un estudio oscuro con la estética de UNLOOP, inspirado en GarageBand: brazo que se baja y se sube para poner y parar, nombre de la canción siempre visible, vinilos de colores, efectos, pads, caja de ritmos y grabación.
+- 15/12/2026 · En Encuestas, las cifras se sustituyen por una guía de por cuál empezar.
 - 15/12/2026 · Siguiendo la corrección del profesor, el repositorio se ordena: JavaScript en `javascript/`, estilos en `css/` y solo README y las cinco fichas como `.md` en la raíz. Se retiran `logo.md`, la carpeta de copias antiguas de las fichas y `artistas.html`.
 - 14/12/2026 · Las capturas más recientes de la web en Figma son la referencia visual directa: cabecera en una píldora con navegación y menú; portada «Break the listening loop» con la pregunta, dos CTA y onda; tarjetas de encuestas y bloque «Tus resultados».
 

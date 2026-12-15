@@ -326,3 +326,19 @@ NO SIRVE SI:
 - [La web enseña nombres o emails de otras personas.]
 
 LO SABRÉ PORQUE: [Al entrar con Spotify veo mis artistas; al registrarme aparece mi fila en la hoja; en los resultados veo «Lo han guardado X personas en UNLOOP».]
+
+## [15/12] · [Tocadiscos tipo estudio]
+
+QUIERO: [Un tocadiscos fácil, entretenido y con muchas posibilidades, como un pequeño GarageBand, con la estética de UNLOOP.]
+
+SERÁ BUENO SI:
+- [El brazo se baja sobre el disco para que suene y se sube para pararlo, como en un tocadiscos de verdad.]
+- [Se ve en grande el nombre de la canción que suena y su artista.]
+- [Cada botón hace algo que se nota: los vinilos cambian el disco y cada efecto cambia el sonido.]
+- [Hay cosas para tocar encima (pads, ritmo) y se puede grabar la mezcla.]
+
+NO SIRVE SI:
+- [Hay controles que no hacen nada o que no se entienden sin explicación.]
+- [La estética se aleja del negro y la paleta de UNLOOP.]
+
+LO SABRÉ PORQUE: [Puedo poner una canción con el brazo, cambiar el vinilo, activar efectos, tocar pads, crear un ritmo y descargar mi mezcla sin leer instrucciones.]
