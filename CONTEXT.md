@@ -43,7 +43,9 @@ La web invita a usar lo conocido como punto de partida para explorar música nue
 - 14/12/2026 · El Estudio permite combinar pistas de resultados de encuestas guardados, playlists conectadas y búsquedas del catálogo Spotify; muestra tres platos, preescucha, reordenación y creación de playlist. Las transiciones de audio se terminan en Spotify Mix.
 - 14/12/2026 · La memoria de Figma concreta la paleta semántica: naranja/amarillo para lo familiar, rosa/lila para el cruce y azul para lo desconocido. Negro, blanco y carbón dominan; Archivo Black y TikTok Sans se mantienen. El aura de cada ruta puede variar según su distancia.
 - 14/12/2026 · Los frames de «Capturas de la web» y sus notas definen la secuencia real: entrada de círculos, portada, pasos, encuesta de cinco partes, mapa de resultados, recomendaciones en cartas y lista local. Seguir ese orden y sus textos al implementar.
-- 15/12/2026 · Siguiendo la corrección del profesor, el repositorio se ordena: JavaScript en `javascript/`, estilos en `css/` y solo README y las cinco fichas como `.md` en la raíz. Se retiran `logo.md`, la carpeta `unloop tona` y `artistas.html`.
+- 15/12/2026 · La web sigue la estética de las capturas de la memoria de Figma: entrada de bolas, menú en píldora, «Break the listening loop», encuesta en cinco pasos, mapa de tu bucle y tarjetas inclinadas. Se reúne en `index.html`, `css/unloop.css` y `javascript/unloop.js`; las páginas anteriores se retiran.
+- 15/12/2026 · Tres apartados principales en el menú: Encuestas, Tocadiscos y Novedades. Novedades permite seguir artistas y reúne lanzamientos, conciertos, noticias y vídeos.
+- 15/12/2026 · Siguiendo la corrección del profesor, el repositorio se ordena: JavaScript en `javascript/`, estilos en `css/` y solo README y las cinco fichas como `.md` en la raíz. Se retiran `logo.md`, la carpeta de copias antiguas de las fichas y `artistas.html`.
 - 14/12/2026 · Las capturas más recientes de la web en Figma son la referencia visual directa: cabecera en una píldora con navegación y menú; portada «Break the listening loop» con la pregunta, dos CTA y onda; tarjetas de encuestas y bloque «Tus resultados».
 
 ## Hipótesis (sin comprobar)
@@ -77,3 +79,5 @@ Al terminar las preguntas, UNLOOP busca canciones, álbumes y artistas del catá
 
 ## Actualización · Menú y recorrido corto (09/12/2026)
 La portada se centra en la pregunta y la encuesta. El menú hamburguesa organiza los destinos en columnas y la barra de accesos fija queda bajo la cabecera para saltar entre Inicio, Encuesta, Descubre, Novedades y Estudio. Spotify, Google y Apple vuelven a UNLOOP tras autorizarse cuando estén configuradas sus credenciales. Apple ID autentica la cuenta; Apple Music requiere una conexión musical distinta con MusicKit.
+
+Actualización 15/12: la web se entra con Spotify, con cuenta de email o como invitado; los datos se guardan en el navegador. Hay tres encuestas (descubrimiento, «¿Cuánto repites?» y «¿Qué te apetece hoy?»), un tocadiscos que mezcla canciones de encuestas, mood, Mi lista, playlists propias o búsquedas (fragmentos de 30 s) y Novedades con lanzamientos de Spotify, enlaces a conciertos y noticias. Falta añadir la URL de la web a Redirect URIs en Spotify for Developers para que el inicio de sesión funcione aquí.

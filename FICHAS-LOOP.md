@@ -161,3 +161,12 @@ La portada de UNLOOP mantiene secciones de scroll breves; los apartados desarrol
 - **Decide Alejandra:** las canciones que combina, el orden y la sensación visual de la mezcla.
 - **Decide Codex:** conectar sugerencias guardadas de las encuestas, playlists y búsqueda del catálogo Spotify; permitir añadir/quitar/reordenar, preescuchar y crear una nueva playlist.
 - **Verifican:** Alejandra comprueba que puede mezclar fuentes y manejar los controles con facilidad; Codex revisa la carga de cada fuente, el preview, el orden y el guardado. La mezcla de audio y sus transiciones se ajustan en Spotify Mix.
+
+## Actualización · Web final (15/12/2026)
+
+La web sigue las capturas de la memoria de Figma y se organiza en tres apartados principales.
+
+- **Encuestas:** encuesta de descubrimiento en cinco pasos, «¿Cuánto repites?» y «¿Qué te apetece hoy?». Alejandra decide preguntas y niveles; la IA resuelve el cálculo de resultados.
+- **Tocadiscos:** canciones de encuestas, mood, Mi lista, playlists propias o búsqueda libre, con mezcla, scratch y efectos. Alejandra decide la experiencia; la IA resuelve el audio.
+- **Novedades:** artistas de las encuestas y los que cada persona sigue, con lanzamientos, conciertos, noticias y vídeos. Alejandra decide qué información es relevante; la IA resuelve las consultas y enlaces.
+- **Verifican:** Alejandra revisa que cada pantalla coincida con Figma; la IA comprueba que no haya errores en ordenador y móvil.

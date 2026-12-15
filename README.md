@@ -1,56 +1,45 @@
-# UNLOOP
+# UNLOOP · Break the listening loop
 
-La portada conserva la pregunta de UNLOOP y el botón **Encuentra tu próximo loop**; la encuesta ocupa el segundo scroll. El resto de la portada resume el proyecto y abre páginas propias desde el menú: Descubre, Cómo funciona, Sobre el proyecto, Novedades y Estudio UNLOOP. Las rutas y géneros se explican con más detalle en Descubre.
+Web de descubrimiento musical para salir del bucle de escuchar siempre lo mismo.
 
-Landing page y encuesta musical para explorar nuevas canciones a partir de los gustos de cada persona.
+**Web:** https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/
 
-Consulta las [fichas del loop por sección](FICHAS-LOOP.md) para ver qué decide Alejandra, qué resuelve Codex y cómo se verifica cada scroll.
+Consulta las [fichas del loop por sección](FICHAS-LOOP.md) para ver qué decide Alejandra, qué resuelve la IA y cómo se verifica cada parte.
+
+## Qué hace
+
+- **Entrada**: bolas de colores que llenan la pantalla y desaparecen. Se entra con Spotify, con una cuenta de email o como invitado (sin guardar nada).
+- **Encuestas**: encuesta de descubrimiento (5 pasos: artistas, géneros, energía, idioma y distancia), «¿Cuánto repites?» (índice de bucle) y «¿Qué te apetece hoy?» (playlist según tu mood).
+- **Resultados**: tu bucle en el centro de un mapa y artistas en tres niveles: Familiar Territory, Crossover y Out of Comfort.
+- **Tocadiscos**: mezcla canciones de tus encuestas, tu mood, tu lista, una playlist tuya, al azar o cualquier canción que busques. Suenan fragmentos de 30 segundos, con mezcla entre canciones, scratch, velocidad y efectos.
+- **Novedades**: tus artistas y los que decidas seguir, con sus últimos lanzamientos (con Spotify conectado), conciertos (Songkick, Bandsintown y Ticketmaster) y noticias y vídeos nuevos.
+- **Explorar**: artista del día, catálogo de unos 140 artistas, mapa de géneros y Mi lista.
+- **Sobre UNLOOP**: el proyecto, la investigación y preguntas frecuentes.
 
 ## Estructura del repositorio
 
 | Carpeta o archivo | Qué contiene |
 |---|---|
-| `index.html`, `descubre.html`, `metodo.html`, `nosotros.html`, `novedades.html`, `estudio.html` | Las páginas de la web |
-| `css/` | Estilos de las páginas |
-| `javascript/` | Funcionamiento de la web: encuestas, Spotify, menú, estudio y configuración (`config.js`) |
-| `assets/` | Logo e imágenes |
-| `unloop-preview/` | Vista independiente de la nueva portada |
+| `index.html` | La web: todas las pantallas |
+| `css/unloop.css` | Estilos |
+| `javascript/unloop.js` | Funcionamiento: encuestas, resultados, tocadiscos, novedades y conexión con Spotify |
+| `assets/` | Logo e icono de Spotify |
 | `CONTEXT.md`, `INSTRUCTIONS.md`, `SOUL.md`, `LOG.md`, `FICHAS-LOOP.md` | Fichas del proyecto |
 
-## Activar la conexión con Spotify
+## Spotify
 
-1. Crea una aplicación en [Spotify for Developers](https://developer.spotify.com/dashboard).
-2. Añade como Redirect URI exacta: `https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/`.
-3. Copia el Client ID público en `javascript/config.js`, en `spotifyClientId`. No hace falta copiar un Client Secret; el sitio usa OAuth PKCE desde el navegador.
-4. Abre la web desde GitHub Pages y pulsa **Inicia sesión → Conectar con Spotify**.
+El inicio de sesión con Spotify usa el Client ID de la app de Spotify for Developers (`SPOTIFY_CLIENT_ID` en `javascript/unloop.js`) y OAuth PKCE, sin Client Secret. En el panel de la app de Spotify hay que añadir esta Redirect URI exacta:
 
-La conexión usa OAuth PKCE y solicita acceso al perfil y playlists, además de permiso para crear playlists y añadir canciones. En el selector de la encuesta se puede elegir una playlist existente o crear una lista privada nueva. La sesión se conserva en el navegador; el token de Spotify no se guarda en GitHub. En el plan Personal/de desarrollo el titular necesita Spotify Premium y puede permitir hasta cinco cuentas de prueba en User Management; añade allí a tu profesor si va a probar la conexión.
+```
+https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/
+```
 
-Las canciones y álbumes sugeridos se buscan en el catálogo de Spotify usando las respuestas de artistas, género, idioma, mood y nivel de descubrimiento. La encuesta requiere conectar Spotify para generar el resultado; los reproductores incrustados y enlaces mantienen la escucha en Spotify. UNLOOP guarda localmente las respuestas de las encuestas guardadas y las usa como punto de partida para crear nuevos loops, novedades y conciertos; no analiza el historial de escucha.
+La app está en modo desarrollo: solo pueden entrar las cuentas añadidas en *User Management* (máximo 5).
 
-## Activar el acceso de cuentas
+## Grafismo
 
-La pantalla permite entrar con un enlace enviado al correo o con Google, Apple e Instagram. Para activar estos métodos, crea un proyecto de [Supabase](https://supabase.com/dashboard), activa correo y Google/Apple en Authentication, y configura Instagram como proveedor OAuth personalizado si Meta permite ese uso para la cuenta. Añade la URL pública de UNLOOP a los redirects permitidos de Supabase. Cada persona debe autorizar su acceso; no hay cuentas de demostración precargadas.
+- Fondo negro `#000`, grises `#1F1D1D` y `#302F2F`.
+- Colores: naranja `#FF7D00`, amarillo `#EEC800`, rosa `#FF0EB8`, lila `#A43BF1`, azul `#2037DC`.
+- Tipografías: Archivo Black (títulos) y TikTok Sans (texto).
 
-En `javascript/config.js`, rellena `supabaseUrl` y `supabaseAnonKey`. Habilita Google y Apple en Authentication → Sign In / Providers de Supabase. En las consolas de Google y Apple registra como callback `https://<ref-del-proyecto>.supabase.co/auth/v1/callback`; en la configuración de URL de Supabase permite la dirección de GitHub Pages de UNLOOP. Copia los identificadores y secretos de proveedor solo en los paneles de Supabase y Google/Apple. La clave `anon`/public se puede usar en el navegador; nunca publiques una `service_role` ni secretos.
-
-Los métodos de correo y redes identifican a la persona en UNLOOP; conectar Spotify sigue siendo un permiso separado, necesario para guardar playlists. La memoria de preferencias se queda en el navegador y los loops se guardan también en la cuenta de Spotify elegida.
-
-## Activar conciertos
-
-La búsqueda de conciertos usa Ticketmaster Discovery API. Hace falta una API key y añadirla a `ticketmasterApiKey` en `javascript/config.js`. Esa clave queda visible en el JavaScript público de GitHub Pages; para una publicación abierta conviene mover la petición a un pequeño servicio backend.
-
-La página de novedades consulta lanzamientos de artistas guardados en loops y permite buscar conciertos por ciudad si se configura Ticketmaster. El estudio permite reordenar canciones de una playlist y crear una nueva playlist privada; las transiciones de audio se terminan desde la función Mix de Spotify, en cuentas elegibles.
-
-## Desarrollo
-
-Spotify no acepta `file://` como origen de OAuth: hay que probar la conexión desde la dirección HTTPS que esté registrada en la aplicación de Spotify. La página funciona con HTML, CSS y JavaScript sin paquetes adicionales.
-
-
-Al completar la encuesta, UNLOOP propone canciones, álbumes y artistas del catálogo de Spotify a partir de las respuestas y muestra portadas con reproductores incrustados. Para generar recomendaciones y guardar listas se requiere conectar una cuenta y configurar el Client ID.
-
-La interfaz incluye selector de idioma español/inglés y la encuesta principal avanza con Enter. En «Descubre a tu manera», Familiar Territory, Crossover y Out of Comfort abren mini encuestas independientes con nuevas recomendaciones, fragmentos disponibles y opción de guardarlas en Spotify.
-
-Las canciones se muestran como portadas en arco y se enlazan con Spotify. Las páginas «Descubre», «Cómo funciona», «Sobre el proyecto», «Novedades» y «Estudio UNLOOP» amplían la información que la portada solo resume. El estudio reordena pistas y crea una playlist para llevarla a Mix en Spotify; no mezcla ni modifica el audio dentro de UNLOOP.
-
-La portada deja solo el inicio y la encuesta. El menú hamburguesa abre destinos en columnas y hay una barra fija bajo la cabecera para navegar. El acceso con Apple ID es para la cuenta; conectar Apple Music al catálogo requiere una integración MusicKit y una credencial de desarrollador aparte.
+Proyecto de clase de Diseño Gráfico · Elisava · 2026

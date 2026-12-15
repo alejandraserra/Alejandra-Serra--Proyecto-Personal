@@ -1,156 +1,537 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050505">
-  <meta name="description" content="UNLOOP: descubre artistas y canciones nuevas a partir de lo que ya te gusta.">
-  <title>UNLOOP — Break the listening loop</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=TikTok+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261214b">
-  <link rel="stylesheet" href="css/menu.css?v=20261214a">
-  <link rel="stylesheet" href="css/detail.css?v=20261214b">
-  <link rel="stylesheet" href="css/figma-web.css?v=20261215a">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNLOOP</title>
+<meta name="claude:search" content="UNLOOP es una web de descubrimiento musical que te ayuda a salir de tu bucle de escucha. Haces una encuesta de cinco pasos o subes tu historial de Spotify, Apple Music o Amazon Music y recibes artistas y canciones en tres niveles de distancia: Familiar Territory, Crossover y Out of Comfort. Estética oscura con onda de colores, círculos degradados y tarjetas inclinadas, como un buscador de música o un recomendador de artistas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/unloop.css">
 </head>
-<body class="figma-home">
-  <div class="entry-screen" id="entry-screen" aria-hidden="true"><div class="entry-orbits" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-  <header class="site-header figma-header">
-    <nav class="floating-nav" aria-label="Navegación principal">
-      <a class="logo" href="#inicio" aria-label="UNLOOP inicio"><img src="assets/unloop-logo.png" alt="UNLOOP"></a>
-      <div class="floating-nav-links">
-        <a href="#encuesta">Encuestas</a><a href="estudio.html">Tocadiscos</a><a href="descubre.html">Explorar</a><a href="nosotros.html">Sobre UNLOOP</a>
-        <a class="floating-start" href="#encuesta">Empezar</a>
-      </div>
-      <button class="menu-button figma-menu-button" id="menu-button" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-panel"><span></span><span></span><span></span></button>
+<body>
+
+<div id="intro" aria-hidden="true"></div>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtit" hidden>
+  <div class="gcard">
+    <span class="glogo">UNLOOP</span>
+    <h1 id="gtit">Break the listening loop.</h1>
+    <p class="gl" id="gsub">Para entrar, crea tu cuenta o inicia sesión. Así guardamos tus encuestas, tu mood y tus descubrimientos.</p>
+    <div class="gwho" id="gwho" hidden><button class="gsub" id="gcont">Continuar como <span id="gname"></span></button><button class="glink" id="gother">No soy yo · usar otra cuenta</button></div>
+    <div id="gforms">
+      <button type="button" class="gspot" id="gspot"><span></span>Continuar con Spotify</button>
+      <p class="gor"><span>o con tu email</span></p>
+      <div class="gtabs" role="tablist"><button role="tab" data-gt="reg" aria-selected="true">Crear cuenta</button><button role="tab" data-gt="log" aria-selected="false">Iniciar sesión</button></div>
+      <form class="gf" id="greg" novalidate>
+        <label>Nombre<input type="text" id="r-nombre" autocomplete="given-name" required maxlength="60"></label>
+        <label>Email<input type="email" id="r-email" autocomplete="email" required maxlength="120"></label>
+        <label>¿Con qué app escuchas música?<select id="r-app"><option value="">Elige</option><option>Spotify</option><option>Apple Music</option><option>Amazon Music</option><option>YouTube Music</option><option>Otra</option></select></label>
+        <div class="g2">
+          <label>Edad<select id="r-edad"><option value="">Elige</option><option>Menos de 18</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45 o más</option></select></label>
+          <label>¿Cuánta música escuchas al día?<select id="r-horas"><option value="">Elige</option><option>Menos de 1 h</option><option>1–2 h</option><option>2–4 h</option><option>Más de 4 h</option></select></label>
+        </div>
+        <label>Tus géneros favoritos (hasta 3)<div class="rgpills" id="r-gen"></div></label>
+        <label class="gchk"><input type="checkbox" id="r-ok"> Acepto que UNLOOP guarde estos datos y mis respuestas para este proyecto de clase.</label>
+        <button class="gsub" type="submit">Crear cuenta y entrar</button>
+      </form>
+      <form class="gf" id="glog" novalidate hidden>
+        <label>Email<input type="email" id="l-email" autocomplete="email" required maxlength="120"></label>
+        <button class="gsub" type="submit">Entrar</button>
+      </form>
+      <div class="gguest"><button type="button" class="glink" id="gguest" style="justify-self:center">Entrar como invitado</button></div>
+    </div>
+    <div id="gguestp" hidden>
+      <div class="gwarn"><b>Modo invitado</b><p>Puedes probar toda la web: las encuestas, el tocadiscos, los artistas… Pero ten en cuenta que:</p>
+        <ul><li><strong>No se guarda nada.</strong> Tus encuestas, tus resultados y tu lista desaparecen al cerrar la web.</li><li><strong>El feedback es más general.</strong> Sin cuenta ni Spotify no conocemos de verdad lo que escuchas, así que las recomendaciones son menos reales y menos específicas.</li></ul></div>
+      <button class="gsub" id="gguestgo" style="width:100%">Entrar como invitado</button>
+      <button class="glink" id="gguestback" style="display:block;margin:10px auto 0">← Mejor crear una cuenta</button>
+    </div>
+    <div id="gsp" hidden>
+      <div class="gsp-top"><span class="sdot2"></span><div><strong>Conecta tu Spotify</strong><span>UNLOOP leerá tus artistas más escuchados para crear tu cuenta.</span></div></div>
+      <form class="gf" id="gspf" novalidate>
+        <label>Nombre<input type="text" id="s-nombre" autocomplete="given-name" maxlength="60"></label>
+        <label>Email de tu cuenta de Spotify<input type="email" id="s-email" autocomplete="email" maxlength="120"></label>
+        <label class="gchk"><input type="checkbox" id="s-ok"> Acepto que UNLOOP guarde estos datos y mis respuestas para este proyecto de clase.</label>
+        <button class="gsub gsub-sp" type="submit">Conectar con Spotify</button>
+      </form>
+      <p class="gfine" style="margin-top:12px">Simulación para la presentación: no se conecta a tu cuenta real de Spotify. Se usa un perfil de escucha de ejemplo.</p>
+      <button class="glink" id="gspback" type="button">← Volver</button>
+    </div>
+    <p id="gstat" role="status" aria-live="polite"></p>
+    <p class="gfine" id="gfine">Es un prototipo de clase: entras con Spotify o solo con tu email, sin contraseña. Tus datos solo los ve la autora del proyecto.</p>
+  </div>
+</div>
+
+<nav class="top" aria-label="Menú">
+  <a class="logo" href="#inicio" aria-label="UNLOOP, ir al inicio"><span class="mark"><img src="assets/unloop-mark.png" alt=""><span>UNLOOP</span></span></a>
+  <a class="l hide" href="#encuestas" data-v="encuestas">Encuestas</a>
+  <a class="l hide" href="#tocadiscos" data-v="tocadiscos">Tocadiscos</a>
+  <a class="l hide" href="#novedades" data-v="novedades">Novedades</a>
+  <a class="l hide" href="#generos" data-v="explorar">Explorar</a>
+  <a class="l hide" href="#about" data-v="sobre">Sobre UNLOOP</a>
+  <a class="btn" href="#encuestas">Empezar</a>
+  <button class="gpill" id="gpill" data-tocuenta hidden title="Estás como invitado: no se guarda nada. Pulsa para crear tu cuenta.">● <span>Invitado ·</span> Crear cuenta</button>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i><i></i></button>
+</nav>
+<div class="fmenu" id="dmenu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+  <div class="fm-top"><a href="#inicio" class="fm-home">← Inicio</a><div class="fm-acc"><span id="fmuser"></span><button id="logout">Cerrar sesión</button></div><button class="fm-x" id="fmx" aria-label="Cerrar menú">×</button></div>
+  <nav class="fm-list" aria-label="Apartados">
+    <div class="fm-item"><a href="#encuestas" class="fm-big"><span style="color:var(--rosa)">01</span>Encuestas</a><div class="fm-sub"><a href="#encuesta">Descubrimiento</a><a href="#test-bucle">¿Cuánto repites?</a><a href="#mood">¿Qué te apetece hoy?</a><a href="#empezar">Conectar mi app</a></div></div>
+    <div class="fm-item"><a href="#tocadiscos" class="fm-big"><span style="color:var(--nar)">02</span>Tocadiscos</a><div class="fm-sub"><a href="#tocadiscos">Pincha tu bucle</a></div></div>
+    <div class="fm-item"><a href="#generos" class="fm-big"><span style="color:var(--lila)">03</span>Explorar</a><div class="fm-sub"><a href="#novedades">Novedades</a><a href="#generos">Géneros</a><a href="#nuevos">Nuevos artistas</a><a href="#mi-lista">Mi lista</a></div></div>
+    <div class="fm-item"><a href="#about" class="fm-big"><span style="color:var(--azul)">04</span>Sobre UNLOOP</a><div class="fm-sub"><a href="#about">El proyecto</a><a href="#investigacion">Investigación</a><a href="#preguntas">Preguntas</a></div></div>
+  </nav>
+  <svg class="fm-wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" id="fmwave"></svg>
+</div>
+
+<main>
+<!-- ============ PORTADA ============ -->
+<section id="v-inicio" class="view">
+  <div class="hero">
+    <div class="wrap" style="position:relative">
+      <h1>Break the listening loop.</h1>
+      <p class="q">¿Por qué, teniendo acceso a tanta diversidad musical, seguimos escuchando lo que ya conocemos?</p>
+      <div class="cta"><a class="btn" href="#encuestas">Empezar las encuestas</a><a class="btn o" href="#tocadiscos">Ir al tocadiscos</a></div>
+    </div>
+    <svg class="wave" id="wave" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true"></svg>
+  </div>
+
+  <div class="band"><div class="wrap">
+    <div class="ab-head"><h2>Cómo funciona</h2><p class="lead">UNLOOP parte de lo que ya escuchas y te lleva, paso a paso, hacia música que normalmente no buscarías.</p></div>
+    <ol class="hsteps">
+      <li><span class="hn" style="color:var(--nar)">01</span><div><h3>Cuéntanos qué escuchas</h3><p>Responde una encuesta de cinco preguntas o conecta tu Spotify.</p></div></li>
+      <li><span class="hn" style="color:var(--rosa)">02</span><div><h3>Dibujamos tu bucle</h3><p>Situamos tus artistas y géneros en un mapa musical: esa es tu zona de confort.</p></div></li>
+      <li><span class="hn" style="color:var(--azul)">03</span><div><h3>Te sacamos de él</h3><p>Recibes artistas y canciones a tres distancias distintas, para salir poco a poco o de golpe.</p></div></li>
+    </ol>
+  </div></div>
+  <div class="band hlv-band"><div class="wrap">
+    <div class="ab-head"><h2>Tres niveles</h2><p class="lead">Cuanto más a la derecha, más lejos de tu zona de confort.</p></div>
+    <div class="hlv">
+      <div class="hlv-line" aria-hidden="true"></div>
+      <div class="hlv-i"><span class="hlv-c" style="background:var(--nar)">1</span><h3>Familiar Territory</h3><p>Artistas parecidos a los que ya escuchas. Un primer paso fuera, sin sustos.</p></div>
+      <div class="hlv-i"><span class="hlv-c" style="background:var(--rosa)">2</span><h3>Crossover</h3><p>Mezclas entre lo que conoces y algo distinto: géneros vecinos, otros idiomas.</p></div>
+      <div class="hlv-i"><span class="hlv-c" style="background:var(--azul);color:#fff">3</span><h3>Out of Comfort</h3><p>Música alejada de tus gustos habituales. Aquí está lo que nunca habrías buscado.</p></div>
+    </div>
+    <div class="ends" style="margin-top:28px"><span>← Zona de confort</span><span>Lo desconocido →</span></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="ab-head"><h2>Hoy en UNLOOP</h2><p class="lead">Tres cosas para hacer ahora mismo.</p></div>
+    <div class="today3" id="today3"></div>
+    <div class="stats4"><div><b style="color:var(--nar)">140</b><span>artistas en el catálogo</span></div><div><b style="color:var(--rosa)">30</b><span>géneros en el mapa</span></div><div><b style="color:var(--lila)">7</b><span>idiomas</span></div><div><b style="color:var(--azul)">3</b><span>niveles para salir del bucle</span></div></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="ab-head"><h2>Explora</h2><p class="lead">Todo lo que puedes hacer en UNLOOP.</p></div>
+    <nav class="hidx" aria-label="Apartados">
+      <a href="#encuestas" style="--c:var(--rosa)"><i></i><b>Encuestas</b><span>Descubrimiento, ¿Cuánto repites? y ¿Qué te apetece hoy?</span><em>→</em></a>
+      <a href="#tocadiscos" style="--c:var(--nar)"><i></i><b>Tocadiscos</b><span>Pincha tus descubrimientos y mezcla como un DJ.</span><em>→</em></a>
+      <a href="#novedades" style="--c:var(--rosa)"><i></i><b>Novedades</b><span>Lanzamientos y conciertos de tus artistas.</span><em>→</em></a>
+      <a href="#nuevos" style="--c:var(--ama)"><i></i><b>Artistas</b><span>El artista del día, la semana y el catálogo entero.</span><em>→</em></a>
+      <a href="#generos" style="--c:var(--lila)"><i></i><b>Géneros</b><span>El mapa de los 30 géneros: qué hay al lado y qué queda lejos.</span><em>→</em></a>
+      <a href="#about" style="--c:var(--azul)"><i></i><b>Sobre UNLOOP</b><span>De dónde sale la idea y para quién es.</span><em>→</em></a>
     </nav>
-  </header>
-  <aside class="menu-panel figma-menu-panel" id="menu-panel" aria-label="Menú UNLOOP">
-    <div class="menu-panel-top"><a class="menu-brand" href="#inicio"><img src="assets/unloop-logo.png" alt="UNLOOP"><span>BREAK THE LISTENING LOOP</span></a><button type="button" id="menu-close" aria-label="Cerrar menú">×</button></div>
-    <nav class="menu-panel-links"><a href="#inicio"><span>Inicio</span><small>La pregunta que pone todo en marcha.</small><b>↗</b></a><a href="#encuesta"><span>Encuestas</span><small>Cuéntanos qué escuchas y encuentra un nuevo loop.</small><b>↗</b></a><a href="estudio.html"><span>Tocadiscos</span><small>Ordena canciones y prepara tu siguiente mezcla.</small><b>↗</b></a><a href="descubre.html"><span>Explorar</span><small>Encuentra artistas desde tres distancias.</small><b>↗</b></a><a href="nosotros.html"><span>Sobre UNLOOP</span><small>Conoce el proyecto y de dónde nace.</small><b>↗</b></a></nav>
-    <div class="menu-panel-bottom"><span>UNLOOP · ESCUCHA · EXPLORA · ROMPE EL BUCLE</span><div><a id="sign-in-link" href="#iniciar-sesion">Inicia sesión</a><label class="sr-only" for="language-select-menu">Idioma</label><select id="language-select-menu" aria-label="Idioma de la página"><option value="es">ES</option><option value="en">EN</option></select></div></div>
-  </aside>
+  </div></div>
+</section>
 
-  <main id="inicio">
-    <!-- Scroll 01 · Inicio -->
-    <section class="hero" id="portada" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <h1 id="hero-title">Break the<br>listening loop.</h1>
-      <p class="hero-question">¿Por qué, teniendo acceso a tanta<br>diversidad musical, seguimos<br>escuchando lo que ya conocemos?</p>
-        <div class="project-actions"><a class="action-primary" href="#encuesta">Empezar las encuestas</a><a class="action-secondary" href="estudio.html">Ir al tocadiscos</a></div>
+<!-- ============ EMPEZAR ============ -->
+<section id="v-empezar" class="view"><div class="page"><div class="wrap">
+  <p class="mut">Paso previo</p>
+  <h1>¿Cómo quieres empezar?</h1>
+  <p class="lead" style="margin:0">Elige cómo nos cuentas lo que escuchas. Con cualquiera de las tres opciones llegas a tus recomendaciones en tres niveles.</p>
+  <div class="opts">
+    <a class="opt" href="#encuesta"><span class="ic" style="background:var(--rosa);color:#fff"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5"/><path d="M4 12l1.5 1.5L8 11"/><path d="M4 18l1.5 1.5L8 17"/><path d="M11 6h9M11 12h9M11 18h9"/></svg></span><span>Hacer la encuesta<small>Cinco preguntas, un minuto. Recomendado.</small></span><span class="ar">→</span></a>
+    <button class="opt" data-svc="spotify"><span class="ic" style="background:#1ED760;color:#000"></span><span>Conectar con Spotify<small>Demo de inicio de sesión · o sube tu historial real</small></span><span class="ar">→</span></button>
+    <button class="opt" data-svc="apple"><span class="ic" style="background:#FA2D48;color:#fff"></span><span>Conectar con Apple Music<small>Demo de inicio de sesión · o sube tu historial real</small></span><span class="ar">→</span></button>
+    <button class="opt" data-svc="amazon"><span class="ic" style="background:#25D1DA;color:#000"></span><span>Conectar con Amazon Music<small>Demo de inicio de sesión · o sube tu historial real</small></span><span class="ar">→</span></button>
+  </div>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="ab-head"><h2>Compara las opciones</h2><p class="lead">Todas llevan al mismo sitio. Cambia lo que necesitas y lo precisas que son.</p></div>
+  <div class="cmp-w"><table class="cmp"><thead><tr><th>Opción</th><th>Tiempo</th><th>Qué necesitas</th><th>Qué obtienes</th></tr></thead><tbody>
+    <tr><td style="color:var(--rosa)">Hacer la encuesta</td><td data-l="Tiempo">1 minuto</td><td data-l="Qué necesitas">Nada: solo responder</td><td data-l="Qué obtienes">Recomendaciones según lo que nos cuentas</td></tr>
+    <tr><td style="color:var(--nar)">Conectar tu app</td><td data-l="Tiempo">30 segundos</td><td data-l="Qué necesitas">Tu email</td><td data-l="Qué obtienes">Un perfil de escucha de ejemplo (demo) y recomendaciones</td></tr>
+    <tr><td style="color:var(--azul)">Subir tu historial</td><td data-l="Tiempo">Unos días para recibir tus datos de la app, y luego 1 minuto</td><td data-l="Qué necesitas">El archivo de datos que te da Spotify, Apple Music o Amazon Music</td><td data-l="Qué obtienes">Recomendaciones a partir de lo que escuchas de verdad</td></tr>
+  </tbody></table></div>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="ab-head"><h2>Tus datos</h2><p class="lead">Lo que pasa con lo que nos cuentas.</p></div>
+  <div class="tips3">
+    <div><i style="background:var(--rosa)"></i><h3>Tu cuenta</h3><p>Tu nombre, tu email y tus respuestas se guardan para este proyecto de clase. Solo los ve la autora.</p></div>
+    <div><i style="background:var(--nar)"></i><h3>Tu historial</h3><p>El archivo que subes se lee en tu navegador: no se sube a ningún sitio.</p></div>
+    <div><i style="background:var(--azul)"></i><h3>Tu lista</h3><p>Lo que guardas con ♥ se queda en este navegador y en tu cuenta.</p></div>
+  </div>
+</div></div></section>
+
+<!-- ============ IMPORTAR ============ -->
+<section id="v-importar" class="view"><div class="page"><div class="wrap">
+  <p class="mut"><a href="#empezar">← Volver</a></p>
+  <h1 id="imph">Conecta tu app</h1>
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-svc="spotify">Spotify</button><button role="tab" data-svc="apple">Apple Music</button><button role="tab" data-svc="amazon">Amazon Music</button>
+  </div>
+  <div class="conn" id="conn"></div>
+  <h2 style="font-size:clamp(24px,3vw,32px);margin:56px 0 12px">O sube tu historial real</h2>
+  <p class="lead" style="margin:0 0 20px">Cada servicio te deja descargar tus datos. Sube ese archivo y UNLOOP lo lee aquí mismo, en tu navegador.</p>
+  <div class="how" id="how"></div>
+  <label class="drop" id="drop">
+    <input type="file" id="file" multiple accept=".json,.csv,application/json,text/csv">
+    <strong style="font-family:var(--h);font-size:22px">Suelta aquí tus archivos</strong><br><span class="mut">o pulsa para elegirlos · .json o .csv · puedes subir varios a la vez</span>
+  </label>
+  <div class="res" id="impres" aria-live="polite"></div>
+  <p class="note">La descarga de datos puede tardar unos días en llegar. Mientras tanto, la encuesta funciona igual de bien.</p>
+</div></div></section>
+
+<!-- ============ ENCUESTA ============ -->
+<section id="v-encuesta" class="view"><div class="page"><div class="wrap">
+  <p class="mut" id="qstep">Paso 1 de 5</p>
+  <div class="prog" id="prog"><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="qbody"></div>
+  <div class="nav2"><button class="btn o" id="qprev">← Anterior</button><button class="btn" id="qnext">Siguiente →</button></div>
+</div></div></section>
+
+<!-- ============ RESULTADOS ============ -->
+<section id="v-resultados" class="view"><div class="page"><div class="wrap">
+  <div class="rhead">
+    <div>
+      <p class="mut">Tu bucle</p>
+      <h1 id="rtitle">Esto es lo que escuchas.</h1>
+      <p class="lead" id="rsum" style="margin:0 0 16px"></p>
+  <p class="gnote" data-guest hidden><span>Estás como invitado: estos resultados no se guardan y son más generales. Con una cuenta o tu Spotify serían más reales y específicos.</span><button data-tocuenta>Crear mi cuenta</button></p>
+      <div class="chips" id="rchips"></div>
+      <div class="rowbtns" style="margin-top:24px"><button class="btn" id="again">Otra ronda</button><a class="btn o" href="#encuesta">Cambiar respuestas</a></div>
+    </div>
+  </div>
+  <div class="journey">
+    <p class="mut" style="margin:0 0 8px">Tu recorrido</p>
+    <p style="margin:0 0 20px;max-width:62ch">Cuanto más a la derecha, más lejos de lo que sueles escuchar. Y más se mueve la onda.</p>
+    <div class="scroll"><svg class="map" id="map" viewBox="0 0 1200 380" role="img" aria-label="La onda de UNLOOP con los artistas recomendados colocados de tu zona de confort, a la izquierda, a lo desconocido, a la derecha"></svg></div>
+  </div>
+  <div id="levels"></div>
+  <div class="lvl" id="aibox" hidden>
+    <div class="lvl-h"><div><span class="pill"><i class="dot" style="background:var(--lila)"></i>Con IA</span><h2 style="margin-top:12px">¿Quieres más?</h2></div><button class="btn o" id="aibtn">Pedir más sugerencias</button></div>
+    <p class="note" id="aistat" style="margin-top:16px">Claude puede proponer artistas fuera de nuestro catálogo a partir de tu bucle.</p>
+    <div class="row" id="airow"></div>
+  </div>
+</div></div></section>
+
+<!-- ============ MI LISTA ============ -->
+<section id="v-mi-lista" class="view"><div class="page"><div class="wrap">
+  <p class="mut">Mis descubrimientos</p>
+  <h1>Mi lista</h1>
+  <p class="lead" style="margin:0">Lo que guardas con ♥ se queda aquí, en este navegador.</p>
+  <p class="gnote" data-guest hidden><span>Estás como invitado: tu lista se borra al cerrar la web.</span><button data-tocuenta>Crear mi cuenta</button></p>
+  <div class="saved" id="saved"></div>
+  <div class="rowbtns"><button class="btn" id="copy">Copiar lista</button><a class="btn o" href="#empezar">Descubrir más</a></div>
+  <p class="note" id="copystat" aria-live="polite"></p>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="ab-head"><h2>Cómo usar tu lista</h2><p class="lead">Tu lista es el puente entre descubrir y escuchar de verdad.</p></div>
+  <div class="tips3">
+    <div><i style="background:var(--rosa)"></i><h3>Guarda</h3><p>Pulsa ♥ en cualquier artista de tus resultados, de Géneros o de Artistas.</p></div>
+    <div><i style="background:var(--nar)"></i><h3>Escucha</h3><p>Abre cada canción en Spotify, Apple Music, Amazon o YouTube desde su tarjeta.</p></div>
+    <div><i style="background:var(--azul)"></i><h3>Pínchala</h3><p>En el tocadiscos, elige «Mi lista» y mezcla tus descubrimientos.</p></div>
+  </div>
+  <div class="rowbtns" style="margin-top:24px"><a class="btn" href="#tocadiscos" id="mltd">Pinchar mi lista en el tocadiscos</a></div>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="ab-head"><h2>Para empezar, prueba con estos</h2><p class="lead">Una selección distinta cada vez que entras. Guarda los que te llamen.</p></div>
+  <div class="row" id="msug"></div>
+</div></div></section>
+
+<!-- ============ INVESTIGACIÓN ============ -->
+<section id="v-investigacion" class="view">
+  <div class="page" style="padding-bottom:0"><div class="wrap">
+    <p class="mut">Investigación</p>
+    <h1>De dónde sale todo esto</h1>
+    <p class="q2" style="max-width:30ch;margin-top:20px">¿Por qué, teniendo acceso a tanta diversidad musical, seguimos escuchando lo que ya conocemos?</p>
+    
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>El punto de partida: mi propio historial</h2>
+    <p class="lead" style="margin:0">Para intentar responder a la pregunta, analicé mi historial de escucha de Spotify desde 2018 hasta 2026. Pedí la descarga de mis datos y estudié:</p>
+    <div class="steps2">
+      <div><b>Artistas, canciones y álbumes</b><span class="mut">Los que más he escuchado.</span></div>
+      <div><b>Variedad musical</b><span class="mut">Cuántos artistas y canciones distintos.</span></div>
+      <div><b>Tiempo por años</b><span class="mut">Cómo cambia mi escucha de un año a otro.</span></div>
+      <div><b>Horarios y días</b><span class="mut">Cuándo escucho más música.</span></div>
+      <div><b>Dispositivos</b><span class="mut">Desde dónde la escucho.</span></div>
+    </div>
+    <div class="nums">
+      <div class="num"><b>1.873</b><span>horas de música</span></div>
+      <div class="num"><b>53.385</b><span>reproducciones</span></div>
+      <div class="num"><b>7.466</b><span>canciones diferentes</span></div>
+      <div class="num"><b>2.249</b><span>artistas</span></div>
+      <div class="num"><b>5.078</b><span>álbumes</span></div>
+    </div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Lo que descubrí</h2>
+    <div class="tops" style="margin-top:8px">
+      <div><span>Bad Bunny</span><i style="width:100%;background:var(--nar)"></i><span class="mut">84,9 h</span></div>
+      <div><span>Quevedo</span><i style="width:98.9%;background:var(--rosa)"></i><span class="mut">84 h</span></div>
+      <div><span>Mora</span><i style="width:73.7%;background:var(--lila)"></i><span class="mut">62,6 h</span></div>
+    </div>
+    <p class="quote">Lo que más me llama la atención es que la mayor parte de mi tiempo de escucha se concentra en un grupo bastante reducido de artistas. Aunque mi historial incluye miles de canciones y más de 2.200 artistas diferentes, tiendo a volver una y otra vez a los mismos nombres. Tengo acceso a una gran variedad musical, pero sigo moviéndome dentro de una zona de confort.</p>
+    <p class="lead" style="margin:32px 0 0">De ahí sale UNLOOP: si yo me quedo en mi bucle, seguramente le pase a mucha más gente.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <h2>Referentes</h2>
+    <p class="lead" style="margin:0">Cinco proyectos que ya convierten la escucha en algo visual. De cada uno me quedo con algo y descarto otra cosa.</p>
+    <div class="refs" id="refs"></div>
+  </div></div>
+  
+</section>
+
+<!-- ============ ENCUESTAS ============ -->
+<section id="v-encuestas" class="view"><div class="page"><div class="wrap">
+  <p class="mut">Encuestas</p>
+  <h1>Encuestas</h1>
+  <p class="lead" style="margin:0">Tres maneras de empezar. Ninguna tarda más de un minuto.</p>
+  <p class="gnote" data-guest hidden><span>Estás como invitado: puedes hacer las encuestas, pero tus respuestas no se guardan.</span><button data-tocuenta>Crear mi cuenta</button></p>
+  <div class="qhub" id="qhub">
+    <a class="qh" href="#encuesta" style="--r:-1deg"><span class="pill" style="align-self:flex-start"><i class="dot" style="background:var(--rosa)"></i>5 preguntas</span><h3>Encuesta de descubrimiento</h3><p>Tus artistas, géneros, energía e idiomas. Te devuelve recomendaciones en tres niveles.</p><span class="go">→</span></a>
+    <button class="qh" data-quiz="loop" style="--r:.8deg"><span class="pill" style="align-self:flex-start"><i class="dot" style="background:var(--nar)"></i>6 preguntas</span><h3>¿Cuánto repites?</h3><p>Un test rápido para saber lo cerrado que está tu bucle de escucha.</p><span class="go">→</span></button>
+    <button class="qh" data-quiz="mood" style="--r:-.6deg"><span class="pill" style="align-self:flex-start"><i class="dot" style="background:var(--azul)"></i>3 preguntas</span><h3>¿Qué te apetece hoy?</h3><p>Dinos el momento y el mood y te hacemos una playlist para el tocadiscos.</p><span class="go">→</span></button>
+  </div>
+  <p style="margin:20px 0 0"><a href="#empezar" style="color:var(--rosa)">¿Prefieres usar tu Spotify, Apple Music o Amazon Music? Conecta tu app →</a></p>
+  <div class="quiz" id="quiz" aria-live="polite"></div>
+  <div class="stats4"><div><b style="color:var(--rosa)">3</b><span>encuestas</span></div><div><b style="color:var(--nar)">14</b><span>preguntas en total</span></div><div><b style="color:var(--lila)">1 min</b><span>cada una, como mucho</span></div><div><b style="color:var(--azul)">3</b><span>niveles de descubrimiento</span></div></div>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="ab-head"><h2>Tus resultados</h2><p class="lead">Lo último que has hecho en las encuestas. Se actualiza cada vez que repites una.</p></div>
+  <div class="enc-res" id="encres"></div>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="ab-head"><h2>Qué pasa con tus respuestas</h2><p class="lead">Así convierte UNLOOP lo que contestas en música nueva.</p></div>
+  <ol class="djsteps" style="margin-top:0">
+    <li><b style="background:var(--rosa)">1</b><strong>Respondes</strong><span>Artistas, géneros, energía, idiomas y hasta dónde quieres llegar.</span></li>
+    <li><b style="background:var(--nar)">2</b><strong>Dibujamos tu bucle</strong><span>Situamos tus géneros en el mapa musical: esa es tu zona de confort.</span></li>
+    <li><b style="background:var(--lila)">3</b><strong>Te sacamos de él</strong><span>Recibes artistas en tres niveles: Familiar Territory, Crossover y Out of Comfort.</span></li>
+    <li><b style="background:var(--azul);color:#fff">4</b><strong>Lo pinchas</strong><span>Guarda lo que te guste o llévalo al tocadiscos y mézclalo como un DJ.</span></li>
+  </ol>
+</div></div></section>
+
+<!-- ============ TOCADISCOS ============ -->
+<section id="v-tocadiscos" class="view"><div class="page"><div class="wrap">
+  <p class="mut">Tocadiscos</p>
+  <h1>Pincha tu propio bucle</h1>
+  <p class="lead" style="margin:0">Haz de DJ con las canciones que te ha descubierto UNLOOP. No hace falta saber nada: son cuatro pasos.</p>
+  <p class="gnote" data-guest hidden><span>Estás como invitado: puedes pinchar todo lo que quieras, pero tus playlists no se guardan.</span><button data-tocuenta>Crear mi cuenta</button></p>
+  <ol class="djsteps">
+    <li><b style="background:var(--rosa)">1</b><strong>Elige las canciones</strong><span>Busca cualquier canción o carga una lista: tus resultados, tu mood, tu lista, una playlist tuya o al azar. Aparecen en la cola.</span></li>
+    <li><b style="background:var(--nar)">2</b><strong>Pon el disco</strong><span>Dale a «start - stop» y el disco empieza a girar con la primera canción. También puedes tocar cualquier canción de la cola.</span></li>
+    <li><b style="background:var(--lila)">3</b><strong>Mezcla</strong><span>«Mezclar con la siguiente» pasa poco a poco a la próxima canción, como un DJ. Si lo prefieres, mueve tú la barra de A a B.</span></li>
+    <li><b style="background:var(--azul);color:#fff">4</b><strong>Juega</strong><span>Filtro, Eco y Corte cambian el sonido. Arrastra el disco para hacer scratch y usa la barra vertical para ir más rápido o más lento.</span></li>
+  </ol>
+  <div class="djwrap">
+    <div>
+      <p class="djdemo" id="djdemo" hidden>En esta versión no se pueden reproducir las canciones reales: suena un ritmo generado. Para escucharlas de verdad, abre <a href="https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/#tocadiscos" target="_blank" rel="noopener">la web de UNLOOP ↗</a>.</p>
+      <p class="djlab"><i>1</i>Busca lo que quieras pinchar</p>
+      <form class="djsearch" id="djsf" role="search"><input type="search" id="djq" placeholder="Canción o artista, p. ej. Goteo" aria-label="Buscar canción o artista" autocomplete="off"><button type="submit">Buscar</button></form>
+      <div class="djres" id="djres" aria-live="polite"></div>
+      <p class="djlab" style="margin-top:18px">O carga una lista entera</p>
+      <div class="srcs" id="srcs">
+        <button data-src="res">Mis resultados</button><button data-src="mood">Mi mood</button><button data-src="saved">Mi lista</button><button data-src="paste">Mi playlist</button><button data-src="rand">Al azar</button>
       </div>
-      <div class="wave-art" aria-hidden="true">
-        <svg viewBox="0 0 1200 280" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="wave-spectrum" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff0eb8"/><stop offset=".2" stop-color="#ff7d00"/><stop offset=".36" stop-color="#eec800"/><stop offset=".52" stop-color="#ff0eb8"/><stop offset=".7" stop-color="#a43bf1"/><stop offset=".84" stop-color="#2037dc"/><stop offset="1" stop-color="#a43bf1"/></linearGradient>
-            <filter id="glow"><feGaussianBlur stdDeviation="2.8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-          </defs>
-          <g class="sound-lines" fill="none" stroke="url(#wave-spectrum)" stroke-width="2.4" filter="url(#glow)">
-            <path d="M0 142 C85 142 95 140 145 140 S190 110 250 137 S310 190 355 142 S410 139 455 140 S500 193 545 145 S600 134 644 140 S690 208 740 145 S795 119 845 140 S890 225 940 143 S1005 120 1045 140 S1110 148 1200 142"/>
-            <path d="M0 142 C85 142 95 141 145 141 S190 117 250 138 S310 179 355 142 S410 140 455 141 S500 180 545 145 S600 136 644 141 S690 192 740 145 S795 124 845 141 S890 210 940 143 S1005 125 1045 141 S1110 147 1200 142"/>
-            <path d="M0 142 C85 142 95 139 145 139 S190 101 250 136 S310 202 355 142 S410 138 455 139 S500 204 545 145 S600 132 644 139 S690 222 740 145 S795 112 845 139 S890 241 940 143 S1005 115 1045 139 S1110 149 1200 142"/>
-            <path d="M0 142 C85 142 95 143 145 143 S190 129 250 140 S310 160 355 142 S410 142 455 143 S500 163 545 145 S600 140 644 143 S690 171 740 145 S795 134 845 143 S890 185 940 143 S1005 133 1045 143 S1110 144 1200 142"/>
-            <path d="M0 142 C85 142 95 137 145 137 S190 90 250 135 S310 214 355 142 S410 136 455 137 S500 219 545 145 S600 127 644 137 S690 239 740 145 S795 105 845 137 S890 258 940 143 S1005 108 1045 137 S1110 153 1200 142"/>
-            <path d="M0 142 C85 142 95 144 145 144 S190 135 250 141 S310 153 355 142 S410 143 455 144 S500 153 545 145 S600 142 644 144 S690 161 740 145 S795 138 845 144 S890 173 940 143 S1005 137 1045 144 S1110 143 1200 142"/>
-            <path d="M0 142 C85 142 95 135 145 135 S190 80 250 133 S310 229 355 142 S410 134 455 135 S500 233 545 145 S600 122 644 135 S690 255 740 145 S795 98 845 135 S890 270 940 143 S1005 100 1045 135 S1110 156 1200 142"/>
-            <path d="M0 142 C85 142 95 145 145 145 S190 139 250 142 S310 149 355 142 S410 144 455 145 S500 148 545 145 S600 144 644 145 S690 153 740 145 S795 141 845 145 S890 160 940 143 S1005 140 1045 145 S1110 142 1200 142"/>
-          </g>
-          <path d="M0 142 H1200" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>
-        </svg>
+      <div class="paste" id="paste" hidden><p style="margin:14px 0 8px;font-size:15px">Pega tu playlist: una canción por línea, como «Artista - Canción».</p><textarea id="ptxt" placeholder="Rosalía - Malamente&#10;Bad Bunny - Tití Me Preguntó&#10;Arctic Monkeys - Do I Wanna Know?"></textarea><button class="btn" id="pgo" style="margin-top:10px;background:#111;color:#fff;border-color:#111">Cargar playlist</button></div>
+      <p class="djlab" style="margin-top:20px">Cola · toca una para ponerla</p>
+      <div class="queue" id="queue"></div>
+    </div>
+    <div>
+      <p class="djhint" id="djhint" role="status">Empieza eligiendo de dónde salen las canciones.</p>
+      <p class="djlab"><i>2</i>Pon el disco</p>
+      <div class="now-p"><div><span style="font-size:13px;color:#555">Sonando</span><br><b id="nowt">Elige una canción</b><br><span id="nowsrc" style="font-size:12px;color:#555"></span></div><a id="nowl" class="btn" style="background:#111;color:#fff;border-color:#111;min-height:40px;padding:8px 16px;font-size:14px" href="https://open.spotify.com" target="_blank" rel="noopener">Escuchar en Spotify ↗</a></div>
+      <div class="deck" id="deck">
+        <div class="platter" id="platter" aria-label="Plato: arrastra para hacer scratch">
+          <svg class="dots" viewBox="0 0 100 100" id="dots" aria-hidden="true"></svg>
+          <div class="rec" id="rec"><div class="grooves"></div><div class="lab" id="lab"></div></div>
+        </div>
+        <div class="arm" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="76" cy="22" r="16" fill="#222"/><circle cx="76" cy="22" r="7" fill="#ddd"/><g class="rot"><path d="M76 22 L70 60 Q66 84 44 96" fill="none" stroke="#9b9b97" stroke-width="4" stroke-linecap="round"/><rect x="34" y="90" width="16" height="9" rx="2" transform="rotate(-35 42 94)" fill="#555"/><rect x="80" y="2" width="9" height="16" rx="2" transform="rotate(30 84 10)" fill="#777"/></g></svg></div>
+        <button class="ss" id="ss" title="Empieza o para el disco">start - stop</button>
+        <div class="pitch"><input type="range" id="pitch" min="0.8" max="1.2" step="0.01" value="1" aria-label="Velocidad"></div>
       </div>
-    </section>
-
-
-    <!-- El recorrido completo de Cómo funciona se encuentra en metodo.html -->
-    <section class="figma-section how-section" id="como-funciona" aria-labelledby="how-title">
-      <p class="figma-eyebrow">EL RECORRIDO UNLOOP</p><h2 id="how-title">Una ruta nueva empieza con lo que ya te mueve.</h2>
-      <div class="how-steps">
-        <article><span class="color-dot dot-orange"></span><small>01 · CUENTA LO QUE TE MUEVE</small><h3>Empieza por tus artistas.</h3><p>Elige las voces, estilos y emociones que ya forman parte de tu día.</p></article>
-        <article><span class="color-dot dot-pink"></span><small>02 · ENCUENTRA EL HILO</small><h3>Explora tres distancias.</h3><p>UNLOOP conecta tus gustos con artistas cercanos, cruces inesperados y sonidos fuera de tu mapa.</p></article>
-        <article><span class="color-dot dot-blue"></span><small>03 · DALE AL PLAY</small><h3>Escucha y guarda.</h3><p>Abre cada canción en tu plataforma y guarda los descubrimientos que quieras volver a encontrar.</p></article>
+      <div class="mats" id="mats" role="group" aria-label="Slipmat"></div>
+      <p class="djlab" style="margin-top:20px"><i>3</i>Mezcla y efectos</p>
+      <div class="pads" style="margin-top:0">
+        <button id="mix" title="Pasa poco a poco a la siguiente canción de la cola">Mezclar con la siguiente</button><button data-fx="filter" data-tip="Apaga los agudos, como si sonara desde otra habitación" title="Apaga los agudos, como si sonara desde otra habitación">Filtro</button><button data-fx="echo" data-tip="Repite el sonido como un eco" title="Repite el sonido como un eco">Eco</button><button data-fx="cut" data-tip="Corta el sonido a ritmo" title="Corta el sonido a ritmo">Corte</button>
       </div>
-      <div class="distance-strip" aria-label="Tres niveles de descubrimiento"><span>FAMILIAR TERRITORY</span><i></i><span>CROSSOVER</span><i></i><span>OUT OF COMFORT</span></div>
-    </section>
+      <div class="xf" title="Crossfader: mezcla entre la canción A y la B"><span>A</span><input type="range" id="xf" min="0" max="1" step="0.01" value="0" aria-label="Crossfader"><span>B</span></div>
+      <p class="djnote">Suenan fragmentos de 30 segundos de cada canción (vistas previas de Apple Music). Cuando un fragmento se acaba, UNLOOP mezcla solo con la siguiente. Si una canción no tiene vista previa, suena un ritmo generado. Para escucharla entera, usa «Escuchar en Spotify».</p>
+    </div>
+  </div>
+</div></div></section>
 
-    <!-- Pantalla 04 · Empezar: encuesta o historial local -->
-    <section class="figma-section start-section" id="empezar" aria-labelledby="start-title">
-      <p class="figma-eyebrow">PASO PREVIO</p><h2 id="start-title">¿Cómo quieres empezar?</h2>
-      <p class="start-privacy">Puedes hacerlo sin cuenta. Tus datos se quedan en tu navegador; no se envían a ningún sitio.</p>
-      <div class="start-options">
-        <a class="start-option start-option-primary" href="#encuesta"><span class="option-icon">?</span><span><b>Hacer la encuesta</b><small>Cinco preguntas, un minuto. Recomendado.</small></span><i>→</i></a>
-        <button class="start-option" type="button" data-history-source="Spotify"><span class="option-icon spotify-dot">S</span><span><b>Usar mi historial de Spotify</b><small>Sube el archivo de tus datos de escucha</small></span><i>→</i></button>
-        <button class="start-option" type="button" data-history-source="Apple Music"><span class="option-icon apple-dot">A</span><span><b>Usar mi historial de Apple Music</b><small>Sube el archivo de actividad de reproducción</small></span><i>→</i></button>
-        <button class="start-option" type="button" data-history-source="Amazon Music"><span class="option-icon amazon-dot">a</span><span><b>Usar mi historial de Amazon Music</b><small>Sube el archivo de historial de escucha</small></span><i>→</i></button>
-        <input id="history-import-file" type="file" accept=".json,.csv,.txt,application/json,text/csv,text/plain" hidden>
-      </div>
-      <p id="history-import-status" class="history-import-status" role="status" aria-live="polite"></p>
-    </section>
+<!-- ============ SOBRE UNLOOP ============ -->
+<section id="v-about" class="view">
+  <div class="page ab-top"><div class="wrap">
+    <p class="mut">Sobre UNLOOP</p>
+    <div class="ab-hero2">
+      <h1>Break the listening loop.</h1>
+      
+    </div>
+  </div></div>
+  <svg class="ab-wave" id="abwave" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="ab-ask"><div class="wrap"><p>¿Por qué, teniendo acceso a <em style="color:var(--rosa)">tanta diversidad musical</em>, seguimos escuchando <em style="color:var(--nar)">lo que ya conocemos</em>?</p></div></div>
 
-    <!-- Scroll 02 · Encuestas, según las capturas del Figma -->
-    <section class="survey-section figma-section" id="encuesta" aria-labelledby="survey-overview-title">
-      <p class="figma-eyebrow">Encuestas</p><h2 id="survey-overview-title" class="survey-title">Encuestas</h2><p class="survey-deck">Tres maneras de empezar. Ninguna tarda más de un minuto.</p>
-      <div class="survey-choice-grid">
-        <button type="button" class="survey-choice-card is-featured" data-open-main-survey><span class="survey-choice-count"><i></i>5 preguntas</span><strong>Encuesta de descubrimiento</strong><p>Tus artistas, géneros, energía e idiomas. Te devuelve recomendaciones en tres niveles.</p><b aria-hidden="true">→</b></button>
-        <button type="button" class="survey-choice-card" data-path-quiz="Familiar Territory" data-quick-survey="repeat"><span class="survey-choice-count"><i></i>6 preguntas</span><strong>¿Cuánto repites?</strong><p>Un test rápido para saber lo cerrado que está tu bucle de escucha.</p><b aria-hidden="true">→</b></button>
-        <button type="button" class="survey-choice-card" data-path-quiz="Crossover" data-quick-survey="mood"><span class="survey-choice-count"><i></i>3 preguntas</span><strong>¿Qué te apetece hoy?</strong><p>Elige un sonido, un mood y un idioma. Te prepara una selección para este momento.</p><b aria-hidden="true">→</b></button>
-      </div>
-      <div class="survey-metrics" aria-label="Datos de las encuestas"><div><strong>3</strong><span>encuestas</span></div><div><strong>14</strong><span>preguntas en total</span></div><div><strong>1 min</strong><span>cada una, como mucho</span></div><div><strong>3</strong><span>niveles de descubrimiento</span></div></div>
-      <section class="results-preview" id="results-preview" aria-labelledby="results-preview-title"><div class="results-preview-heading"><h3 id="results-preview-title">Tus resultados</h3><p>Lo último que has hecho en las encuestas. Se actualiza cada vez que repites una.</p></div><div class="results-preview-grid"><article class="preview-result-card preview-pink"><span>Encuesta de descubrimiento</span><strong>—</strong><p>Todavía no la has hecho.</p><a href="#encuesta" data-open-main-survey>Empezar →</a></article><article class="preview-result-card preview-orange"><span>¿Cuánto repites?</span><strong>—</strong><p>Descubre lo cerrado que está tu bucle.</p><a href="#encuesta" data-path-quiz="Familiar Territory" data-quick-survey="repeat">Empezar →</a></article><article class="preview-result-card preview-blue"><span>¿Qué te apetece hoy?</span><strong>—</strong><p>Una playlist según tu momento y tu mood.</p><a href="#encuesta" data-path-quiz="Crossover" data-quick-survey="mood">Empezar →</a></article></div></section>
-      <div class="survey-layout" id="main-survey-layout" hidden><div class="survey-card"><button class="survey-back-to-menu" type="button" data-close-main-survey>← Volver a encuestas</button><div class="survey-progress"><span id="step-label">PASO 01 / 05</span><span id="percent-label">20%</span></div><div class="progress-track"><i id="progress-fill"></i></div><form id="taste-form">
-        <fieldset class="question" data-step="0"><legend>¿Qué artistas tienes<br>en <em>repeat</em>?</legend><p>Escribe al menos uno. Puedes añadir varios.</p><label class="field-label" for="artist-query">ARTISTAS</label><div class="artist-entry"><div class="artist-autocomplete"><input id="artist-query" type="text" placeholder="Ej. Rosalía, Bad Bunny, Arctic Monkeys…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="artist-options"><ul id="artist-options" role="listbox" hidden></ul></div><button id="artist-add" type="button" class="pill-add">Añadir</button></div><input id="artists" name="artists" type="hidden"><div id="artist-chip-list" class="artist-chip-list" aria-label="Artistas añadidos"></div><span id="artist-lookup-status" class="sr-only" role="status"></span><small>Se guardan en este navegador.</small></fieldset>
-        <fieldset class="question" data-step="1" hidden><legend>¿Qué géneros escuchas más?</legend><p>Elige los que suenen en tu día a día.</p><div class="choice-grid genre-chip-grid"><label><input type="checkbox" name="genre" value="Pop"><span>Pop</span></label><label><input type="checkbox" name="genre" value="Reggaetón"><span>Reggaetón</span></label><label><input type="checkbox" name="genre" value="Trap"><span>Trap</span></label><label><input type="checkbox" name="genre" value="Hip-hop"><span>Hip hop</span></label><label><input type="checkbox" name="genre" value="R&B"><span>R&amp;B</span></label><label><input type="checkbox" name="genre" value="Indie pop"><span>Indie pop</span></label><label><input type="checkbox" name="genre" value="Indie rock"><span>Indie rock</span></label><label><input type="checkbox" name="genre" value="Rock"><span>Rock</span></label><label><input type="checkbox" name="genre" value="Pop latino"><span>Pop latino</span></label><label><input type="checkbox" name="genre" value="Electrónica"><span>Electrónica</span></label><label><input type="checkbox" name="genre" value="House"><span>House</span></label><label><input type="checkbox" name="genre" value="Techno"><span>Techno</span></label><label><input type="checkbox" name="genre" value="Flamenco"><span>Flamenco</span></label><label><input type="checkbox" name="genre" value="Cantautor"><span>Cantautor</span></label><label><input type="checkbox" name="genre" value="Folk"><span>Folk</span></label><label><input type="checkbox" name="genre" value="Soul"><span>Soul</span></label><label><input type="checkbox" name="genre" value="Funk"><span>Funk</span></label><label><input type="checkbox" name="genre" value="Jazz"><span>Jazz</span></label><label><input type="checkbox" name="genre" value="K-pop"><span>K-pop</span></label><label><input type="checkbox" name="genre" value="Afrobeat"><span>Afrobeat</span></label><label><input type="checkbox" name="genre" value="Metal"><span>Metal</span></label><label><input type="checkbox" name="genre" value="Punk"><span>Punk</span></label><label><input type="checkbox" name="genre" value="Disco"><span>Disco</span></label><label><input type="checkbox" name="genre" value="Salsa"><span>Salsa</span></label><label><input type="checkbox" name="genre" value="Cumbia"><span>Cumbia</span></label><label><input type="checkbox" name="genre" value="Bossa nova"><span>Bossa nova</span></label><label><input type="checkbox" name="genre" value="Clásica"><span>Clásica</span></label><label><input type="checkbox" name="genre" value="Ambient"><span>Ambient</span></label><label><input type="checkbox" name="genre" value="City pop"><span>City pop</span></label><label><input type="checkbox" name="genre" value="Chanson"><span>Chanson</span></label></div></fieldset>
-        <fieldset class="question" data-step="2" hidden><legend>¿Cómo te gusta la música?</legend><p>Para afinar tus recomendaciones.</p><div class="choice-grid energy-grid"><label><input type="radio" name="mood" value="Desconectar"><span>Tranquila<small>Para concentrarme o relajarme.</small></span></label><label><input type="radio" name="mood" value="Todo"><span>Equilibrada<small>Un poco de todo.</small></span></label><label><input type="radio" name="mood" value="Energía"><span>Con energía<small>Para moverme y bailar.</small></span></label><label><input type="radio" name="mood" value="Inspiración"><span>Me da igual<small>Sorpréndeme.</small></span></label></div></fieldset>
-        <fieldset class="question" data-step="3" hidden><legend>¿En qué idioma<br>te apetece <em>explorar</em>?</legend><p>Marca todos los que te gustaría escuchar.</p><div class="choice-grid"><label><input type="checkbox" name="language" value="Español"><span>Español</span></label><label><input type="checkbox" name="language" value="Inglés"><span>Inglés</span></label><label><input type="checkbox" name="language" value="Otros idiomas"><span>Otros idiomas</span></label><label><input type="checkbox" name="language" value="Cualquier idioma"><span>Me da igual ✳</span></label></div></fieldset>
-        <fieldset class="question distance-question" data-step="4" hidden><legend>¿Cuánto quieres salir de tu bucle?</legend><p>Mueve el control: más a la derecha, más lejos.</p><div class="distance-slider-wrap"><input id="discovery-distance-slider" type="range" min="0" max="2" step="1" value="1" aria-label="Distancia de descubrimiento"><div class="distance-slider-labels"><span>Un poco</span><span>Bastante</span><span>Llévame lejos</span></div><p class="distance-balance">Equilibra entre los tres niveles.</p></div><div class="distance-list"><label><input type="radio" name="distance" value="Familiar Territory"><span>01</span><b>Algo familiar</b></label><label><input type="radio" name="distance" value="Crossover" checked><span>02</span><b>Un paso al lado</b></label><label><input type="radio" name="distance" value="Out of Comfort"><span>03</span><b>Sin mapa</b></label></div></fieldset>
-        <p class="form-error" id="form-error" role="alert"></p><div class="loop-thinking" id="loop-thinking" hidden role="status"><div class="thinking-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>BUSCANDO EL HILO ENTRE TUS GUSTOS Y SPOTIFY…</span></div><div class="form-controls"><button class="back-button" type="button" id="back-button" hidden>← ATRÁS</button><span class="step-dots"><i class="on"></i><i></i><i></i><i></i><i></i></span><button class="next-button" type="button" id="next-button">SIGUIENTE <span>→</span></button></div>
-      </form><div class="results" id="results" hidden>
-        <header class="result-header"><div><p class="result-kicker">TU PRÓXIMO LOOP</p><h3>Sal de repeat.<br><span>Entra en play.</span></h3></div><p class="result-source">SELECCIÓN PERSONALIZADA<br>SEGÚN TUS RESPUESTAS</p></header>
-        <div class="result-map" id="result-map"><div class="map-intro"><p class="result-kicker">TU BUCLE</p><h3>Esto es lo<br>que escuchas.</h3><p id="map-description">Tu zona de confort marca el centro. Desde ahí, exploramos nuevas distancias.</p><div id="map-seed-chips" class="map-seed-chips"></div></div><div class="music-map" aria-label="Mapa de tus distancias musicales"><span class="map-ring-label map-far-label">Out of Comfort</span><span class="map-ring-label map-cross-label">Crossover</span><span class="map-ring-label map-near-label">Familiar Territory</span><i class="map-ring ring-far"></i><i class="map-ring ring-cross"></i><i class="map-ring ring-near"></i><span class="map-core"><b>Tu bucle</b><small id="map-core-label">TUS ARTISTAS</small></span><div id="map-artist-dots" class="map-artist-dots"></div></div></div>
-        <div class="result-distance-tabs" role="group" aria-label="Elige una distancia"><button type="button" data-result-distance="Familiar Territory" aria-pressed="true"><i></i> Familiar Territory</button><button type="button" data-result-distance="Crossover" aria-pressed="false"><i></i> Crossover</button><button type="button" data-result-distance="Out of Comfort" aria-pressed="false"><i></i> Out of Comfort</button></div>
-        <div id="result-details" class="result-details"></div>
-        <section class="result-shelf" aria-labelledby="tracks-title"><div class="result-shelf-heading"><h4 id="tracks-title">Empieza por aquí</h4><span>CANCIONES PARA TI · SPOTIFY</span></div><div class="result-stage"><div class="cover-carousel" id="track-recommendations"></div><div class="preview-player" aria-label="Reproductor de Spotify"><button type="button" id="player-prev" class="player-skip" aria-label="Canción anterior">◀</button><img id="player-art" class="player-art" alt="" hidden><div class="player-copy"><strong id="player-title">Tu próxima canción</strong><span id="player-artist">UNLOOP</span><div class="player-progress"><i id="player-progress"></i></div><small id="player-status">SPOTIFY · REPRODUCTOR INTEGRADO</small></div><button type="button" id="player-toggle" class="player-toggle" aria-label="Abrir canción en Spotify">↗</button><button type="button" id="player-next" class="player-skip" aria-label="Siguiente canción">▶▶</button><a id="player-link" class="player-open" href="#" target="_blank" rel="noopener noreferrer" aria-label="Abrir en Spotify">SPOTIFY ↗</a><audio id="preview-audio" preload="none"></audio></div><iframe id="spotify-embed" class="spotify-embed" title="Reproductor integrado de Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div></section>
-        <div class="result-discoveries"><section class="result-mini-shelf"><div class="result-shelf-heading"><h4>Escucha un álbum</h4><span>ÁLBUMES</span></div><div class="mini-card-list" id="album-recommendations"></div></section><section class="result-mini-shelf"><div class="result-shelf-heading"><h4>Conoce otra voz</h4><span>ARTISTAS</span></div><div class="mini-card-list" id="artist-recommendations"></div></section></div>
-<p class="prototype-note">Las recomendaciones se buscan directamente en Spotify según tus artistas, estilos, idioma, energía y distancia. Pulsa una portada para cargar su reproductor; el audio y las condiciones de escucha dependen de Spotify y de tu cuenta.</p>
-        <label class="playlist-target" for="save-target-playlist">DESTINO EN SPOTIFY<select id="save-target-playlist"><option value="">Crear una playlist privada nueva</option></select></label><p id="save-loop-message" class="login-message" aria-live="polite"></p><button type="button" id="save-loop-button" class="next-button">AÑADIR A MI PLAYLIST DE SPOTIFY <span>↗</span></button><button type="button" id="restart-button" class="back-button">EMPEZAR DE NUEVO ↺</button></div></div></div></section>
+  <div class="band"><div class="wrap">
+    <div class="ab-head"><h2>De dónde nace</h2><p class="lead">UNLOOP empezó analizando un historial de escucha real de Spotify, de 2018 a 2026: artistas, canciones, álbumes, horarios y dispositivos.</p></div>
+    <div class="bento">
+      <div class="bt bt-big" style="background:var(--rosa);color:#000"><b>1.873</b><span>horas de música</span></div>
+      <div class="bt"><b>53.385</b><span>reproducciones</span></div>
+      <div class="bt" style="background:var(--nar);color:#000"><b>7.466</b><span>canciones diferentes</span></div>
+      <div class="bt" style="background:var(--ama);color:#000"><b>2.249</b><span>artistas</span></div>
+      <div class="bt" style="background:var(--azul)"><b>5.078</b><span>álbumes</span></div>
+      <div class="bt bt-wide"><span class="bt-k">Los artistas con más horas de escucha</span>
+        <div class="tops" style="margin-top:18px">
+          <div><span>Bad Bunny</span><i style="width:100%;background:var(--nar)"></i><span class="mut">84,9 h</span></div>
+          <div><span>Quevedo</span><i style="width:98.9%;background:var(--rosa)"></i><span class="mut">84 h</span></div>
+          <div><span>Mora</span><i style="width:73.7%;background:var(--lila)"></i><span class="mut">62,6 h</span></div>
+        </div></div>
+      <div class="bt bt-wide bt-q" style="background:var(--lila)"><p>Aunque el historial incluye miles de canciones y más de 2.200 artistas diferentes, la mayor parte del tiempo de escucha se concentra en un grupo bastante reducido. Tengo acceso a una gran variedad musical, pero sigo moviéndome dentro de una zona de confort.</p></div>
+    </div>
+    <div class="rowbtns" style="margin-top:28px"><a class="btn o" href="#investigacion">Ver la investigación completa →</a></div>
+  </div></div>
 
-    <!-- Pantalla 11 · Mi lista, tus descubrimientos guardados en este navegador -->
-    <section class="figma-section my-list-section" id="mi-lista" aria-labelledby="my-list-title"><p class="figma-eyebrow">MIS DESCUBRIMIENTOS</p><h2 id="my-list-title">Mi lista</h2><p>Lo que guardas con ♥ se queda aquí, en este navegador.</p><div id="my-list-items" class="my-list-items"><p class="empty-list">Todavía no has guardado ninguna canción. Empieza por la encuesta y guarda las que quieras volver a escuchar.</p></div><div class="my-list-actions"><button type="button" id="copy-list-button" class="action-primary">Copiar lista</button><a class="action-secondary" href="#empezar">Descubrir más</a><a class="list-sign-in" id="sign-in-link-secondary" href="#iniciar-sesion">Inicia sesión</a></div><p id="copy-list-status" class="history-import-status" role="status" aria-live="polite"></p></section>
+  <div class="band"><div class="wrap">
+    <div class="ab-head"><h2>Las 4 preguntas</h2><p class="lead">Qué es UNLOOP, para quién, por qué y cómo funciona.</p></div>
+    <div class="ab-qs"><article class="ab-q" style="--c:var(--rosa)"><h3>¿Qué?</h3><p>UNLOOP es una plataforma digital de descubrimiento musical que busca ayudar a las personas a salir de su zona de confort musical. A través de una encuesta inicial, recoge los gustos y preferencias de cada usuario para proponerle nuevos artistas y estilos musicales que quizás todavía no conoce.</p></article><article class="ab-q" style="--c:var(--nar)"><h3>¿Quién?</h3><p>Está dirigida a personas que escuchan música habitualmente, tienen sus artistas y géneros favoritos y suelen repetir las mismas canciones, pero que también tienen curiosidad por descubrir música diferente. Especialmente, personas que utilizan plataformas como Spotify y están acostumbradas a escuchar recomendaciones, aunque muchas veces acaban volviendo a lo que ya conocen.</p></article><article class="ab-q" style="--c:var(--azul)"><h3>¿Por qué?</h3><p>Aunque hoy en día tenemos acceso a una enorme variedad de música, muchas veces terminamos escuchando siempre los mismos artistas y canciones. UNLOOP nace para cuestionar este hábito y demostrar que hay muchísima música por descubrir más allá de nuestros gustos habituales.</p></article><article class="ab-q" style="--c:var(--lila)"><h3>¿Cómo?</h3><p>A través de una encuesta integrada en la web, el usuario indica sus gustos y preferencias musicales. A partir de esa información, UNLOOP plantea un recorrido de descubrimiento dividido en tres niveles: Familiar Territory, con artistas similares a los que ya escucha; Crossover, con propuestas que combinan elementos conocidos con otros diferentes; y Out of Comfort, con artistas y estilos más alejados de sus preferencias habituales.</p></article></div>
+  </div></div>
 
-    <!-- Mi espacio conectado · novedades y playlists de Spotify -->
-    <section class="account-section" id="account-panel" hidden><div class="section-bar"><span>UNLOOP</span><h2>MI ESPACIO</h2></div><div class="account-heading"><div><p class="account-kicker">TU MÚSICA, A TU MANERA</p><h3>Hola, <span id="account-name">melómana</span>.</h3></div><button type="button" id="logout-button" class="back-button">CERRAR SESIÓN</button></div><div class="account-toolbar"><p id="spotify-link-status">Conecta Spotify para guardar y ver tus loops personales.</p><button type="button" id="connect-spotify-from-account" class="next-button">CONECTAR SPOTIFY <span>↗</span></button><button type="button" id="create-from-tops" class="next-button" hidden>CREAR Y GUARDAR UN NUEVO LOOP <span>↗</span></button></div><div class="account-columns"><section><h4>LOOPS GUARDADOS</h4><div id="saved-loop-list" class="account-list"><p class="empty-account">Conecta Spotify para ver tus loops guardados.</p></div></section><section><h4>NOVEDADES DE TUS ARTISTAS</h4><div id="artist-news" class="account-list"><p class="empty-account">Las novedades aparecerán aquí a partir de los artistas de tus loops.</p></div></section></div><section class="concerts-panel"><div><h4>PRÓXIMOS CONCIERTOS</h4><p>Busca fechas en una ciudad para los artistas que ya loopeaste.</p></div><form id="concert-form"><label class="sr-only" for="concert-city">Ciudad</label><input id="concert-city" type="text" placeholder="Ciudad · ej. Barcelona"><button type="submit" class="next-button">BUSCAR <span>↗</span></button></form><div id="concert-results" class="concert-results"><p class="empty-account">Añade tu clave de Ticketmaster a config.js para activar la búsqueda de conciertos.</p></div></section></section>
+  <div class="band"><div class="wrap">
+    <div class="ab-head"><h2>Tres niveles para salir del bucle</h2><p class="lead">Cada descubrimiento está a una distancia distinta de lo que ya escuchas.</p></div>
+    <div class="ab-lv">
+      <div style="background:var(--nar)"><span class="ab-n">01</span><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="18" fill="#000"/><circle cx="50" cy="50" r="30" fill="none" stroke="#000" stroke-width="3"/></svg><h3>Familiar Territory</h3><p>Artistas parecidos a los que ya escuchas. Un primer paso fuera, sin sustos.</p></div>
+      <div style="background:var(--rosa)"><span class="ab-n">02</span><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="12" fill="#000"/><circle cx="50" cy="50" r="28" fill="none" stroke="#000" stroke-width="3"/><circle cx="50" cy="50" r="42" fill="none" stroke="#000" stroke-width="3" stroke-dasharray="6 6"/></svg><h3>Crossover</h3><p>Mezclas entre lo que conoces y algo distinto: géneros vecinos, otros idiomas.</p></div>
+      <div style="background:var(--azul);color:#fff"><span class="ab-n">03</span><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="22" cy="50" r="8" fill="#fff"/><circle cx="22" cy="50" r="16" fill="none" stroke="#fff" stroke-width="3"/><circle cx="82" cy="38" r="13" fill="#fff"/><path d="M38 50 Q55 30 68 38" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 5"/></svg><h3>Out of Comfort</h3><p>Música alejada de tus gustos habituales. Aquí está lo que nunca habrías buscado.</p></div>
+    </div>
+    <div class="ends" style="margin-top:16px"><span>← Zona de confort</span><span>Lo desconocido →</span></div>
+  </div></div>
 
-    <!-- Pie · Onda de UNLOOP y regreso al inicio -->
-    <div class="footer-wave" aria-hidden="true"><svg viewBox="0 0 1200 280" preserveAspectRatio="none"><defs><linearGradient id="footer-wave-spectrum" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ff4fb7"/><stop offset=".2" stop-color="#ff891e"/><stop offset=".36" stop-color="#ffe327"/><stop offset=".52" stop-color="#ff39be"/><stop offset=".7" stop-color="#7b31ff"/><stop offset=".84" stop-color="#142bff"/><stop offset="1" stop-color="#ff42c8"/></linearGradient></defs><g class="footer-wave-lines" fill="none" stroke="url(#footer-wave-spectrum)" stroke-width="2.4"><path d="M0 142 C85 142 95 140 145 140 S190 110 250 137 S310 190 355 142 S410 139 455 140 S500 193 545 145 S600 134 644 140 S690 208 740 145 S795 119 845 140 S890 225 940 143 S1005 120 1045 140 S1110 148 1200 142"/><path d="M0 142 C85 142 95 141 145 141 S190 117 250 138 S310 179 355 142 S410 140 455 141 S500 180 545 145 S600 136 644 141 S690 192 740 145 S795 124 845 141 S890 210 940 143 S1005 125 1045 141 S1110 147 1200 142"/><path d="M0 142 C85 142 95 139 145 139 S190 101 250 136 S310 202 355 142 S410 138 455 139 S500 204 545 145 S600 132 644 139 S690 222 740 145 S795 112 845 139 S890 241 940 143 S1005 115 1045 139 S1110 149 1200 142"/><path d="M0 142 C85 142 95 137 145 137 S190 90 250 135 S310 214 355 142 S410 136 455 137 S500 219 545 145 S600 127 644 137 S690 239 740 145 S795 105 845 137 S890 258 940 143 S1005 108 1045 137 S1110 153 1200 142"/><path d="M0 142 C85 142 95 135 145 135 S190 80 250 133 S310 229 355 142 S410 134 455 135 S500 233 545 145 S600 122 644 135 S690 255 740 145 S795 98 845 135 S890 270 940 143 S1005 100 1045 135 S1110 156 1200 142"/></g><path d="M0 142 H1200" stroke="#fff" stroke-opacity=".7" stroke-width="1"/></svg></div>
-    <footer id="sobre"><a class="footer-logo" href="#inicio" aria-label="UNLOOP, volver al inicio"><img src="assets/unloop-logo.png" alt="UNLOOP"></a><p>BREAK THE LISTENING LOOP.</p><a href="#inicio">VOLVER ARRIBA ↑</a></footer>
-  </main>
-  <dialog class="path-quiz-dialog" id="path-quiz-dialog" aria-labelledby="path-quiz-title">
-    <button type="button" class="path-quiz-close" id="path-quiz-close" aria-label="Cerrar">×</button>
-    <p class="result-kicker" id="path-quiz-kicker">ENCUESTA EXPRESS · 2 PREGUNTAS</p>
-    <h2 id="path-quiz-title">Encuentra otro ángulo.</h2>
-    <p class="path-quiz-intro" id="path-quiz-intro">Dos decisiones rápidas y una selección musical nueva.</p>
-    <div class="mood-interaction" aria-hidden="true"><div class="mood-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="mood-selection-caption">Elige un sonido y un estado de ánimo. La onda seguirá tu selección.</p></div>
-    <form id="path-quiz-form">
-      <fieldset class="path-quiz-question"><legend id="path-genre-question">¿Qué sonido te apetece explorar?</legend><div class="choice-grid path-genre-grid"><label><input type="checkbox" name="path-genre" value="Pop"><span>Pop</span></label><label><input type="checkbox" name="path-genre" value="Indie"><span>Indie</span></label><label><input type="checkbox" name="path-genre" value="R&amp;B"><span>R&amp;B / Soul</span></label><label><input type="checkbox" name="path-genre" value="Electrónica"><span>Electrónica</span></label><label><input type="checkbox" name="path-genre" value="Hip-hop"><span>Hip-hop</span></label><label><input type="checkbox" name="path-genre" value="Rock"><span>Rock</span></label><label><input type="checkbox" name="path-genre" value="Jazz"><span>Jazz</span></label><label><input type="checkbox" name="path-genre" value="Sorpresa"><span>¡Sorpréndeme!</span></label></div></fieldset>
-      <fieldset class="path-quiz-question"><legend id="path-mood-question">¿Qué quieres sentir al escuchar?</legend><div class="choice-grid path-mood-grid"><label><input type="radio" name="path-mood" value="Desconectar"><span>Calma</span></label><label><input type="radio" name="path-mood" value="Energía"><span>Energía</span></label><label><input type="radio" name="path-mood" value="Inspiración"><span>Inspiración</span></label><label><input type="radio" name="path-mood" value="Movimiento"><span>Movimiento</span></label></div></fieldset>
-      <fieldset class="path-quiz-question quick-repeat-field" hidden><legend>¿Qué artista tienes más en repeat?</legend><input id="repeat-artist-seed" name="repeat-artist" type="text" placeholder="Ej. Rosalía" autocomplete="off"></fieldset>
-      <fieldset class="path-quiz-question quick-repeat-field" hidden><legend>¿Cuánto repites las mismas canciones?</legend><div class="choice-grid path-mood-grid"><label><input type="radio" name="repeat-frequency" value="Mucho"><span>Muchísimo</span></label><label><input type="radio" name="repeat-frequency" value="A veces"><span>A veces</span></label><label><input type="radio" name="repeat-frequency" value="Poco"><span>Poco</span></label></div></fieldset>
-      <fieldset class="path-quiz-question quick-repeat-field" hidden><legend>¿Cuánto quieres salir de tu bucle?</legend><input id="path-distance-slider" type="range" min="0" max="2" step="1" value="1" aria-label="Distancia de descubrimiento"><div class="distance-slider-labels"><span>Un poco</span><span>Bastante</span><span>Llévame lejos</span></div></fieldset>
-      <label class="path-language-label" for="path-language">IDIOMA</label><select id="path-language" class="path-language"><option value="Cualquier idioma">Me da igual</option><option value="Español">Español</option><option value="Inglés">Inglés</option><option value="Otros idiomas">Otros idiomas</option></select>
-      <p id="path-quiz-error" class="form-error" role="alert"></p><button type="submit" class="next-button path-quiz-submit">ENCUENTRA MI SIGUIENTE LOOP <span>↗</span></button>
-    </form>
-    <section id="path-quiz-results" class="path-quiz-results" hidden><h3 id="path-result-heading">Tus descubrimientos</h3><div class="result-stage"><div class="cover-carousel" id="path-track-recommendations"></div><div class="preview-player path-preview-player"><button type="button" class="player-skip" id="path-player-prev" aria-label="Canción anterior">◀</button><div class="player-copy"><strong id="path-player-title">Tu próxima canción</strong><span id="path-player-artist">UNLOOP</span><div class="player-progress"><i id="path-player-progress"></i></div><small id="path-player-status">REPRODUCTOR SPOTIFY</small></div><button type="button" class="player-toggle" id="path-player-toggle">↗</button><button type="button" class="player-skip" id="path-player-next">▶▶</button><a id="path-player-link" class="player-open" href="#" target="_blank" rel="noopener noreferrer">SPOTIFY ↗</a><audio id="path-preview-audio" preload="none"></audio></div><iframe id="path-spotify-embed" class="spotify-embed" title="Reproductor de Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div><div class="path-mini-results"><section><h4>ÁLBUMES</h4><div class="mini-card-list" id="path-album-recommendations"></div></section><section><h4>ARTISTAS</h4><div class="mini-card-list" id="path-artist-recommendations"></div></section></div><button type="button" id="path-save-loop-button" class="next-button">AÑADIR A MI PLAYLIST DE SPOTIFY <span>↗</span></button><p id="path-save-loop-message" class="form-error" aria-live="polite"></p><button type="button" id="path-quiz-restart" class="back-button">PROBAR OTRA VEZ ↺</button></section>
-  </dialog>
-  <!-- Acceso y registro -->
-  <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-title">
-    <div class="login-content"><button class="login-close" id="login-close" aria-label="Cerrar">×</button><img class="login-logo" src="assets/unloop-logo.png" alt="UNLOOP"><h2 id="login-title">¡HOLA DE NUEVO!</h2><p class="login-provider-note">Elige un servicio; si necesitas crear una cuenta, podrás hacerlo allí y volverás a UNLOOP. Apple ID es también la cuenta que usas con Apple Music.</p><form id="login-form"><label for="login-email">CORREO ELECTRÓNICO</label><input id="login-email" type="email" placeholder="tu@email.com" required><button class="login-continue" type="submit">CONTINUAR</button></form><div class="social-login"><button type="button" data-provider="Google"><svg class="social-icon google-icon" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3l5.8-5.8A19.4 19.4 0 0 0 24 4 20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12z"/></svg>CONTINUAR CON GOOGLE</button><button type="button" data-provider="Apple"><svg class="social-icon apple-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.2c.02 2.16 1.9 2.88 1.92 2.89-.02.05-.3 1.04-.99 2.06-.6.88-1.23 1.75-2.22 1.77-.97.02-1.28-.57-2.39-.57-1.1 0-1.45.55-2.37.59-.95.04-1.67-.95-2.27-1.82-1.24-1.8-2.19-5.08-.92-7.29a3.5 3.5 0 0 1 2.96-1.8c.92-.02 1.79.62 2.36.62.57 0 1.62-.77 2.73-.66.47.02 1.8.19 2.66 1.43-.07.04-1.59.93-1.57 2.78ZM14.58 5.9c.5-.6.84-1.43.74-2.26-.72.03-1.6.48-2.11 1.08-.46.53-.87 1.37-.76 2.17.8.06 1.62-.4 2.13-.99Z"/></svg>CONTINUAR CON APPLE ID</button><button type="button" data-provider="Instagram"><svg class="social-icon instagram-icon" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig-gradient" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffd600"/><stop offset=".45" stop-color="#ff0069"/><stop offset="1" stop-color="#7638fa"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig-gradient)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="white" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="white" stroke-width="1.8"/><circle cx="17" cy="7" r="1" fill="white"/></svg>CONTINUAR CON INSTAGRAM</button></div><p class="login-message" id="login-message" aria-live="polite"></p><button class="login-signup" type="button" id="signup-button">¿NO TIENES CUENTA?</button></div>
-  </dialog>
-  <script src="javascript/config.js?v=20261214b"></script>
-  <script src="javascript/artist-autocomplete.js?v=20261215a"></script>
-  <script src="javascript/script.js?v=20261214f"></script>
-  <script src="javascript/home-interactions.js?v=20261214h"></script>
-  <script src="javascript/menu.js?v=20261214a"></script>
-  <script src="javascript/spotify.js?v=20261215a"></script>
-  <script type="module" src="javascript/auth.js?v=20261209b"></script>
+  
+  </div></div>
+
+  <div><div class="ticker" aria-label="Palabras clave de UNLOOP"><div id="tick"></div></div>
+  </div>
+
+  <div class="ab-cta"><div class="wrap">
+    <h2>¿Sales del bucle?</h2>
+    <div class="rowbtns"><a class="btn pri" href="#encuestas">Haz una encuesta</a><a class="btn o" href="#tocadiscos">Pincha en el tocadiscos</a></div>
+  </div></div>
+</section>
+
+<!-- ============ GÉNEROS ============ -->
+<section id="v-generos" class="view"><div class="page"><div class="wrap">
+  <p class="mut">Mapa musical</p>
+  <h1>Géneros</h1>
+  <p class="lead" style="margin:0">Así se reparten los 30 géneros de UNLOOP. Pulsa uno en el mapa o en la lista para ver sus artistas, los géneros que tiene al lado y los que quedan más lejos.</p>
+  <div class="gmap"><svg id="gmap" viewBox="0 0 1000 600" role="img" aria-label="Mapa de géneros: los géneros cercanos suenan parecido"></svg>
+    <div class="gmap-leg"><span><i style="border:3px solid #fff"></i>Género elegido</span><span><i style="border:3px solid var(--rosa)"></i>Tus géneros</span><span>El tamaño del círculo indica cuántos artistas hay. Cuanto más cerca, más se parecen.</span></div></div>
+  <div class="gpills" id="gpills"></div>
+  <div class="gsel" id="gsel"></div>
+</div></div></section>
+
+<!-- ============ NUEVOS ARTISTAS ============ -->
+<section id="v-nuevos" class="view">
+  <div class="page" style="padding-bottom:0;min-height:0"><div class="wrap">
+    <p class="mut">Artistas</p>
+    <h1>Artistas</h1>
+    <p class="lead" style="margin:0" id="ntext">Cada día, un artista distinto del catálogo. Y si quieres más, pide que te sorprenda.</p>
+    <div class="stats4" id="arstats"></div>
+    <div class="ar-feat" id="nday"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="ab-head"><h2>Esta semana en UNLOOP</h2><p class="lead">Un artista distinto cada día. Vuelve mañana y descubre el siguiente.</p></div>
+    <div class="ar-week" id="arweek"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="ab-head"><h2>Sorpréndeme</h2><p class="lead">Tres artistas al azar, lo más lejos posible de lo que sueles escuchar. Pulsa las veces que quieras.</p></div>
+    <button class="btn pri" id="surp">Sorpréndeme</button>
+    <div class="row" id="nsurp"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="ab-head"><h2>Desde tu bucle</h2><p class="lead" id="arlvt">Artistas del catálogo ordenados por lo lejos que están de lo que escuchas.</p></div>
+    <div class="ar-lv" id="arlv"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="ab-head"><h2>Todo el catálogo</h2><p class="lead">Busca por nombre o filtra por género e idioma. Guarda con ♥ los que quieras escuchar.</p></div>
+    <div class="ar-filters"><input type="search" id="arq" placeholder="Buscar artista o canción" aria-label="Buscar artista o canción"><select id="arg" aria-label="Género"></select><select id="arl" aria-label="Idioma"></select></div>
+    <p class="mut" id="arc" style="margin:0 0 14px"></p>
+    <div class="ar-all" id="arall"></div>
+    <button class="btn o" id="armore" style="margin-top:16px" hidden>Ver más</button>
+  </div></div>
+</section>
+
+<!-- ============ PREGUNTAS ============ -->
+<section id="v-preguntas" class="view"><div class="page"><div class="wrap">
+  <p class="mut">Ayuda</p>
+  <h1>Preguntas frecuentes</h1>
+  <p class="lead" style="margin:0">Todo lo que te puede surgir usando UNLOOP. Si no está aquí, prueba directamente: no se rompe nada.</p>
+  <div class="faq2"><div class="acc">
+    <details open><summary style="font-size:clamp(20px,2.4vw,28px)">¿Qué es UNLOOP?</summary><p>Una web que parte de lo que ya escuchas y te propone artistas y canciones a tres distancias: cerca (Familiar Territory), a medio camino (Crossover) y lejos (Out of Comfort).</p></details>
+    <details><summary style="font-size:clamp(20px,2.4vw,28px)">¿Se guardan mis datos?</summary><p>Al crear tu cuenta guardamos tu nombre, tu email y tus respuestas para este proyecto de clase, y solo los ve la autora. El historial que subas se lee en tu navegador y no se envía a ningún sitio. <span hidden>No salen de tu navegador. Tus respuestas y tu lista se guardan solo en este dispositivo, y el historial que subas se lee aquí mismo sin enviarse a ningún sitio.</span></p></details>
+    <details><summary style="font-size:clamp(20px,2.4vw,28px)">¿Cómo elige los artistas?</summary><p>Cada género tiene un lugar en un mapa musical. UNLOOP mira dónde están tus géneros y busca artistas a distintas distancias de ahí, teniendo en cuenta también la energía y los idiomas que elijas.</p></details>
+    <details><summary style="font-size:clamp(20px,2.4vw,28px)">¿Puedo conectar mi Spotify, Apple Music o Amazon Music de verdad?</summary><p>En esta versión la conexión es una demo con un perfil de ejemplo. Para usar tus datos reales, descarga tu historial desde la app y súbelo en «Conecta tu app». La conexión directa es el siguiente paso del proyecto.</p></details>
+    <details><summary style="font-size:clamp(20px,2.4vw,28px)">Un artista que escucho no aparece, ¿pasa algo?</summary><p>El catálogo es de unos 140 artistas de 30 géneros. Si escribes uno que no está, elige también tus géneros en la encuesta y UNLOOP se orientará por ellos.</p></details>
+
+    <details><summary style="font-size:clamp(20px,2.4vw,28px)">¿Por qué tengo que crear una cuenta?</summary><p>Para que tus encuestas, tu índice de bucle, tu mood y tu lista se queden guardados y no tengas que empezar de cero cada vez. Basta con tu email: no hay contraseña.</p></details>
+    <details><summary style="font-size:clamp(20px,2.4vw,28px)">¿Qué son los tres niveles?</summary><p>Son tres distancias desde tu zona de confort. Familiar Territory: artistas parecidos a los tuyos. Crossover: mezclas con géneros vecinos u otros idiomas. Out of Comfort: música lejos de lo que sueles escuchar.</p></details>
+    <details><summary style="font-size:clamp(20px,2.4vw,28px)">¿Qué es el índice de bucle?</summary><p>Un número del 0 al 100 que sale del test «¿Cuánto repites?». Cuanto más alto, más cerrado está tu bucle de escucha.</p></details>
+    <details><summary style="font-size:clamp(20px,2.4vw,28px)">¿Cómo funciona el tocadiscos?</summary><p>Eliges de dónde salen las canciones (tus resultados, tu mood, tu lista, una playlist tuya o al azar), le das a start y mezclas de una a otra con «Mezclar con la siguiente» o con la barra de A a B. Los efectos y el scratch son para jugar.</p></details>
+    <details><summary style="font-size:clamp(20px,2.4vw,28px)">¿El tocadiscos pone la canción original?</summary><p>No. Genera un ritmo propio a partir de cada canción para que puedas mezclar. Para escuchar la canción de verdad, pulsa «Escuchar en Spotify».</p></details>
+    <details><summary style="font-size:clamp(20px,2.4vw,28px)">¿Puedo usar UNLOOP en el móvil?</summary><p>Sí, toda la web se adapta al móvil, también el tocadiscos: el scratch se hace arrastrando el disco con el dedo.</p></details>
+    <details><summary style="font-size:clamp(20px,2.4vw,28px)">¿Quién ha hecho UNLOOP?</summary><p>UNLOOP nace de una pregunta: por qué, con tanta música disponible, seguimos escuchando lo mismo. Si te interesa de dónde sale, lo explicamos en Investigación.</p></details>
+  </div>
+  <aside><a href="#encuestas" style="background:var(--rosa)"><b>Haz una encuesta</b>La forma más rápida de salir de tu bucle.</a><a href="#tocadiscos" style="background:var(--nar)"><b>Prueba el tocadiscos</b>Mezcla lo que te ha descubierto UNLOOP.</a><a href="#investigacion" style="background:var(--lila)"><b>Lee la investigación</b>De dónde sale todo esto.</a></aside>
+  </div>
+</div></div></section>
+</main>
+
+<section id="v-novedades" class="view">
+  <div class="page" style="padding-bottom:0;min-height:0"><div class="wrap">
+    <p class="mut">Novedades</p>
+    <h1>Novedades de tus artistas</h1>
+    <p class="lead" style="margin:0" id="novlead">Lo último que han sacado y dónde mirar si tienen conciertos cerca.</p>
+  <p class="gnote" data-guest hidden><span>Estás como invitado: aquí salen artistas de ejemplo. Con tu cuenta y tu Spotify verías los de tus artistas.</span><button data-tocuenta>Crear mi cuenta</button></p>
+    <div class="nov-con" id="novcon" hidden></div>
+    <div class="stats4" id="novstats"></div>
+    <form class="nov-add" id="novadd" autocomplete="off"><label for="novin">Sigue a un artista</label><div><input id="novin" type="text" placeholder="Escribe un artista, por ejemplo Rosalía"><button class="btn" type="submit">Seguir</button></div></form>
+    <div class="nov-chips" id="novchips"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="ab-head"><h2>Últimos lanzamientos</h2><p class="lead" id="novrl">Álbumes y singles más recientes de los artistas que escuchas.</p></div>
+    <div class="nov-rel" id="novrel"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="ab-head"><h2>Próximos conciertos</h2><p class="lead">Mira si tus artistas tocan cerca. Te llevamos directo a su página en Songkick, Bandsintown y Ticketmaster, donde están las fechas actualizadas.</p></div>
+    <div class="nov-gig" id="novgig"></div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="ab-head"><h2>Noticias y vídeos</h2><p class="lead">Lo último que se ha publicado de tus artistas: noticias, entrevistas y vídeos nuevos.</p></div>
+    <div class="nov-gig" id="novnews"></div>
+  </div></div>
+</section>
+<section id="v-admin" class="view"><div class="page"><div class="wrap">
+  <p class="mut">Solo para la autora</p>
+  <h1>Registros de UNLOOP</h1>
+  <p class="lead" style="margin:0">Todas las personas que se han registrado, con sus datos y sus respuestas. Descárgalo como Excel cuando quieras.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><button class="btn pri" id="admxl">Descargar Excel (.xlsx)</button><button class="btn" id="admre">Actualizar</button></div>
+  <p class="mut" id="admst" role="status" style="margin-top:16px"></p>
+  <div class="adm-wrap" id="admw" hidden><table class="adm-t" id="admt"></table></div>
+</div></div></section>
+<footer>
+  <div class="fline" aria-hidden="true"></div>
+  <div class="wrap fwrap">
+    <a href="#inicio" class="flogo" aria-label="UNLOOP, ir al inicio"><span class="mark fmark"><img id="flogoimg" alt=""><span>UNLOOP</span></span><span class="ftag">Break the<br>listening loop.</span></a>
+    <nav class="fnav" aria-label="Pie de página">
+      <a href="#encuestas"><i style="background:var(--rosa)"></i>Encuestas</a><a href="#tocadiscos"><i style="background:var(--nar)"></i>Tocadiscos</a><a href="#novedades"><i style="background:var(--rosa)"></i>Novedades</a><a href="#nuevos"><i style="background:var(--ama)"></i>Artistas</a><a href="#generos"><i style="background:var(--lila)"></i>Géneros</a><a href="#mi-lista"><i style="background:var(--azul)"></i>Mi lista</a>
+    </nav>
+    <button class="ftop" id="ftop" aria-label="Volver arriba">↑</button>
+  </div>
+  <div class="wrap fbot2"><span>© 2026 UNLOOP · Catálogo de muestra de unos 140 artistas</span><span class="flinks"><a href="#about">Sobre UNLOOP</a><a href="#investigacion">Investigación</a><a href="#preguntas">Preguntas</a><a href="#admin">Registros (autora)</a></span></div>
+</footer>
+
+<script src="javascript/unloop.js"></script>
 </body>
 </html>

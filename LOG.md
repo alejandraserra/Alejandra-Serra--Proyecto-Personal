@@ -194,4 +194,8 @@ Aprendido: [La portada cargaba `artist-autocomplete.js` y `prototipo.css`, que n
 
 ## [15/12] · [Orden del repositorio]
 Criterio: [Aplicar la corrección del profesor: JavaScript en `javascript/`, CSS en `css/` y `.md` con función clara, sin cambiar el formato de las fichas. ✅]
-Aprendido: [Se movieron los diez `.js` y los cinco `.css` y se actualizaron sus rutas en todas las páginas; se revisaron en ordenador y móvil sin archivos que falten. Se borraron `logo.md` (un registro de sesiones antiguo, sustituido por LOG.md), la carpeta `unloop tona` (copias de las fichas de la versión TONA) y `artistas.html` (vacía y sin enlaces). El README incluye ahora la estructura de carpetas.]
+Aprendido: [Se movieron los diez `.js` y los cinco `.css` y se actualizaron sus rutas en todas las páginas; se revisaron en ordenador y móvil sin archivos que falten. Se borraron `logo.md` (un registro de sesiones antiguo, sustituido por LOG.md), la carpeta con copias antiguas de las fichas y `artistas.html` (vacía y sin enlaces). El README incluye ahora la estructura de carpetas.]
+
+## [15/12] · [Estética de Figma y apartados completos]
+Criterio: [Seguir las capturas de la memoria de Figma y completar Encuestas, Tocadiscos y Novedades. ✅ · registro de la URL en Spotify pendiente]
+Aprendido: [La web se reunió en `index.html`, `css/unloop.css` y `javascript/unloop.js` con la composición de las capturas; logo e icono de Spotify pasan a `assets/`. Se retiraron las páginas anteriores (Descubre, Cómo funciona, Sobre el proyecto, Novedades y Estudio) y su código. Novedades añade «Sigue a un artista», Bandsintown y un bloque de noticias y vídeos; Novedades entra en el menú principal. Revisado en ordenador, tableta y móvil sin errores. El inicio de sesión con Spotify necesita que la URL de la web esté en Redirect URIs.]

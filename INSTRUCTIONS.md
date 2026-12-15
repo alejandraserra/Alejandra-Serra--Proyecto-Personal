@@ -291,3 +291,21 @@ NO SIRVE SI:
 - [Se reescriben las fichas o se cambia su formato.]
 
 LO SABRÉ PORQUE: [Al abrir el repositorio se entiende la estructura de un vistazo y la web publicada funciona igual que antes.]
+
+## [15/12] · [Estética del Figma, encuestas, tocadiscos y novedades]
+
+QUIERO: [Que la web siga la estética de las capturas de la memoria de Figma y tenga tres apartados completos: encuestas para salir del bucle, un tocadiscos para mezclar canciones y novedades de mis artistas.]
+
+SERÁ BUENO SI:
+- [La entrada, la portada, la encuesta, los resultados y Mi lista se ven como en las capturas de Figma.]
+- [Hay varias encuestas y cada una devuelve una propuesta para salir del bucle.]
+- [El tocadiscos deja mezclar canciones de las encuestas, de las recomendaciones o de una búsqueda propia.]
+- [Novedades muestra lanzamientos, conciertos y noticias de mis artistas y deja seguir a otros.]
+- [Encuestas, Tocadiscos y Novedades están en el menú principal.]
+- [El código sigue separado en `css/` y `javascript/`.]
+
+NO SIRVE SI:
+- [Se presenta como conectada una función que necesita Spotify sin haber iniciado sesión.]
+- [El repositorio vuelve a llenarse de archivos sueltos.]
+
+LO SABRÉ PORQUE: [Puedo entrar, hacer una encuesta, pinchar canciones en el tocadiscos y ver las novedades de un artista que sigo, en ordenador y en móvil.]
