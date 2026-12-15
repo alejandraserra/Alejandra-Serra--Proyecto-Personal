@@ -242,6 +242,7 @@ function push(f){if(!ME||window.__guest)return;Object.assign(ME,f);keepLocal();d
   $('#r-gen').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const on=b.getAttribute('aria-pressed')==='true';if(!on&&$$('#r-gen [aria-pressed=true]').length>=3){$('#gstat').textContent='Puedes elegir hasta 3 géneros.';return}b.setAttribute('aria-pressed',!on);$('#gstat').textContent=''});
   const tab=t=>{$$('.gtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.gt===t));$('#greg').hidden=t!=='reg';$('#glog').hidden=t!=='log';$('#gstat').textContent='';(t==='reg'?$('#r-nombre'):$('#l-email')).focus()};
   $$('.gtabs button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.gt)));
+  $$('[data-gt-go]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.gtGo)));
   const showWho=()=>{$('#gwho').hidden=false;$('#gforms').hidden=true;$('#gname').textContent=ME.nombre;$('#gsub').textContent='Hola de nuevo. Entra con tu cuenta o cambia de persona.';$('#gcont').focus()};
   $('#gother').addEventListener('click',()=>{$('#gwho').hidden=true;$('#gforms').hidden=false;$('#gsub').textContent='Crea tu cuenta o inicia sesión con tu email.';tab('log')});
   const enter=(first)=>{ss.set('unloop.in',ME.id);gate.hidden=true;intro.classList.add('out');document.body.classList.remove('gated');setTimeout(()=>{intro.remove();gate.remove()},950);
@@ -287,7 +288,7 @@ function push(f){if(!ME||window.__guest)return;Object.assign(ME,f);keepLocal();d
     if(d.login==='ok'&&d.user){ME=Object.assign({},loc||{},d.user,{id,clave:k});keepLocal();dbWrite(false);enter(false);return}
     if(d.login==='bad'){st.textContent='La contraseña no es correcta.';$('#l-pass').select();return}
     if(loc){ME=Object.assign(loc,{clave:k});keepLocal();dbWrite(false);enter(false);return}
-    st.textContent=d.login==='none'?'No hay ninguna cuenta con ese email. Créala en «Regístrate».':d.err==='old'?'La hoja de registros todavía no tiene el inicio de sesión activado (hay que actualizar el script).':'No se ha podido comprobar tu cuenta. Revisa la conexión y vuelve a probar.'});
+    st.textContent=d.login==='none'?'No hay ninguna cuenta con ese email. Créala en «Regístrate» (también ahí eliges tu contraseña).':d.err==='old'?'La hoja de registros todavía no tiene el inicio de sesión activado (hay que actualizar el script).':'No se ha podido comprobar tu cuenta. Revisa la conexión y vuelve a probar.'});
   if(SP_RET){gate.hidden=false;$('#gforms').hidden=true;const box=$('#gsp');box.hidden=false;box.innerHTML='<div class="gsp-top"><span class="sdot2"></span><div><strong>Conectando con Spotify…</strong><span>Leyendo tus artistas más escuchados</span></div></div><div class="gbar"><i style="width:70%"></i></div>';
     spFinish().then(spConnected).catch(err=>{box.hidden=true;$('#gforms').hidden=false;$('#gstat').textContent=err.message});}
   else setTimeout(()=>{gate.hidden=false;if(ME)showWho();else $('#gspot').focus()},reduce?0:1100);

@@ -31,7 +31,7 @@
       <form class="gf" id="greg" novalidate hidden>
         <label>Nombre<input type="text" id="r-nombre" autocomplete="given-name" required maxlength="60"></label>
         <label>Email<input type="email" id="r-email" autocomplete="email" required maxlength="120"></label>
-        <label>Contraseña <span class="gmin">(mínimo 6 caracteres)</span><input type="password" id="r-pass" autocomplete="new-password" required minlength="6" maxlength="80"></label>
+        <label>Crea una contraseña <span class="gmin">(mínimo 6 caracteres)</span><input type="password" id="r-pass" autocomplete="new-password" required minlength="6" maxlength="80"></label>
         <label>¿Con qué app escuchas música?<select id="r-app"><option value="">Elige</option><option>Spotify</option><option>Apple Music</option><option>Amazon Music</option><option>YouTube Music</option><option>Otra</option></select></label>
         <div class="g2">
           <label>Edad<select id="r-edad"><option value="">Elige</option><option>Menos de 18</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45 o más</option></select></label>
@@ -44,7 +44,9 @@
       <form class="gf" id="glog" novalidate hidden>
         <label>Email<input type="email" id="l-email" autocomplete="email" required maxlength="120"></label>
         <label>Contraseña<input type="password" id="l-pass" autocomplete="current-password" required maxlength="80"></label>
+        <p class="gfine" style="margin:0">Si te registraste antes de que hubiera contraseña o entraste con Spotify, escribe la que quieras: se guardará como tu contraseña.</p>
         <button class="gsub" type="submit">Entrar</button>
+        <p class="gfine" style="margin:0;text-align:center">¿No tienes cuenta? <button type="button" class="glink" data-gt-go="reg" style="display:inline;padding:0">Regístrate</button></p>
       </form>
       <div class="ganon">
         <div class="gwarn"><b>Entrar como anónimo</b><p>Puedes usar toda la web sin registrarte, pero <strong>tus respuestas no se guardan y las recomendaciones de las encuestas no serán tan exactas</strong>, porque no sabemos lo que escuchas.</p></div>
