@@ -358,3 +358,18 @@ NO SIRVE SI:
 - [Los enlaces de Novedades llevan al perfil del artista.]
 
 LO SABRÉ PORQUE: [Cargo una canción en A y otra en B, mezclo de una a otra, me muevo por la canción con la barra y abro la última canción de un artista desde Novedades.]
+
+## [15/12] · [Móvil, iPad, ordenador y tocadiscos más sencillo]
+
+QUIERO: [Que la web funcione bien en móvil, iPad y ordenador, también al hacer pequeña la ventana, y que el tocadiscos sea más sencillo y esté explicado.]
+
+SERÁ BUENO SI:
+- [Ninguna página se sale de la pantalla ni se solapa con el menú, de 320 a 1920 píxeles de ancho.]
+- [El tocadiscos suena también en Safari, iPhone e iPad.]
+- [El tocadiscos explica en tres pasos cómo se usa y esconde los controles avanzados hasta que se piden.]
+
+NO SIRVE SI:
+- [Hay que hacer zoom o desplazarse de lado para usar una página (salvo los mapas, que avisan de que se deslizan).]
+- [Un plato no suena al pulsar A, B o «Poner».]
+
+LO SABRÉ PORQUE: [Abro la web en el móvil, el iPad y el ordenador, estrecho la ventana y todo sigue en su sitio; pongo una canción en A y suena.]

@@ -781,3 +781,32 @@ div.rel{cursor:default}
 @media (max-width:1100px){.st-pad,.st-seq{grid-column:span 6}.st-recb{grid-column:span 12}}
 @media (max-width:720px){.st-pad,.st-seq,.st-recb{grid-column:span 12}}
 @media (max-width:520px){.qi .sp{font-size:0;padding:8px 10px}.qi .sp::before{content:"♫ ↗";font-size:12px}}
+
+/* Uso en móvil, tableta y ventanas estrechas */
+.swipe{display:none;font-size:13px;color:var(--ama);margin:0 0 8px}
+@media (max-width:760px){.swipe{display:block}}
+.dk-btns{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}
+.dk-btns button{white-space:nowrap;font-size:13px}
+.dk-btns .dk-play{font-size:14px}
+@media (max-width:360px){.dk-btns button{font-size:12px}}
+/* Tocadiscos sencillo: guía, pasos y controles avanzados ocultos */
+.dj-guide{list-style:none;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dj-guide li{background:var(--g1);border-radius:22px;padding:18px;display:grid;gap:6px;align-content:start}
+.dj-guide b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--rosa);color:#fff;font-family:var(--h);font-weight:400}
+.dj-guide li:nth-child(2) b{background:var(--nar);color:#000}.dj-guide li:nth-child(3) b{background:var(--azul)}
+.dj-guide strong{font-family:var(--h);font-weight:400;font-size:19px}
+.dj-guide span{font-size:15px;color:var(--mut);line-height:1.45}
+.ldx{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#000;font-family:var(--h);font-size:12px;vertical-align:1px}
+.st-lib2{margin:0 0 14px}
+.dj-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.dj-h{display:flex;align-items:center;gap:10px;font-size:clamp(20px,2vw,26px);margin:0}
+.dj-h i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#000;font-family:var(--h);font-size:14px}
+.dj-more{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:15px}
+.dj-more[aria-pressed=true]{background:#fff;color:#000}
+.mx-help{font-size:12px;color:var(--mut);margin:12px 0 0;line-height:1.4}
+.st.simple .dk-cues,.st.simple .dk .st-sl,.st.simple .dk .dk-chk,.st.simple [data-act=loop],.st.simple [data-act=sync],.st.simple .mx-ch,.st.simple .mx-adv,.st.simple #eqnote{display:none}
+.st.simple .dk-btns{grid-template-columns:2fr 1fr}
+@media (max-width:900px){.dj-guide{grid-template-columns:1fr}}
+@media (max-width:900px){.dj-guide{gap:8px}.dj-guide li{grid-template-columns:auto 1fr;column-gap:12px;row-gap:2px;padding:12px 14px}.dj-guide b{grid-row:span 2;width:30px;height:30px}.dj-guide strong{font-size:17px}.dj-guide span{font-size:14px}}
+h1,h2,h3{overflow-wrap:break-word}
+.how{overflow-wrap:anywhere}@media (max-width:480px){.how{padding:20px}}

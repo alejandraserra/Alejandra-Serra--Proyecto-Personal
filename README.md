@@ -9,11 +9,15 @@ Web de descubrimiento musical para salir del bucle de escuchar siempre lo mismo.
 - **Entrada**: las bolas de colores se quedan detrás mientras eliges cómo entrar: conectar Spotify, subir tu historial de Apple Music o Amazon Music, registrarte o iniciar sesión con tu email, o entrar como anónimo (no se guarda nada y las recomendaciones son menos exactas). Al entrar, las bolas desaparecen.
 - **Encuestas**: encuesta de descubrimiento (5 pasos: artistas, géneros, energía, idioma y distancia), «¿Cuánto repites?» (índice de bucle) y «¿Qué te apetece hoy?» (playlist según tu mood).
 - **Resultados**: tu bucle en el centro de un mapa y artistas en tres niveles: Familiar Territory, Crossover y Out of Comfort.
-- **Tocadiscos**: dos platos (A y B) y una mesa de mezclas. Cada plato tiene su canción a la vista, brazo para poner y parar, barra para moverte por la canción, bucle, tres memorias, velocidad y scratch. La mesa tiene graves, medios, agudos, filtro y volumen por plato, crossfader, mezcla automática y Auto DJ, seis efectos y vinilos de colores. Además: ocho pads, caja de ritmos de 16 pasos y grabación de la mezcla.
+- **Tocadiscos**: dos platos (A y B) y una mesa de mezclas, con una guía de tres pasos (elige, pon a sonar, mezcla). En el modo sencillo cada plato tiene su canción, brazo, barra de avance, «Poner» e «Inicio»; la mesa tiene crossfader, «Mezclar al otro plato», Auto DJ, efectos y vinilos. «Más controles» añade ecualizador y filtro por plato, bucle, memorias, igualar y velocidad. Además: pads, caja de ritmos y grabación de la mezcla.
 - **Novedades**: tus artistas y los que decidas seguir. De cada lanzamiento sale su canción más reciente: se escucha ahí mismo, se abre en Spotify o Apple Music o se lleva al tocadiscos. También conciertos (Songkick, Bandsintown y Ticketmaster) y noticias y vídeos nuevos.
 - **Fotos de artistas**: salen del catálogo público de Deezer y se muestran en duotono con los colores de UNLOOP y una de sus bolas, para que encajen con la estética.
 - **Explorar**: artista del día, catálogo de unos 140 artistas, mapa de géneros y Mi lista.
 - **Sobre UNLOOP**: el proyecto, la investigación y preguntas frecuentes.
+
+## Dispositivos
+
+La web se adapta a móvil, tableta (iPad en vertical y horizontal), portátil y pantallas grandes, y se reorganiza al estrechar la ventana. Revisada de 320 a 1920 píxeles de ancho.
 
 ## Estructura del repositorio
 
