@@ -391,8 +391,16 @@ function route(){let v=location.hash.slice(1);let quiz=null;if(v==='test-bucle'|
   $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   const SEC={encuestas:'encuestas',encuesta:'encuestas',empezar:'encuestas',importar:'encuestas',resultados:'encuestas',tocadiscos:'tocadiscos',generos:'explorar',nuevos:'explorar',novedades:'novedades','mi-lista':'explorar',about:'sobre',investigacion:'sobre',preguntas:'sobre'};$$('nav.top a.l').forEach(a=>a.classList.toggle('act',a.dataset.v===SEC[v]));
   if(v==='encuesta')renderQ();if(v==='importar')renderHow();if(v==='resultados'){if(!S.res)compute();renderRes()}if(v==='mi-lista')renderSaved();if(v==='about')renderAbout();if(v==='generos')renderGen();if(v==='nuevos')renderNew();if(v==='investigacion')renderRefs();if(v==='encuestas'){if(quiz){qz={t:quiz,i:0,a:[]};drawQuiz();setTimeout(()=>$('#quiz').scrollIntoView(),50)}else $('#quiz').innerHTML=''}if(v==='tocadiscos')djOpen();if(v==='encuestas')renderEnc();if(v==='mi-lista')renderSug();if(v==='inicio')renderToday();if(v==='admin')renderAdmin();if(v==='novedades')renderNov();if(typeof menu==='function')menu(false);
-  window.scrollTo(0,0)}
+  window.scrollTo({top:0,left:0,behavior:'instant'});requestAnimationFrame(rvScan)}
 addEventListener('hashchange',route);
+/* Aparición suave al bajar: cada bloque entra con un pequeño desplazamiento. Si el navegador no lo permite o la persona prefiere menos movimiento, todo se ve directamente. */
+const RV_SEL='.page .wrap>*,.band .wrap>*:not(.dj):not(.st-grid),.ab-ask p,.ab-cta h2,.ref2,.steps2>div,.bento>div,.ab-lv>div,.card,.lvl,.num,.enc-cards>*,.how>*';
+const RV_OK='IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rvIO=RV_OK?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:0.06,rootMargin:'0px 0px -4% 0px'}):null;
+function rowClamp(){const n=innerWidth<700?4:8;$$('.row').forEach(r=>{const k=[...r.children].filter(c=>c.classList.contains('card'));if(r.dataset.cl==k.length+'|'+n)return;r.dataset.cl=k.length+'|'+n;let b=r.nextElementSibling;if(b&&b.classList.contains('rowmore'))b.remove();k.forEach((c,i)=>c.hidden=i>=n);if(k.length>n){b=document.createElement('button');b.type='button';b.className='btn o rowmore';b.textContent=`Ver ${k.length-n} más`;b.onclick=()=>{k.forEach(c=>c.hidden=false);b.remove()};r.after(b)}})}
+function rvScan(){rowClamp();if(!rvIO)return;$$(RV_SEL).forEach(el=>{if(el.dataset.rv||el.closest('#gate,#studio,nav,.dj,.st-grid,#dmenu,.qz'))return;el.dataset.rv='1';const sib=[...el.parentElement.children].filter(x=>x.dataset.rv);el.style.setProperty('--rvd',Math.min(sib.indexOf(el),4)*70+'ms');el.classList.add('rv');rvIO.observe(el)})}
+if(!rvIO){new MutationObserver(()=>rowClamp()).observe(document.body,{childList:true,subtree:true})}
+if(rvIO){let rvT;new MutationObserver(ms=>{if(ms.every(m=>m.target.closest&&m.target.closest('#studio,.dj,#gate,#viz')))return;clearTimeout(rvT);rvT=setTimeout(rvScan,60)}).observe(document.body,{childList:true,subtree:true})}
 
 /* ---------- import ---------- */
 let svc='spotify';
@@ -588,18 +596,8 @@ $('#burger').addEventListener('click',()=>menu(true));$('#fmx').addEventListener
 $('#dmenu').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dmenu').hidden){menu(false);$('#burger').focus()}});
 /* ---------- about ---------- */
-const PERS=[['Misión','Transformación','Animar a las personas a salir de su zona de confort musical y despertar su curiosidad por descubrir nuevos artistas, géneros y estilos musicales.',['#EEC800','#FF7D00'],150],
- ['Villano','Problema','El hábito de escuchar siempre los mismos artistas y canciones, teniendo muchísima música a nuestro alcance que todavía no conocemos.',['#FF7D00','#FF0EB8'],110],
- ['Superpoder','Enfoque único','Partir de los gustos musicales de cada persona para ofrecer una experiencia interactiva de descubrimiento. La idea es empezar por artistas similares a los que ya escucha e ir introduciendo propuestas cada vez más diferentes.',['#FF0EB8','#A43BF1'],170],
- ['Personas a salvar','Público','Personas que escuchan música habitualmente, que suelen escuchar los mismos artistas y canciones, pero que tienen interés en descubrir música nueva.',['#A43BF1','#2037DC'],140],
- ['Kriptonita','Limitaciones','La información que se obtiene depende de las respuestas de cada usuario. Además, no se puede asegurar que, por descubrir nuevos artistas, las personas vayan a cambiar sus hábitos musicales.',['#2037DC','#A43BF1'],120],
- ['Personalidad','Tono de voz','Cercana, curiosa, dinámica y un poco atrevida. Invita a experimentar y descubrir música nueva sin juzgar tus gustos ni hacerte sentir que tienes que cambiarlos.',['#EEC800','#FF0EB8'],105]];
-let pSel=0;
-function renderAbout(){ if(!$('#bolas')){if(!$('#abwave').innerHTML)$('#abwave').innerHTML=$('#wave').innerHTML.replace(/id="wg"/,'id="wg3"').replace(/url\(#wg\)/g,'url(#wg3)');const KW=[['Interactividad','#A43BF1'],['Conexiones musicales','#2037DC'],['Personalización','#FF7D00'],['Repetición','#FF0EB8'],['Descubrimiento musical','#EEC800'],['Zona de confort','#A43BF1'],['Hábitos de escucha','#2037DC'],['Curiosidad','#FF0EB8'],['Exploración','#EEC800'],['Diversidad musical','#FF7D00']];const s=KW.map(([w,c])=>`<span style="--c:${c}">${w}</span>`).join('');$('#tick').innerHTML=s+s;return} if(!$('#abwave').innerHTML)$('#abwave').innerHTML=$('#wave').innerHTML.replace(/id="wg"/,'id="wg3"').replace(/url\(#wg\)/g,'url(#wg3)'); $('#bolas').innerHTML=PERS.map(([n,,, [a,b],s],i)=>`<button class="bola" data-p="${i}" aria-pressed="${i===pSel}" style="width:${s}px;height:${s}px;background:radial-gradient(circle at 30% 30%,${a},${b})">${n}</button>`).join('');
-  const [n,t,x,[a]]=PERS[pSel]; $('#ptext').innerHTML=`<span class="pill"><i class="dot" style="background:${a}"></i>${t}</span><h3>${n}</h3><p style="margin:0;color:rgba(255,255,255,.85)">${x}</p>`;
-  const KW=[['Interactividad','#A43BF1'],['Conexiones musicales','#2037DC'],['Personalización','#FF7D00'],['Repetición','#FF0EB8'],['Descubrimiento musical','#EEC800'],['Zona de confort','#A43BF1'],['Hábitos de escucha','#2037DC'],['Curiosidad','#FF0EB8'],['Exploración','#EEC800'],['Diversidad musical','#FF7D00']];
-  const s=KW.map(([w,c])=>`<span style="--c:${c}">${w}</span>`).join(''); $('#tick').innerHTML=s+s; }
-$('#bolas')&&$('#bolas').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;pSel=+b.dataset.p;renderAbout()});
+function renderAbout(){ if(!$('#abwave').innerHTML)$('#abwave').innerHTML=$('#wave').innerHTML.replace(/id="wg"/,'id="wg3"').replace(/url\(#wg\)/g,'url(#wg3)');
+  if(!$('#tick').innerHTML){const KW=[['Interactividad','#A43BF1'],['Conexiones musicales','#2037DC'],['Personalización','#FF7D00'],['Repetición','#FF0EB8'],['Descubrimiento musical','#EEC800'],['Zona de confort','#A43BF1'],['Hábitos de escucha','#2037DC'],['Curiosidad','#FF0EB8'],['Exploración','#EEC800'],['Diversidad musical','#FF7D00']];const s=KW.map(([w,c])=>`<span style="--c:${c}">${w}</span>`).join('');$('#tick').innerHTML=s+s;} }
 /* ---------- genres ---------- */
 let gSel=null;
 function renderGen(){ if(!gSel){const p=(S.genres&&S.genres[0])||'pop';gSel=G[p]?p:'pop'}
@@ -612,25 +610,26 @@ function renderGen(){ if(!gSel){const p=(S.genres&&S.genres[0])||'pop';gSel=G[p]
    <div><span class="pill"><i class="dot" style="background:var(--azul)"></i>Lejos</span><p class="mut" style="margin:12px 0 0">Para salir del todo.</p><div class="chips">${others.slice(-4).reverse().map(k=>`<button class="pill" data-gg="${k}">${G[k][0]}</button>`).join('')}</div></div></div>`; }
 const gPal=['#FF7D00','#EEC800','#FF0EB8','#A43BF1','#2037DC'];
 function gMix(t){const i=Math.min(3,Math.floor(t*4)),f=t*4-i,a=gPal[i],b=gPal[i+1],c=k=>Math.round(parseInt(a.substr(k,2),16)*(1-f)+parseInt(b.substr(k,2),16)*f).toString(16).padStart(2,'0');return '#'+c(1)+c(3)+c(5)}
-let gPos=null;
-function genLayout(){if(gPos)return gPos;const K=Object.keys(G);const P={};K.forEach(k=>{const n=ART.filter(a=>a.g.includes(k)).length;P[k]={x:70+G[k][1]*8.6,y:60+G[k][2]*4.8,r:13+Math.sqrt(n)*4.2,w:G[k][0].length*7.4+22}});
+let gPos=null,gTall=null;const GW=()=>gTall?[420,960]:[1000,600];
+function genLayout(){const tall=innerWidth<700;if(gPos&&tall===gTall)return gPos;gTall=tall;const [W,H]=GW();const K=Object.keys(G);const P={};K.forEach(k=>{const n=ART.filter(a=>a.g.includes(k)).length;P[k]=tall?{x:50+G[k][2]*3.4,y:60+G[k][1]*8.9,r:11+Math.sqrt(n)*3.4,w:G[k][0].length*7.4+22}:{x:70+G[k][1]*8.6,y:60+G[k][2]*4.8,r:13+Math.sqrt(n)*4.2,w:G[k][0].length*7.4+22}});
   for(let it=0;it<160;it++){for(let i=0;i<K.length;i++)for(let j=i+1;j<K.length;j++){const a=P[K[i]],b=P[K[j]];const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;const need=Math.max(a.r+b.r+36,(a.w+b.w)/2+8);
       if(d<need&&Math.abs(dy)<a.r+b.r+40){const m=(need-d)/2,ux=dx/d,uy=dy/d;a.x-=ux*m;a.y-=uy*m*.8;b.x+=ux*m;b.y+=uy*m*.8}}
-    K.forEach(k=>{const p=P[k];p.x=Math.max(60,Math.min(940,p.x));p.y=Math.max(50,Math.min(520,p.y))})}
+    K.forEach(k=>{const p=P[k];p.x=Math.max(p.w/2+6,Math.min(W-p.w/2-6,p.x));p.y=Math.max(40,Math.min(H-80,p.y))})}
   return gPos=P}
 function drawGenMap(){const P=genLayout(),K=Object.keys(G),sel=gSel,sp=P[sel];
   const near=k=>K.filter(x=>x!==k).sort((a,b)=>dist(k,a)-dist(k,b)).slice(0,2);const edges=new Set();K.forEach(k=>near(k).forEach(o=>edges.add([k,o].sort().join('|'))));
   let defs='<filter id="gglow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter><filter id="gzone" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>';
   K.forEach(k=>{const t=G[k][1]/100,c1=gMix(Math.max(0,t-.1)),c2=gMix(Math.min(.999,t+.14));defs+=`<radialGradient id="go-${k}" cx="30%" cy="30%" r="80%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>`});
   let h=`<defs>${defs}</defs>`;
-  [[150,300,'#FF7D00'],[420,250,'#EEC800'],[520,330,'#FF0EB8'],[720,420,'#A43BF1'],[850,180,'#2037DC']].forEach(([x,y,c])=>h+=`<circle cx="${x}" cy="${y}" r="150" fill="${c}" opacity=".13" filter="url(#gzone)"/>`);
-  [[150,'Cerca'],[300,'A medio camino'],[460,'Lejos']].forEach(([r,t],i)=>{h+=`<circle class="gring" cx="${sp.x}" cy="${sp.y}" r="${r}" fill="none" stroke="rgba(255,255,255,${.22-i*.05})" stroke-dasharray="3 9"/>`;const ang=sp.x>500?Math.PI*1.18:-Math.PI*.18,tx=sp.x+Math.cos(ang)*r,ty=sp.y+Math.sin(ang)*r;if(tx>20&&tx<980&&ty>16&&ty<590)h+=`<text class="gringt" x="${tx}" y="${ty}" text-anchor="middle" transform="rotate(${(ang*180/Math.PI+90)%180-90} ${tx} ${ty})" dy="-6">${t}</text>`});
+  const [W,H]=GW(),sc=gTall?.62:1;$('#gmap').setAttribute('viewBox',`0 0 ${W} ${H}`);['#FF7D00','#EEC800','#FF0EB8','#A43BF1','#2037DC'].map((c,i)=>gTall?[210,110+i*185,c]:[120+i*190,i%2?220:380,c]).forEach(([x,y,c])=>h+=`<circle cx="${x}" cy="${y}" r="150" fill="${c}" opacity=".13" filter="url(#gzone)"/>`);
+  [[150*sc,'Cerca'],[300*sc,'A medio camino'],[460*sc,'Lejos']].forEach(([r,t],i)=>{h+=`<circle class="gring" cx="${sp.x}" cy="${sp.y}" r="${r}" fill="none" stroke="rgba(255,255,255,${.22-i*.05})" stroke-dasharray="3 9"/>`;const ang=sp.x>500?Math.PI*1.18:-Math.PI*.18,tx=sp.x+Math.cos(ang)*r,ty=sp.y+Math.sin(ang)*r;if(tx>20&&tx<W-20&&ty>16&&ty<H-10)h+=`<text class="gringt" x="${tx}" y="${ty}" text-anchor="middle" transform="rotate(${(ang*180/Math.PI+90)%180-90} ${tx} ${ty})" dy="-6">${t}</text>`});
   edges.forEach(e=>{const [a,b]=e.split('|'),on=a===sel||b===sel;h+=`<line x1="${P[a].x}" y1="${P[a].y}" x2="${P[b].x}" y2="${P[b].y}" stroke="${on?'#fff':'rgba(255,255,255,.16)'}" stroke-width="${on?1.6:1}" ${on?'':'stroke-dasharray="2 5"'}/>`});
   K.forEach(k=>{const p=P[k],isSel=k===sel,mine=S.genres.includes(k),c=gMix(G[k][1]/100),n=ART.filter(a=>a.g.includes(k)).length,lw=p.w,ly=p.y+p.r+12;
     h+=`<g class="gnode${isSel?' sel':''}" data-gg="${k}" tabindex="0" role="button" aria-label="${G[k][0]}, ${n} artistas">${isSel?`<circle cx="${p.x}" cy="${p.y}" r="${p.r+18}" fill="${c}" opacity=".7" filter="url(#gglow)"/>`:''}
       <circle class="gorb" cx="${p.x}" cy="${p.y}" r="${p.r}" fill="url(#go-${k})"/>${isSel?`<circle cx="${p.x}" cy="${p.y}" r="${p.r+6}" fill="none" stroke="#fff" stroke-width="2.5"/>`:mine?`<circle cx="${p.x}" cy="${p.y}" r="${p.r+6}" fill="none" stroke="#FF0EB8" stroke-width="2.5" stroke-dasharray="4 4"/>`:''}
       <rect x="${p.x-lw/2}" y="${ly}" width="${lw}" height="24" rx="12" fill="${isSel?'#fff':'rgba(0,0,0,.6)'}" stroke="${isSel?'#fff':'rgba(255,255,255,.18)'}"/><text x="${p.x}" y="${ly+16.5}" text-anchor="middle" class="glab" style="fill:${isSel?'#000':'#fff'}">${G[k][0]}</text></g>`});
   $('#gmap').innerHTML=h}
+addEventListener('resize',()=>{if($('#v-generos').classList.contains('on')&&(innerWidth<700)!==gTall)drawGenMap()});
 $('#v-generos').addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('g[data-gg]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 $('#v-generos').addEventListener('click',e=>{const g=e.target.closest('[data-gg]');if(g){gSel=g.dataset.gg;renderGen();$('#gsel').scrollIntoView({behavior:'smooth'});return}
   const b=e.target.closest('[data-save]');if(b){const i=+b.dataset.save.split(':')[1];toggleSave(cur.gen[i]);b.setAttribute('aria-pressed',isSaved(cur.gen[i].n))}});
