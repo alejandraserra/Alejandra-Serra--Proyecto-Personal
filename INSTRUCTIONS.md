@@ -342,3 +342,19 @@ NO SIRVE SI:
 - [La estética se aleja del negro y la paleta de UNLOOP.]
 
 LO SABRÉ PORQUE: [Puedo poner una canción con el brazo, cambiar el vinilo, activar efectos, tocar pads, crear un ritmo y descargar mi mezcla sin leer instrucciones.]
+
+## [15/12] · [Mesa de DJ con dos platos y canciones en Novedades]
+
+QUIERO: [Un tocadiscos mucho más completo, como you.dj, pero fácil: mover la barra, mezclar canciones de verdad y tener muchas opciones. En Novedades, ir a la última canción del artista, no a su perfil.]
+
+SERÁ BUENO SI:
+- [Hay dos platos con su canción a la vista y se puede mezclar de uno a otro con el crossfader o con un botón.]
+- [La barra de cada plato y el brazo mueven la canción; hay bucle, memorias, velocidad y scratch.]
+- [Cada plato tiene graves, medios, agudos, filtro y volumen.]
+- [En Novedades cada lanzamiento abre su canción, se puede escuchar ahí y llevar al tocadiscos.]
+
+NO SIRVE SI:
+- [Algún botón no hace nada o la mezcla corta la música de golpe.]
+- [Los enlaces de Novedades llevan al perfil del artista.]
+
+LO SABRÉ PORQUE: [Cargo una canción en A y otra en B, mezclo de una a otra, me muevo por la canción con la barra y abro la última canción de un artista desde Novedades.]
