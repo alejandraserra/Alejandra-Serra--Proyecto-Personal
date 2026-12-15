@@ -379,6 +379,15 @@
     }));
   }
 
+  async function searchArtists(queryText) {
+    const query = new URLSearchParams({ q: queryText, type: 'artist', limit: '6' });
+    const data = await spotify(`/search?${query}`);
+    return (data.artists?.items || []).filter(Boolean).map(artist => ({
+      name: artist.name,
+      image: artist.images?.[artist.images.length - 1]?.url || ''
+    }));
+  }
+
   async function searchTracks(queryText) {
     const query = new URLSearchParams({ q: queryText, type: 'track', limit: '12', market: 'ES' });
     const data = await spotify(`/search?${query}`);
@@ -534,7 +543,7 @@
     searchConcerts(document.querySelector('#concert-city').value.trim());
   });
 
-  window.UnloopSpotify = { isConnected, saveSurveyLoop, createAnotherLoop, searchConcerts, loadArtistNews, getPlaylistTracks, searchTracks, createMixPlaylist, logout, getSurveyRecommendations };
+  window.UnloopSpotify = { isConnected, saveSurveyLoop, createAnotherLoop, searchConcerts, loadArtistNews, getPlaylistTracks, searchTracks, searchArtists, createMixPlaylist, logout, getSurveyRecommendations };
   handleCallback();
   if (isConnected() && !new URLSearchParams(location.search).has('code')) loadAccount().catch(error => announce(error.message));
 })();
