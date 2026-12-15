@@ -255,3 +255,7 @@ Aprendido: [Los huecos venían de que la cabecera de cada página ocupaba toda l
 ## [16/12] · [Fotos en todas partes y espaciado del Figma en el tocadiscos]
 Criterio: [Que todas las canciones tengan portada y todos los artistas foto, sobre todo en el tocadiscos; que el texto de pads y efectos no se salga y que nada quede pegado, con el espaciado del Figma. ✅ · comprobar en el navegador real]
 Aprendido: [Algunas canciones se quedaban sin portada porque solo se guardaba si tenían muestra de audio y solo se buscaban las 16 primeras de la lista: ahora se buscan todas y la portada se guarda siempre. Para los artistas, Wikipedia se busca primero por el nombre exacto (fallaban Taylor Swift, Bad Bunny…) y, si no hay foto, se usa la portada de su canción más conocida, así que siempre hay imagen. En el plato, la portada es más grande. El espaciado sigue el Figma: múltiplos de 8, 24 px entre tarjetas y 120 px entre secciones en ordenador (64 en móvil). Los pads y efectos tienen el texto ajustado a su tamaño.]
+
+## [16/12] · [Script de la hoja actualizado y fichas al día]
+Criterio: [Que el inicio de sesión funcione desde cualquier dispositivo y que las fichas recojan los cambios. ✅]
+Aprendido: [El script nuevo de google-sheets/registros.gs se pegó en Apps Script y se publicó como versión 2 de la misma implementación, así la URL no cambia. Se comprobó que responde al inicio de sesión. CONTEXT, INSTRUCTIONS, SOUL y README se actualizan con los cambios del 16/12 sin cambiar su estructura.]

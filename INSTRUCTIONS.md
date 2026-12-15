@@ -373,3 +373,48 @@ NO SIRVE SI:
 - [Un plato no suena al pulsar A, B o «Poner».]
 
 LO SABRÉ PORQUE: [Abro la web en el móvil, el iPad y el ordenador, estrecho la ventana y todo sigue en su sitio; pongo una canción en A y suena.]
+
+## [16/12] · [Entrar con contraseña y registros en el Excel]
+
+QUIERO: [Que registrarse e iniciar sesión funcione de verdad y que cada registro quede en el Excel. Quitar de la entrada lo que no funciona.]
+
+SERÁ BUENO SI:
+- [Al registrarte creas una contraseña y con ella entras desde cualquier dispositivo.]
+- [La web explica qué hacer si te registraste antes sin contraseña o con Spotify.]
+- [Cada persona registrada aparece en la pestaña «Registros» de la hoja.]
+
+NO SIRVE SI:
+- [Iniciar sesión solo funciona en el navegador donde te registraste.]
+- [La contraseña se ve tal cual en la hoja.]
+
+LO SABRÉ PORQUE: [Me registro en el ordenador, entro con el mismo email y contraseña en el móvil y veo mi fila en «Registros».]
+
+## [16/12] · [Fotos, portadas y color]
+
+QUIERO: [Fotos de todos los artistas y portadas de todas las canciones, sobre todo en el tocadiscos, y más color en Investigación con las imágenes de los referentes del Figma.]
+
+SERÁ BUENO SI:
+- [Cada ficha de artista tiene foto y cada canción su portada, con el tratamiento de color de la web.]
+- [Al poner una canción en un plato se ve su portada.]
+- [Cada referente lleva su imagen del Figma.]
+
+NO SIRVE SI:
+- [Queda algún cuadrado negro donde debería haber una portada.]
+- [Las fotos rompen la estética (a todo color, sin tratamiento).]
+
+LO SABRÉ PORQUE: [Pongo «La Graciosa» de Quevedo y veo su portada en la lista y en el plato.]
+
+## [16/12] · [Scroll y espaciado]
+
+QUIERO: [Que al bajar esté todo, sin huecos, sin contenido escondido a los lados y con el espaciado del Figma. «Sobre UNLOOP» con lo necesario, no copiado de la memoria.]
+
+SERÁ BUENO SI:
+- [El menú lleva directamente al principio de cada apartado.]
+- [Los bloques aparecen con una animación suave al bajar.]
+- [Nada queda pegado: 24 px entre tarjetas y el texto de pads y efectos cabe entero.]
+
+NO SIRVE SI:
+- [Hay que desplazarse de lado o aparecen huecos negros entre secciones.]
+- [En «Sobre UNLOOP» aparecen el villano, el tono de voz o las cuatro preguntas.]
+
+LO SABRÉ PORQUE: [Bajo por todas las páginas en el móvil y en el ordenador y todo está en su sitio.]
