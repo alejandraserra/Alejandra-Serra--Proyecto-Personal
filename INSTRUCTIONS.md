@@ -449,3 +449,18 @@ NO SIRVE SI:
 - [Aparecen fondos o colores fuera de la paleta definida en la memoria.]
 
 LO SABRÉ PORQUE: [La portada y la entrada mantienen el lenguaje visual de las capturas del Figma en escritorio y móvil.]
+## [16/12] · [Disco de géneros y fotos siempre]
+
+QUIERO: [Un mapa de géneros que combine con el Figma y sea interactivo, y que ningún artista, canción o disco se quede sin foto.]
+
+SERÁ BUENO SI:
+- [El mapa parece un disco: negro, líneas finas, píldoras y el color solo en detalles.]
+- [Al pulsar un género, se pone en el centro y el resto se recoloca con una transición suave.]
+- [El disco se puede girar y los nombres nunca se tapan entre sí.]
+- [Si una foto falla, aparece otra en su lugar.]
+
+NO SIRVE SI:
+- [Hay bolas grandes de colores encima de los nombres.]
+- [Queda alguna ficha de artista sin foto.]
+
+LO SABRÉ PORQUE: [Pulso varios géneros en el móvil y en el ordenador, giro el disco y todas las fichas de artista tienen foto.]

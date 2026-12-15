@@ -972,3 +972,28 @@ h1,h2,h3{overflow-wrap:break-word}
 .zoombox[hidden]{display:none}
 .zoombox img{width:min(1000px,92vw);height:auto}
 .ls-disc{touch-action:pan-y}
+/* Mapa de géneros como un disco: negro, líneas finas, píldoras y el color solo en detalles */
+.gmap{background:#000;border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:40px}
+#gmap{display:block;width:min(100%,760px);height:auto;margin:0 auto;touch-action:pan-y;cursor:grab;user-select:none}
+#gmap.grab{cursor:grabbing}
+.gm-groove circle{fill:none;stroke:rgba(255,255,255,.05);stroke-width:1}
+.gm-ring{fill:none;stroke-width:1;stroke-dasharray:2 7;opacity:.7}
+.gm-rl text{font:600 12px var(--b);fill:#000;letter-spacing:.02em}
+#gmlines line{stroke:rgba(255,255,255,.28);stroke-width:1}
+#gmlines line.hov{stroke:#fff;stroke-width:1.5}
+.gm-n{cursor:pointer;outline:none}
+.gm-n rect{fill:#000;stroke:rgba(255,255,255,.32);stroke-width:1;transition:fill .25s,stroke .25s}
+.gm-n text{font:500 14px var(--b);fill:#fff;pointer-events:none;transition:fill .25s}
+.gm-n:hover rect,.gm-n:focus-visible rect{fill:#fff;stroke:#fff}
+.gm-n:hover text,.gm-n:focus-visible text{fill:#000}
+.gm-n.near rect{stroke:rgba(255,255,255,.6)}
+.gm-n.mine rect{stroke:var(--rosa);stroke-width:2}
+.gm-n.sel{pointer-events:none}
+.gm-center text{font:400 22px var(--h);fill:#000}
+#gmcn{font:500 13px var(--b)!important;fill:rgba(0,0,0,.7)!important}
+.gmap-leg{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:16px;font-size:14px;color:var(--mut)}
+.gmap-leg i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:8px}
+.gmap-leg .lg-sel{background:radial-gradient(circle at 30% 28%,#FF7D00,#FF0EB8 50%,#A43BF1)}
+.gmap-leg .lg-mine{border:2px solid var(--rosa)}
+@media (max-width:700px){.gmap{padding:8px}.gm-n text{font-size:11.5px}.gm-center text{font-size:18px}#gmcn{font-size:11px!important}}
+.gmap-leg .lg-r{border:2px dashed;background:none}

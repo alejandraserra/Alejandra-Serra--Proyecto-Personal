@@ -13,7 +13,7 @@ Web de descubrimiento musical para salir del bucle de escuchar siempre lo mismo.
 - **Tocadiscos**: dos platos (A y B) y una mesa de mezclas, con una guía de tres pasos (elige, pon a sonar, mezcla). En el modo sencillo cada plato tiene su canción, brazo, barra de avance, «Poner» e «Inicio»; la mesa tiene crossfader, «Mezclar al otro plato» y Auto DJ; debajo de los platos están los efectos y los vinilos. «Más controles» añade ecualizador y filtro por plato, bucle, memorias, igualar y velocidad. Además: pads, caja de ritmos y grabación de la mezcla.
 - **Novedades**: tus artistas y los que decidas seguir. De cada lanzamiento sale su canción más reciente: se escucha ahí mismo, se abre en Spotify o Apple Music o se lleva al tocadiscos. También conciertos (Songkick, Bandsintown y Ticketmaster) y noticias y vídeos nuevos.
 - **Fotos y portadas**: las fotos de artistas salen de Deezer o Wikipedia y, si no hay ninguna, de la portada de su canción más conocida; se muestran en duotono con los colores de UNLOOP. Cada canción lleva su portada (catálogo de Apple Music), en un solo color de la paleta en las listas del tocadiscos.
-- **Explorar**: artista del día, catálogo de unos 140 artistas, mapa de géneros (en vertical en el móvil) y Mi lista.
+- **Explorar**: artista del día, catálogo de unos 140 artistas, disco de géneros (el elegido en el centro y el resto en tres surcos según lo cerca o lejos que suena; se gira arrastrándolo) y Mi lista.
 - **Sobre UNLOOP**: la idea del proyecto, la investigación (con los cinco referentes) y preguntas frecuentes.
 
 ## Dispositivos

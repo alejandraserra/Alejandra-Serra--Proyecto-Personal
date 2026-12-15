@@ -487,11 +487,11 @@ const PH=(()=>{try{localStorage.removeItem('unloop.photos');localStorage.removeI
 function phSave(){try{localStorage.setItem('unloop.photos3',JSON.stringify(PH))}catch(e){}}
 async function phDeezer(n,k){if(dzOff)return null;try{const d=await jsonp('https://api.deezer.com/search/artist?limit=5&output=jsonp&q='+encodeURIComponent(n),5000);
     const rs=(d&&d.data||[]).filter(r=>r.picture_md5&&/^https:\/\//.test(r.picture_big||''));const r=rs.find(x=>norm(x.name)===k)||rs.find(x=>norm(x.name).replace(/^the /,'')===k.replace(/^the /,''));return r?r.picture_big:''}catch(e){dzOff=true;return null}}
-async function phWiki(n,k,lang){try{const u=`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&generator=search&gsrlimit=4&gsrsearch=${encodeURIComponent(n+' '+(lang==='es'?'cantante OR banda OR músico OR rapero':'singer OR band OR musician OR rapper OR DJ'))}&prop=pageimages&piprop=thumbnail&pithumbsize=600`;
+async function phWiki(n,k,lang){try{const u=`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&generator=search&gsrlimit=4&gsrsearch=${encodeURIComponent(n+' '+(lang==='es'?'cantante OR banda OR músico OR rapero':'singer OR band OR musician OR rapper OR DJ'))}&prop=pageimages&piprop=thumbnail&pithumbsize=500`;
     const r=await fetch(u);if(!r.ok)return null;const d=await r.json();const ps=Object.values(d.query&&d.query.pages||{}).sort((x,y)=>(x.index||0)-(y.index||0));
     const kk=k.replace(/^the /,''),tt=p=>norm(p.title).replace(/^the /,'');const pg=ps.find(p=>p.thumbnail&&tt(p)===kk)||ps.find(p=>p.thumbnail&&tt(p).startsWith(kk+' (')&&!/discograf|discograph|album|song|cancion/.test(tt(p)));return pg?pg.thumbnail.source:''}catch(e){return null}}
 async function phTitles(n,lang){try{const c=[n,n+' (singer)',n+' (musician)',n+' (rapper)',n+' (band)',n+' (cantante)',n+' (grupo musical)',n+' (músico)'];
-  const d=await (await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages|pageprops&ppprop=disambiguation&piprop=thumbnail&pithumbsize=600&titles=${encodeURIComponent(c.join('|'))}`)).json();
+  const d=await (await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages|pageprops&ppprop=disambiguation&piprop=thumbnail&pithumbsize=500&titles=${encodeURIComponent(c.join('|'))}`)).json();
   const ps=Object.values(d.query&&d.query.pages||{}).filter(p=>p.thumbnail&&!(p.pageprops&&'disambiguation' in p.pageprops));
   const kk=norm(n);const best=ps.find(p=>norm(p.title)!==kk)||ps.find(p=>norm(p.title)===kk);return best?best.thumbnail.source:''}catch(e){return null}}
 async function phItunes(n,k){try{const d=await jsonp('https://itunes.apple.com/search?media=music&entity=song&attribute=artistTerm&limit=10&country=es&term='+encodeURIComponent(n),6000);
@@ -500,8 +500,13 @@ async function phFind(n){const k=norm(n);if(k in PH)return PH[k];if(phOff)return
   let u=await phDeezer(n,k);if(!u)u=await phTitles(n,'en');if(!u)u=await phWiki(n,k,'en');if(!u)u=await phTitles(n,'es');if(!u)u=await phWiki(n,k,'es');if(!u)u=await phItunes(n,k);
   if(u===null){return null}PH[k]=u||'';phSave();return PH[k]}
 function phPaint(el,url){if(!url||el.querySelector('.ph'))return;const h=hash(el.dataset.ph),pal=Object.values(COL);if(!el.style.getPropertyValue('--c1'))el.style.setProperty('--c1',pal[h%5]);if(!el.style.getPropertyValue('--c2'))el.style.setProperty('--c2',pal[(h>>3)%5]);
-  const im=new Image();im.className='ph';im.alt='';im.loading='lazy';im.onload=()=>{el.classList.add('has-ph')};im.src=url;el.appendChild(im);const t=document.createElement('i');t.className='ph-tint';el.appendChild(t)}
-async function phPump(){while(phQ.length&&phRun<3){const el=phQ.shift();if(!el.isConnected)continue;phRun++;phFind(el.dataset.ph).then(u=>{phRun--;if(u)document.querySelectorAll('[data-ph]').forEach(x=>{if(norm(x.dataset.ph)===norm(el.dataset.ph))phPaint(x,u)});phPump()})}}
+  const im=new Image();im.className='ph';im.alt='';im.loading='lazy';im.onload=()=>{el.classList.add('has-ph')};im.onerror=()=>phBroken(el.dataset.ph);im.src=url;el.appendChild(im);const t=document.createElement('i');t.className='ph-tint';el.appendChild(t)}
+const phTry={};
+function phAll(n,u){document.querySelectorAll('[data-ph]').forEach(x=>{if(norm(x.dataset.ph)===norm(n))phPaint(x,u)})}
+async function phPump(){while(phQ.length&&phRun<3){const el=phQ.shift();if(!el.isConnected)continue;phRun++;const n=el.dataset.ph;phFind(n).then(u=>{phRun--;if(u)phAll(n,u);else{const k=norm(n);phTry[k]=(phTry[k]||0)+1;if(phTry[k]<4)setTimeout(()=>{if(el.isConnected&&!el.classList.contains('has-ph')){delete PH[k];phQ.push(el);phPump()}},2500*phTry[k])}phPump()})}}
+/* Si una foto no carga, se busca otra (la portada de su canción más conocida) */
+async function phBroken(n){const k=norm(n);if(phTry['x'+k])return;phTry['x'+k]=1;document.querySelectorAll('[data-ph]').forEach(x=>{if(norm(x.dataset.ph)===k){x.querySelectorAll('.ph,.ph-tint').forEach(e=>e.remove());x.classList.remove('has-ph')}});
+  const u=await phItunes(n,k);if(u){PH[k]=u;phSave();phAll(n,u)}}
 function phScan(root){(root||document).querySelectorAll('[data-ph]:not([data-phq])').forEach(el=>{el.dataset.phq='1';const u=PH[norm(el.dataset.ph)];if(u){phPaint(el,u);return}if(u===''||phOff)return;phQ.push(el)});phPump()}
 new MutationObserver(()=>{clearTimeout(phScan.t);phScan.t=setTimeout(()=>phScan(),60)}).observe(document.body,{childList:true,subtree:true});
 
@@ -612,26 +617,43 @@ function renderGen(){ if(!gSel){const p=(S.genres&&S.genres[0])||'pop';gSel=G[p]
    <div><span class="pill"><i class="dot" style="background:var(--azul)"></i>Lejos</span><p class="mut" style="margin:12px 0 0">Para salir del todo.</p><div class="chips">${others.slice(-4).reverse().map(k=>`<button class="pill" data-gg="${k}">${G[k][0]}</button>`).join('')}</div></div></div>`; }
 const gPal=['#FF7D00','#EEC800','#FF0EB8','#A43BF1','#2037DC'];
 function gMix(t){const i=Math.min(3,Math.floor(t*4)),f=t*4-i,a=gPal[i],b=gPal[i+1],c=k=>Math.round(parseInt(a.substr(k,2),16)*(1-f)+parseInt(b.substr(k,2),16)*f).toString(16).padStart(2,'0');return '#'+c(1)+c(3)+c(5)}
-let gPos=null,gTall=null;const GW=()=>gTall?[420,960]:[1000,600];
-function genLayout(){const tall=innerWidth<700;if(gPos&&tall===gTall)return gPos;gTall=tall;const [W,H]=GW();const K=Object.keys(G);const P={};K.forEach(k=>{const n=ART.filter(a=>a.g.includes(k)).length;P[k]=tall?{x:50+G[k][2]*3.4,y:60+G[k][1]*8.9,r:11+Math.sqrt(n)*3.4,w:G[k][0].length*7.4+22}:{x:70+G[k][1]*8.6,y:60+G[k][2]*4.8,r:13+Math.sqrt(n)*4.2,w:G[k][0].length*7.4+22}});
-  for(let it=0;it<160;it++){for(let i=0;i<K.length;i++)for(let j=i+1;j<K.length;j++){const a=P[K[i]],b=P[K[j]];const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;const need=Math.max(a.r+b.r+36,(a.w+b.w)/2+8);
-      if(d<need&&Math.abs(dy)<a.r+b.r+40){const m=(need-d)/2,ux=dx/d,uy=dy/d;a.x-=ux*m;a.y-=uy*m*.8;b.x+=ux*m;b.y+=uy*m*.8}}
-    K.forEach(k=>{const p=P[k];p.x=Math.max(p.w/2+6,Math.min(W-p.w/2-6,p.x));p.y=Math.max(40,Math.min(H-80,p.y))})}
-  return gPos=P}
-function drawGenMap(){const P=genLayout(),K=Object.keys(G),sel=gSel,sp=P[sel];
-  const near=k=>K.filter(x=>x!==k).sort((a,b)=>dist(k,a)-dist(k,b)).slice(0,2);const edges=new Set();K.forEach(k=>near(k).forEach(o=>edges.add([k,o].sort().join('|'))));
-  let defs='<filter id="gglow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter><filter id="gzone" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>';
-  K.forEach(k=>{const t=G[k][1]/100,c1=gMix(Math.max(0,t-.1)),c2=gMix(Math.min(.999,t+.14));defs+=`<radialGradient id="go-${k}" cx="30%" cy="30%" r="80%"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient>`});
-  let h=`<defs>${defs}</defs>`;
-  const [W,H]=GW(),sc=gTall?.62:1;$('#gmap').setAttribute('viewBox',`0 0 ${W} ${H}`);['#FF7D00','#EEC800','#FF0EB8','#A43BF1','#2037DC'].map((c,i)=>gTall?[210,110+i*185,c]:[120+i*190,i%2?220:380,c]).forEach(([x,y,c])=>h+=`<circle cx="${x}" cy="${y}" r="150" fill="${c}" opacity=".13" filter="url(#gzone)"/>`);
-  [[150*sc,'Cerca'],[300*sc,'A medio camino'],[460*sc,'Lejos']].forEach(([r,t],i)=>{h+=`<circle class="gring" cx="${sp.x}" cy="${sp.y}" r="${r}" fill="none" stroke="rgba(255,255,255,${.22-i*.05})" stroke-dasharray="3 9"/>`;const ang=sp.x>500?Math.PI*1.18:-Math.PI*.18,tx=sp.x+Math.cos(ang)*r,ty=sp.y+Math.sin(ang)*r;if(tx>20&&tx<W-20&&ty>16&&ty<H-10)h+=`<text class="gringt" x="${tx}" y="${ty}" text-anchor="middle" transform="rotate(${(ang*180/Math.PI+90)%180-90} ${tx} ${ty})" dy="-6">${t}</text>`});
-  edges.forEach(e=>{const [a,b]=e.split('|'),on=a===sel||b===sel;h+=`<line x1="${P[a].x}" y1="${P[a].y}" x2="${P[b].x}" y2="${P[b].y}" stroke="${on?'#fff':'rgba(255,255,255,.16)'}" stroke-width="${on?1.6:1}" ${on?'':'stroke-dasharray="2 5"'}/>`});
-  K.forEach(k=>{const p=P[k],isSel=k===sel,mine=S.genres.includes(k),c=gMix(G[k][1]/100),n=ART.filter(a=>a.g.includes(k)).length,lw=p.w,ly=p.y+p.r+12;
-    h+=`<g class="gnode${isSel?' sel':''}" data-gg="${k}" tabindex="0" role="button" aria-label="${G[k][0]}, ${n} artistas">${isSel?`<circle cx="${p.x}" cy="${p.y}" r="${p.r+18}" fill="${c}" opacity=".7" filter="url(#gglow)"/>`:''}
-      <circle class="gorb" cx="${p.x}" cy="${p.y}" r="${p.r}" fill="url(#go-${k})"/>${isSel?`<circle cx="${p.x}" cy="${p.y}" r="${p.r+6}" fill="none" stroke="#fff" stroke-width="2.5"/>`:mine?`<circle cx="${p.x}" cy="${p.y}" r="${p.r+6}" fill="none" stroke="#FF0EB8" stroke-width="2.5" stroke-dasharray="4 4"/>`:''}
-      <rect x="${p.x-lw/2}" y="${ly}" width="${lw}" height="24" rx="12" fill="${isSel?'#fff':'rgba(0,0,0,.6)'}" stroke="${isSel?'#fff':'rgba(255,255,255,.18)'}"/><text x="${p.x}" y="${ly+16.5}" text-anchor="middle" class="glab" style="fill:${isSel?'#000':'#fff'}">${G[k][0]}</text></g>`});
-  $('#gmap').innerHTML=h}
-addEventListener('resize',()=>{if($('#v-generos').classList.contains('on')&&(innerWidth<700)!==gTall)drawGenMap()});
+/* Mapa de géneros como un disco: el elegido en el centro y el resto en tres surcos (cerca, a medio camino, lejos) */
+const GM={built:false,V:0,rot:0,vel:0,cur:{},from:{},to:{},t0:0,drag:null,hover:null,run:false};
+const gmR=()=>innerWidth<700?[.2,.29,.37]:[.2,.295,.39],gmM=()=>innerWidth<700,gmW=k=>gmM()?G[k][0].length*6.6+30:G[k][0].length*7.6+40,gmKy=()=>gmM()?2.15:1;
+/* Si dos píldoras chocan, se separan girando sobre su surco (se repite mientras el disco gira) */
+function gmRelax(o,rot,N){const V=GM.V||660,ky=gmKy(),ks=Object.keys(o).filter(k=>o[k].b>=0),hh=gmM()?30:36;for(let it=0;it<N;it++){let moved=0;for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){const A=o[ks[i]],B=o[ks[j]];
+    const ax=A.r*V*Math.cos(A.a+rot),ay=A.r*V*ky*Math.sin(A.a+rot),bx=B.r*V*Math.cos(B.a+rot),by=B.r*V*ky*Math.sin(B.a+rot),ox=(gmW(ks[i])+gmW(ks[j]))/2+5-Math.abs(ax-bx),oy=hh-Math.abs(ay-by);
+    if(ox>0&&oy>0){moved=1;let d=B.a-A.a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;const sg=d>=0?1:-1,st=N>5?.012:.004;A.a-=sg*st;B.a+=sg*st}}if(!moved)break}}
+function gmTargets(sel){const o={},K=Object.keys(G).filter(k=>k!==sel).sort((a,b)=>dist(sel,a)-dist(sel,b)),sizes=[8,10,K.length-18],R=gmR();let i=0;
+  sizes.forEach((n,b)=>{const grp=K.slice(i,i+n);i+=n;const ang=k=>Math.atan2(G[k][2]-G[sel][2],G[k][1]-G[sel][1]);grp.sort((x,y)=>ang(x)-ang(y));const st=2*Math.PI/grp.length;let sx=0,cy=0;grp.forEach((k,j)=>{const d=ang(k)-j*st;sx+=Math.cos(d);cy+=Math.sin(d)});const off=Math.atan2(cy,sx);
+    grp.forEach((k,j)=>o[k]={r:R[b],a:off+j*st,b})});
+  gmRelax(o,GM.rot,300);
+  o[sel]={r:0,a:0,b:-1};return o}
+function gmBuild(){const V=innerWidth<700?400:660,ky=gmKy(),c=V/2,Hh=V*ky,cy=Hh/2,svg=$('#gmap');GM.V=V;svg.setAttribute('viewBox',`0 0 ${V} ${Hh}`);
+  let h=`<defs><radialGradient id="gmlab" cx="30%" cy="28%" r="80%"><stop offset="0" stop-color="#FF7D00"/><stop offset=".5" stop-color="#FF0EB8"/><stop offset="1" stop-color="#A43BF1"/></radialGradient></defs><g class="gm-groove">`;
+  for(let r=V*.14;r<V*.43;r+=V*.012)h+=`<ellipse cx="${c}" cy="${cy}" rx="${r.toFixed(1)}" ry="${(r*ky).toFixed(1)}"/>`;
+  h+=`</g>`+gmR().map((r,i)=>[r,['#FF7D00','#FF0EB8','#5468FF'][i]]).map(([r,col])=>`<ellipse class="gm-ring" cx="${c}" cy="${cy}" rx="${V*r}" ry="${V*r*ky}" style="stroke:${col}"/>`).join('');
+  h+=`<g id="gmlines"></g><g id="gmnodes">`+Object.keys(G).map(k=>{const w=gmW(k),col=gMix(G[k][1]/100),n=ART.filter(a=>a.g.includes(k)).length;return `<g class="gm-n" data-gg="${k}" tabindex="0" role="button" aria-label="${G[k][0]}, ${n} artistas"><title>${G[k][0]} · ${n} artistas</title><rect x="${-w/2}" y="${gmM()?-12:-15}" width="${w}" height="${gmM()?24:30}" rx="${gmM()?12:15}"/><circle class="gm-dot" cx="${-w/2+(gmM()?11:15)}" cy="0" r="${gmM()?4:5}" style="fill:${col}"/><text x="${-w/2+(gmM()?20:27)}" y="${gmM()?4:5}">${G[k][0]}</text></g>`}).join('')+`</g>`;
+  h+=`<g class="gm-center" transform="translate(${c} ${cy})"><circle r="${V*.135}" fill="#0d0d0d" stroke="rgba(255,255,255,.12)"/><circle r="${V*.1}" fill="url(#gmlab)"/><text id="gmct" y="2" text-anchor="middle"></text><text id="gmcn" y="24" text-anchor="middle"></text></g>`;
+  svg.innerHTML=h;GM.built=true;GM.cur={};
+  svg.onpointerdown=e=>{if(e.target.closest('.gm-n'))return;const r=svg.getBoundingClientRect();GM.drag=null;GM.drag={cx:r.left+r.width/2,cy:r.top+r.height/2,a:Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))};GM.vel=0;svg.setPointerCapture(e.pointerId);svg.classList.add('grab')};
+  svg.onpointermove=e=>{const n=e.target.closest&&e.target.closest('.gm-n');GM.hover=n?n.dataset.gg:null;if(!GM.drag)return;const a=Math.atan2(e.clientY-GM.drag.cy,e.clientX-GM.drag.cx);let d=a-GM.drag.a;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;GM.rot+=d;GM.vel=d*30;GM.drag.a=a};
+  svg.onpointerup=svg.onpointercancel=()=>{GM.drag=null;svg.classList.remove('grab')};svg.onpointerleave=()=>{GM.hover=null}}
+function drawGenMap(){const V=innerWidth<700?400:660;if(!GM.built||V!==GM.V)gmBuild();const sel=gSel,now=performance.now();
+  GM.from={};Object.keys(G).forEach(k=>GM.from[k]=GM.cur[k]||{r:0,a:0});GM.to=gmTargets(sel);GM.t0=GM.cur[sel]?now:now-1e4;
+  // el ángulo de destino se acerca al actual para que nadie dé la vuelta entera
+  Object.keys(G).forEach(k=>{const f=GM.from[k],t=GM.to[k];while(t.a-f.a>Math.PI)t.a-=2*Math.PI;while(t.a-f.a<-Math.PI)t.a+=2*Math.PI});
+  $('#gmct').textContent=G[sel][0];$('#gmcn').textContent=ART.filter(a=>a.g.includes(sel)).length+' artistas';
+  $$('#gmap .gm-n').forEach(n=>{const k=n.dataset.gg;n.classList.toggle('sel',k===sel);n.classList.toggle('mine',S.genres.includes(k)&&k!==sel);n.classList.toggle('near',GM.to[k].b===0)});
+  if(!GM.run){GM.run=true;let last=now;(function fr(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(!$('#v-generos').classList.contains('on')||!$('#gmap').isConnected){GM.run=false;return}
+    if(!GM.drag){GM.rot+=GM.vel*dt;GM.vel*=Math.pow(.2,dt);if(MOTION&&!GM.hover)GM.rot+=.02*dt}
+    const k0=MOTION?Math.min(1,(t-GM.t0)/600):1,e=k0<.5?4*k0*k0*k0:1-Math.pow(-2*k0+2,3)/2,c=GM.V/2,ky=gmKy(),cy=c*ky;let L='';
+    if(k0>=1)gmRelax(GM.to,GM.rot,6);
+    $$('#gmap .gm-n').forEach(n=>{const k=n.dataset.gg,f=GM.from[k],to=GM.to[k],r=f.r+(to.r-f.r)*e,a=f.a+(to.a-f.a)*e;GM.cur[k]={r,a};const x=c+r*GM.V*Math.cos(a+GM.rot),y=cy+r*GM.V*ky*Math.sin(a+GM.rot);
+      n.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);n.style.opacity=k===gSel?Math.max(0,1-e*1.5):1;
+      if(to.b===0||k===GM.hover)L+=`<line x1="${c}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="${k===GM.hover?'hov':''}"/>`});
+    $('#gmlines').innerHTML=L;requestAnimationFrame(fr)})(now)}}
+addEventListener('resize',()=>{if($('#v-generos').classList.contains('on')&&(innerWidth<700?400:660)!==GM.V)drawGenMap()});
 $('#v-generos').addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('g[data-gg]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 $('#v-generos').addEventListener('click',e=>{const g=e.target.closest('[data-gg]');if(g){gSel=g.dataset.gg;renderGen();$('#gsel').scrollIntoView({behavior:'smooth'});return}
   const b=e.target.closest('[data-save]');if(b){const i=+b.dataset.save.split(':')[1];toggleSave(cur.gen[i]);b.setAttribute('aria-pressed',isSaved(cur.gen[i].n))}});
