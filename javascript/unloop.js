@@ -487,15 +487,21 @@ if(SHEET_URL){fetch(SHEET_URL+'?stats=1').then(r=>r.json()).then(d=>{if(d&&d.sav
 const commN=n=>COMM.saved[norm(n)]||0;
 
 /* ---------- fotos de artistas (catálogo público de Deezer), en duotono con los colores de UNLOOP ---------- */
-const PH=(()=>{try{localStorage.removeItem('unloop.photos');return JSON.parse(localStorage.getItem('unloop.photos2')||'{}')}catch(e){return {}}})();let phQ=[],phRun=0,phOff=false,dzOff=false;
-function phSave(){try{localStorage.setItem('unloop.photos2',JSON.stringify(PH))}catch(e){}}
+const PH=(()=>{try{localStorage.removeItem('unloop.photos');localStorage.removeItem('unloop.photos2');return JSON.parse(localStorage.getItem('unloop.photos3')||'{}')}catch(e){return {}}})();let phQ=[],phRun=0,phOff=false,dzOff=false;
+function phSave(){try{localStorage.setItem('unloop.photos3',JSON.stringify(PH))}catch(e){}}
 async function phDeezer(n,k){if(dzOff)return null;try{const d=await jsonp('https://api.deezer.com/search/artist?limit=5&output=jsonp&q='+encodeURIComponent(n),5000);
     const rs=(d&&d.data||[]).filter(r=>r.picture_md5&&/^https:\/\//.test(r.picture_big||''));const r=rs.find(x=>norm(x.name)===k)||rs.find(x=>norm(x.name).replace(/^the /,'')===k.replace(/^the /,''));return r?r.picture_big:''}catch(e){dzOff=true;return null}}
 async function phWiki(n,k,lang){try{const u=`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&generator=search&gsrlimit=4&gsrsearch=${encodeURIComponent(n+' '+(lang==='es'?'cantante OR banda OR músico OR rapero':'singer OR band OR musician OR rapper OR DJ'))}&prop=pageimages&piprop=thumbnail&pithumbsize=600`;
     const r=await fetch(u);if(!r.ok)return null;const d=await r.json();const ps=Object.values(d.query&&d.query.pages||{}).sort((x,y)=>(x.index||0)-(y.index||0));
     const kk=k.replace(/^the /,''),tt=p=>norm(p.title).replace(/^the /,'');const pg=ps.find(p=>p.thumbnail&&tt(p)===kk)||ps.find(p=>p.thumbnail&&tt(p).startsWith(kk+' (')&&!/discograf|discograph|album|song|cancion/.test(tt(p)));return pg?pg.thumbnail.source:''}catch(e){return null}}
+async function phTitles(n,lang){try{const c=[n,n+' (singer)',n+' (musician)',n+' (rapper)',n+' (band)',n+' (cantante)',n+' (grupo musical)',n+' (músico)'];
+  const d=await (await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages|pageprops&ppprop=disambiguation&piprop=thumbnail&pithumbsize=600&titles=${encodeURIComponent(c.join('|'))}`)).json();
+  const ps=Object.values(d.query&&d.query.pages||{}).filter(p=>p.thumbnail&&!(p.pageprops&&'disambiguation' in p.pageprops));
+  const kk=norm(n);const best=ps.find(p=>norm(p.title)!==kk)||ps.find(p=>norm(p.title)===kk);return best?best.thumbnail.source:''}catch(e){return null}}
+async function phItunes(n,k){try{const d=await jsonp('https://itunes.apple.com/search?media=music&entity=song&attribute=artistTerm&limit=10&country=es&term='+encodeURIComponent(n),6000);
+  const r=(d&&d.results||[]).find(x=>norm(x.artistName||'')===k&&/^https?:\/\//.test(x.artworkUrl100||''))||(d&&d.results||[]).find(x=>norm(x.artistName||'').includes(k)&&/^https?:\/\//.test(x.artworkUrl100||''));return r?r.artworkUrl100.replace('100x100bb','600x600bb'):''}catch(e){return null}}
 async function phFind(n){const k=norm(n);if(k in PH)return PH[k];if(phOff)return null;
-  let u=await phDeezer(n,k);if(!u)u=await phWiki(n,k,'en');if(!u)u=await phWiki(n,k,'es');
+  let u=await phDeezer(n,k);if(!u)u=await phTitles(n,'en');if(!u)u=await phWiki(n,k,'en');if(!u)u=await phTitles(n,'es');if(!u)u=await phWiki(n,k,'es');if(!u)u=await phItunes(n,k);
   if(u===null){return null}PH[k]=u||'';phSave();return PH[k]}
 function phPaint(el,url){if(!url||el.querySelector('.ph'))return;const h=hash(el.dataset.ph),pal=Object.values(COL);if(!el.style.getPropertyValue('--c1'))el.style.setProperty('--c1',pal[h%5]);if(!el.style.getPropertyValue('--c2'))el.style.setProperty('--c2',pal[(h>>3)%5]);
   const im=new Image();im.className='ph';im.alt='';im.loading='lazy';im.onload=()=>{el.classList.add('has-ph')};im.src=url;el.appendChild(im);const t=document.createElement('i');t.className='ph-tint';el.appendChild(t)}
@@ -716,7 +722,7 @@ function drawQuiz(){const box=$('#quiz');if(!qz){box.innerHTML='';return}
   let gs=mom[2].slice();if(risk>=2){const far=Object.keys(G).filter(k=>Math.min(...gs.map(g=>dist(k,g)))>(risk===3?40:18));gs=gs.slice(0,risk===3?1:3).concat(far.sort(()=>Math.random()-.5).slice(0,risk===3?3:1))}
   let pool=ART.filter(a=>a.g.some(g=>gs.includes(g)));pool.sort((x,y)=>Math.abs(x.e-energy)-Math.abs(y.e-energy)+(Math.random()-.5)*1.2);const pick=pool.slice(0,8);
   moodList=pick.map(a=>({n:a.n,s:a.s}));store.set('unloop.mood',moodList);push({mood:moodList.map(o=>o.n+' – '+o.s).join(' | ')});
-  box.innerHTML=`<p class="mut" style="margin:0">Tu playlist de hoy</p><h2>${esc(mom[0])}</h2><div class="mlist">${pick.map(a=>`<div><span class="d" style="background:radial-gradient(circle at 30% 30%,${COL[['nar','ama','rosa','lila','azul'][hash(a.n)%5]]},#000)"></span><span><strong style="font-family:var(--h);font-weight:400">${esc(a.n)}</strong><br><span class="mut">“${esc(a.s)}”</span></span></div>`).join('')}</div><div class="rowbtns"><a class="btn" href="#tocadiscos" id="tomix">Pincharla en el tocadiscos</a><button class="btn o" data-quiz-again="mood">Otra vez</button></div>`;
+  box.innerHTML=`<p class="mut" style="margin:0">Tu playlist de hoy</p><h2>${esc(mom[0])}</h2><div class="mlist">${pick.map(a=>`<div><span class="d" data-ph="${esc(a.n)}" style="background:radial-gradient(circle at 30% 30%,${COL[['nar','ama','rosa','lila','azul'][hash(a.n)%5]]},#000)"></span><span><strong style="font-family:var(--h);font-weight:400">${esc(a.n)}</strong><br><span class="mut">“${esc(a.s)}”</span></span></div>`).join('')}</div><div class="rowbtns"><a class="btn" href="#tocadiscos" id="tomix">Pincharla en el tocadiscos</a><button class="btn o" data-quiz-again="mood">Otra vez</button></div>`;
   $('#tomix').addEventListener('click',()=>{djSrc='mood'});}
 $('#quiz').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&qz){const Q=qz.t==='loop'?LOOPQ:MOODQ;qz.a.push(+b.dataset.a);qz.i++;drawQuiz();return}
   const r=e.target.closest('[data-quiz-again]');if(r){qz={t:r.dataset.quizAgain,i:0,a:[]};drawQuiz()}});
@@ -767,9 +773,12 @@ function applyMix(){D.forEach(dk=>{const g=dk.vol*xfGain(dk.i)*(1-dk.brake*.6);i
 const PREV=new Map();let PREV_OFF=false;
 function jsonp(url,ms){return new Promise((res,rej)=>{const cb='ulp'+Math.random().toString(36).slice(2);const s=document.createElement('script');const done=()=>{try{delete window[cb]}catch(e){window[cb]=undefined}s.remove()};const to=setTimeout(()=>{done();rej('timeout')},ms||5000);window[cb]=d=>{clearTimeout(to);done();res(d)};s.onerror=()=>{clearTimeout(to);done();rej('error')};s.src=url+'&callback='+cb;document.head.appendChild(s)})}
 async function lookup(t){const k=norm(t.n+'|'+t.s);if(PREV.has(k))return PREV.get(k);if(PREV_OFF)return null;
-  try{const d=await jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=5&country=es&term='+encodeURIComponent((t.n+' '+(t.s||'')).trim()),6000);
-    const rs=(d&&d.results||[]).filter(r=>r.previewUrl&&/^https?:\/\//.test(r.previewUrl));const nn=norm(t.n);const r=rs.find(x=>norm(x.artistName||'').includes(nn)||nn.includes(norm(x.artistName||'')))||rs[0];
-    const v=r?{url:r.previewUrl,art:/^https?:\/\//.test(r.artworkUrl100||'')?r.artworkUrl100.replace('100x100bb','600x600bb'):'',link:r.trackViewUrl||''}:null;PREV.set(k,v);return v}
+  try{const d=await jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=8&country=es&term='+encodeURIComponent((t.n+' '+(t.s||'')).trim()),6000);
+    const all=(d&&d.results||[]).filter(r=>r.trackName),nn=norm(t.n),ns=norm(t.s||''),okA=x=>{const a=norm(x.artistName||'');return a.includes(nn)||nn.includes(a)},okS=x=>!ns||norm(x.trackName).includes(ns)||ns.includes(norm(x.trackName));
+    const pick=f=>all.find(x=>okA(x)&&okS(x)&&f(x))||all.find(x=>okA(x)&&f(x))||all.find(f);
+    const r=pick(x=>x.previewUrl&&/^https?:\/\//.test(x.previewUrl)),ra=pick(x=>/^https?:\/\//.test(x.artworkUrl100||''))||r;
+    const art=ra&&/^https?:\/\//.test(ra.artworkUrl100||'')?ra.artworkUrl100.replace('100x100bb','600x600bb'):'';
+    const v=r||art?{url:r?r.previewUrl:'',art,link:(r||ra).trackViewUrl||''}:null;PREV.set(k,v);return v}
   catch(e){if(e==='error'){PREV_OFF=true;$('#djdemo').hidden=false}PREV.set(k,null);return null}}
 function coverHTML(t){const v=t&&PREV.get(norm(t.n+'|'+t.s)),pal=['#A43BF1','#FF0EB8','#2037DC','#FF7D00','#A43BF1'],c=pal[hash(norm(t.n+'|'+(t.s||'')))%5];
   return `<span class="cv tcv" style="--tc:${c};background:${trackArt(t.n)}">${v&&v.art?`<img src="${esc(v.art)}" alt="" loading="lazy" onerror="this.remove()"><i></i>`:''}</span>`}
@@ -796,7 +805,7 @@ function synTick(){for(const dk of D){const s=dk.syn;if(!s||!dk.on)continue;cons
 function unload(dk){dk.on=false;if(dk.el){try{dk.el.pause()}catch(e){}}dk.el=null;dk.syn=null;dk.loop=null;dk.cues=[null,null,null]}
 async function loadDeck(i,t,autoplay){if(!initAudio()||!t)return;unlock();const dk=D[i],tok=++dk.tok;unload(dk);dk.t=t;deckUI(i,'load');
   const pv=await lookup(t);if(tok!==dk.tok)return;
-  if(pv&&dk.pool){let el=null,wa=false;
+  if(pv&&pv.url&&dk.pool){let el=null,wa=false;
     if(dk.pool.src&&await setSrc(dk.pool.wa,pv.url)){el=dk.pool.wa;wa=true}else if(await setSrc(dk.pool.plain,pv.url)){el=dk.pool.plain}
     if(tok!==dk.tok)return;
     if(el){dk.el=el;dk.wa=wa;el.preservesPitch=el.webkitPreservesPitch=$('#kl'+i).checked;el.playbackRate=dk.rate;el.currentTime=0}}
@@ -874,7 +883,9 @@ function loadQueue(src){djSrc=src;qSrc=src;let list=[];
 function drawQueue(){const inD=t=>D.map(d=>d.t&&norm(d.t.n+'|'+d.t.s)===norm(t.n+'|'+t.s));
   $('#queue').innerHTML=queue.map((t,i)=>{const [a,b]=inD(t);return `<div class="qi${a?' inA':''}${b?' inB':''}">${coverHTML(t)}<div><b>${esc(t.s||t.n)}</b><span>${esc(t.s?t.n:'')}</span></div><a class="sp" href="${spTrack(t)}" target="_blank" rel="noopener" title="Escuchar entera en Spotify">Spotify ↗</a><button class="ld" data-to="0" data-q="${i}" aria-label="Cargar ${esc(t.s||t.n)} en el plato A">A</button><button class="ld" data-to="1" data-q="${i}" aria-label="Cargar ${esc(t.s||t.n)} en el plato B">B</button></div>`}).join('')}
 $('#queue').addEventListener('click',e=>{const b=e.target.closest('.ld');if(!b)return;unlock();const i=+b.dataset.to,t=queue[+b.dataset.q];const other=D[1-i];loadDeck(i,t,!other.on)});
-async function prefetch(){for(const t of queue.slice(0,16)){if(PREV_OFF)return;await lookup(t);if(queue.includes(t))drawQueue()}}
+async function prefetch(){const q=queue.slice(),todo=q.filter(t=>!PREV.has(norm(t.n+'|'+t.s)));let i=0,dirty=0,tm=null;const redraw=()=>{if(queue===q||queue.join()===q.join())drawQueue()};
+  async function w(){while(i<todo.length&&!PREV_OFF){const t=todo[i++];await lookup(t);dirty++;clearTimeout(tm);tm=setTimeout(redraw,150)}}
+  await Promise.all([w(),w(),w()])}
 let djFound=[];
 async function djSearch(q){const box=$('#djres');q=q.trim();if(!q){box.innerHTML='';return}box.innerHTML='<p class="mut2">Buscando…</p>';let list=[],from='apple';
   if(!PREV_OFF){try{const d=await jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=8&country=es&term='+encodeURIComponent(q),6000);
