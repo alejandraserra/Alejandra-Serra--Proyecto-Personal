@@ -73,9 +73,9 @@ La web invita a usar lo conocido como punto de partida para explorar música nue
 - 18/11/2026 · Crear un Spotify Wrapped personal: UNLOOP usa la información para descubrir música, no solo para mostrar rankings.
 
 ## Estado
-Hecho: análisis inicial de mi historial y referentes; definición de UNLOOP; portada de scroll breve y páginas de detalle, encuesta que usa el catálogo Spotify cuando la cuenta está conectada, base de acceso con Supabase y Estudio para armar playlists con canciones de distintas fuentes.
+Hecho (16/12/2026): análisis de mi historial y referentes; definición de UNLOOP; web publicada en GitHub Pages con entrada (Spotify, email con contraseña o anónimo), tres encuestas con resultados en tres niveles, tocadiscos de dos platos, Novedades, Explorar (artistas, disco de géneros, Mi lista), Sobre UNLOOP e Investigación; registros en la hoja de Google con inicio de sesión desde cualquier dispositivo; fotos de artistas y portadas en toda la web.
 
-Siguiente: registrar la URL de retorno de Spotify en Spotify for Developers y probar el flujo publicado; configurar Supabase y Google/Apple y añadir la clave de Ticketmaster.
+Siguiente: probar Spotify con cuentas añadidas en User Management de Spotify for Developers; probar el tocadiscos con sonido real en Safari, iPhone e iPad; revisar que cada foto de artista sea la persona correcta; decidir si la escena del vinilo de Inicio se queda o se vuelve a «Cómo funciona» y «Tres niveles» como antes; decidir si conciertos y noticias se quedan como enlaces de búsqueda.
 
 La encuesta principal avanza con Enter. Las encuestas express muestran resultados del catálogo Spotify en reproductores integrados. El Client ID está configurado; para iniciar OAuth, la URL de retorno debe estar autorizada en Spotify for Developers. La función Mix pertenece a Spotify; UNLOOP deja lista la secuencia y crea la playlist.
 
