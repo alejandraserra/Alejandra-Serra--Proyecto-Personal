@@ -4,15 +4,14 @@ Web de descubrimiento musical para salir del bucle de escuchar siempre lo mismo.
 
 **Web:** https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/
 
-Consulta las [fichas del loop por sección](FICHAS-LOOP.md) para ver qué decide Alejandra, qué resuelve la IA y cómo se verifica cada parte.
-
 ## Qué hace
 
 - **Entrada**: las bolas de colores se quedan detrás mientras eliges cómo entrar: conectar Spotify, subir tu historial de Apple Music o Amazon Music, registrarte o iniciar sesión con tu email, o entrar como anónimo (no se guarda nada y las recomendaciones son menos exactas). Al entrar, las bolas desaparecen.
 - **Encuestas**: encuesta de descubrimiento (5 pasos: artistas, géneros, energía, idioma y distancia), «¿Cuánto repites?» (índice de bucle) y «¿Qué te apetece hoy?» (playlist según tu mood).
 - **Resultados**: tu bucle en el centro de un mapa y artistas en tres niveles: Familiar Territory, Crossover y Out of Comfort.
 - **Tocadiscos**: un pequeño estudio. Eliges canciones (de tus encuestas, tu mood, tu lista, una playlist, al azar o cualquier búsqueda), bajas el brazo sobre el disco para que suene y lo subes para pararlo. Se ve siempre el nombre de la canción. Tiene vinilos de colores, velocidad, scratch, mezcla entre dos canciones, seis efectos (Filtro, Eco, Corte, Graves, Sala y Teléfono), ocho pads para tocar encima, una caja de ritmos de 16 pasos y grabación de la mezcla para descargarla.
-- **Novedades**: tus artistas y los que decidas seguir, con sus últimos lanzamientos (con Spotify conectado), conciertos (Songkick, Bandsintown y Ticketmaster) y noticias y vídeos nuevos.
+- **Novedades**: tus artistas y los que decidas seguir, con sus últimos lanzamientos (del catálogo de Apple Music, o de Spotify si lo conectas), conciertos (Songkick, Bandsintown y Ticketmaster) y noticias y vídeos nuevos.
+- **Fotos de artistas**: salen del catálogo público de Deezer y se muestran en duotono con los colores de UNLOOP y una de sus bolas, para que encajen con la estética.
 - **Explorar**: artista del día, catálogo de unos 140 artistas, mapa de géneros y Mi lista.
 - **Sobre UNLOOP**: el proyecto, la investigación y preguntas frecuentes.
 
@@ -25,7 +24,7 @@ Consulta las [fichas del loop por sección](FICHAS-LOOP.md) para ver qué decide
 | `javascript/unloop.js` | Funcionamiento: encuestas, resultados, tocadiscos, novedades y conexión con Spotify |
 | `assets/` | Logo e icono de Spotify |
 | `google-sheets/` | Script para reunir los datos de todos los usuarios en una hoja de Google Sheets (Excel compartido) y cómo conectarlo |
-| `CONTEXT.md`, `INSTRUCTIONS.md`, `SOUL.md`, `LOG.md`, `FICHAS-LOOP.md` | Fichas del proyecto |
+| `CONTEXT.md`, `INSTRUCTIONS.md`, `SOUL.md`, `LOG.md` | Fichas del proyecto |
 
 ## Spotify
 
