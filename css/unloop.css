@@ -556,3 +556,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .ab-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
 @media (max-width:900px){.ab-yo{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.ab-txt,.ab-yo{grid-template-columns:1fr}}
+
+/* Portada: el título empieza por debajo del menú */
+.hero{padding-top:clamp(150px,20vh,200px)}
+@media (max-width:640px){.hero{padding-top:128px}}
+@media (max-width:480px){nav.top>.btn{display:none}}

@@ -203,3 +203,7 @@ Aprendido: [La web se reunió en `index.html`, `css/unloop.css` y `javascript/un
 ## [15/12] · [Sobre UNLOOP e Investigación con la memoria]
 Criterio: [Rellenar las partes vacías con la información necesaria de la memoria de Figma, sin pasar toda la memoria a la web. ✅]
 Aprendido: [En Sobre UNLOOP se añadieron la idea (concepto e hipótesis, bucle, zona de confort y mapa musical), qué quiero que sienta, piense y haga quien la usa, «Si UNLOOP fuera una persona» (misión, villano, superpoder, personas a salvar, kriptonita y personalidad) y cómo habla UNLOOP. En Investigación se añadieron cómo analicé los datos, sus límites y cómo paso de los datos a la web. Se quitaron un bloque vacío y un hueco bajo los títulos. Revisado en ordenador y móvil sin errores.]
+
+## [15/12] · [Orden por relevancia y espacio bajo el menú]
+Criterio: [Ordenar la portada y los menús por relevancia (Encuestas, Tocadiscos, Novedades y después lo demás) y separar el título de la portada del menú superior. ✅]
+Aprendido: [La portada sigue ahora este orden: título, Encuestas (las tres encuestas), Tocadiscos, Novedades, Cómo funciona, Tres niveles, Hoy en UNLOOP y Explora. En el menú desplegable Novedades pasa a ser el apartado 03, antes de Explorar y Sobre UNLOOP. El título empieza al menos 44 px por debajo del menú en móvil y 66 px en ordenador; en móviles pequeños se oculta el botón «Empezar» del menú para que no tape el logo. Revisado en nueve tamaños de pantalla.]
