@@ -55,6 +55,7 @@ La web invita a usar lo conocido como punto de partida para explorar música nue
 - 15/12/2026 · Si Deezer no responde, las fotos se buscan en Wikipedia (solo si el título coincide con el artista). El mapa de géneros pasa a ser una constelación de bolas con la paleta, líneas entre géneros vecinos y anillos de cerca / a medio camino / lejos.
 - 15/12/2026 · El tocadiscos pasa a tener dos platos y mesa de mezclas, inspirado en you.dj pero más sencillo. Novedades enlaza a la canción concreta, no al perfil del artista. La hoja de Google Sheets queda conectada.
 - 15/12/2026 · Siguiendo la corrección del profesor, el repositorio se ordena: JavaScript en `javascript/`, estilos en `css/` y solo README y las cinco fichas como `.md` en la raíz. Se retiran `logo.md`, la carpeta de copias antiguas de las fichas y `artistas.html`.
+- 15/12/2026 · La entrada deja solo Spotify como conexión: Apple Music y Amazon Music no dejan conectar cuentas y su historial se sube desde dentro de la web. El registro pide contraseña y el inicio de sesión se comprueba en la hoja de Google, así funciona desde cualquier dispositivo. Efectos y vinilos salen de la mesa de mezclas y van debajo de los platos.
 - 14/12/2026 · Las capturas más recientes de la web en Figma son la referencia visual directa: cabecera en una píldora con navegación y menú; portada «Break the listening loop» con la pregunta, dos CTA y onda; tarjetas de encuestas y bloque «Tus resultados».
 
 ## Hipótesis (sin comprobar)

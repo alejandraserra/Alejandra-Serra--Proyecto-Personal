@@ -6,7 +6,7 @@ Web de descubrimiento musical para salir del bucle de escuchar siempre lo mismo.
 
 ## Qué hace
 
-- **Entrada**: las bolas de colores se quedan detrás mientras eliges cómo entrar: conectar Spotify, subir tu historial de Apple Music o Amazon Music, registrarte o iniciar sesión con tu email, o entrar como anónimo (no se guarda nada y las recomendaciones son menos exactas). Al entrar, las bolas desaparecen.
+- **Entrada**: las bolas de colores se quedan detrás mientras eliges cómo entrar: con Spotify, registrándote con email y contraseña, iniciando sesión (también desde otro dispositivo, porque la cuenta se comprueba en la hoja de Google) o como anónimo (no se guarda nada y las recomendaciones son menos exactas). Al entrar, las bolas desaparecen.
 - **Encuestas**: encuesta de descubrimiento (5 pasos: artistas, géneros, energía, idioma y distancia), «¿Cuánto repites?» (índice de bucle) y «¿Qué te apetece hoy?» (playlist según tu mood).
 - **Resultados**: tu bucle en el centro de un mapa y artistas en tres niveles: Familiar Territory, Crossover y Out of Comfort.
 - **Tocadiscos**: dos platos (A y B) y una mesa de mezclas, con una guía de tres pasos (elige, pon a sonar, mezcla). En el modo sencillo cada plato tiene su canción, brazo, barra de avance, «Poner» e «Inicio»; la mesa tiene crossfader, «Mezclar al otro plato», Auto DJ, efectos y vinilos. «Más controles» añade ecualizador y filtro por plato, bucle, memorias, igualar y velocidad. Además: pads, caja de ritmos y grabación de la mezcla.

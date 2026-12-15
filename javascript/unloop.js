@@ -196,7 +196,7 @@ async function spFinish(){const q=spQ;history.replaceState(null,'',SP_REDIRECT+l
   let ver=null;try{ver=localStorage.getItem('unloop.sp.ver')}catch(e){}
   const tr=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'authorization_code',code:q.get('code'),redirect_uri:SP_REDIRECT,client_id:SPOTIFY_CLIENT_ID,code_verifier:ver||''})});
   const tk=await tr.json();if(!tr.ok||!tk.access_token)throw new Error(/redirect/i.test(tk.error_description||'')?'Spotify no reconoce la dirección de la web. La autora tiene que añadirla en Redirect URIs de Spotify for Developers.':'No se ha podido conectar con Spotify ('+(tk.error_description||tk.error||tr.status)+').');try{sessionStorage.setItem('unloop.sp.tok',JSON.stringify({t:tk.access_token,exp:Date.now()+((tk.expires_in||3600)-60)*1000}))}catch(e){}
-  const api=async u=>{const r=await fetch('https://api.spotify.com/v1/'+u,{headers:{Authorization:'Bearer '+tk.access_token}});if(r.status===403)throw new Error('Esta cuenta de Spotify no está autorizada en la app de UNLOOP. La autora tiene que añadir su email en el panel de Spotify for Developers.');if(!r.ok)throw new Error('Spotify no ha respondido ('+r.status+').');return r.json()};
+  const api=async u=>{const r=await fetch('https://api.spotify.com/v1/'+u,{headers:{Authorization:'Bearer '+tk.access_token}});if(r.status===403)throw new Error('Spotify no deja entrar a esta cuenta todavía: UNLOOP está en modo de prueba y solo acepta las cuentas que la autora ha añadido en Spotify for Developers. Mientras tanto, puedes registrarte con tu email.');if(!r.ok)throw new Error('Spotify no ha respondido ('+r.status+').');return r.json()};
   const me=await api('me');let arts=[];
   for(const tr2 of ['medium_term','short_term','long_term']){try{const t=await api('me/top/artists?limit=20&time_range='+tr2);arts=(t.items||[]).map(a=>({n:a.name,id:a.id,g:a.genres||[]}));if(arts.length)break}catch(e){if(/autorizada/.test(e.message))throw e}}
   let tracks=[];try{const tt=await api('me/top/tracks?limit=10&time_range=medium_term');tracks=(tt.items||[]).map(t=>(t.artists&&t.artists[0]?t.artists[0].name+' – ':'')+t.name)}catch(e){}
@@ -216,6 +216,8 @@ let dbP=null;function getDB(){if(!dbP)dbP=Promise.race([(async()=>{try{return (w
 setTimeout(getDB,0);
 const nowS=()=>new Date().toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'});
 async function uid(email){const t=email.trim().toLowerCase();try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return 'u'+[...new Uint8Array(d)].slice(0,10).map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){return 'u'+Math.abs(hash(t)).toString(16)}}
+async function passKey(email,p){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('unloop|'+email.trim().toLowerCase()+'|'+p));return [...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function sheetLogin(id,k){if(!SHEET_URL)return {err:'off'};try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),12000);const r=await fetch(SHEET_URL+'?login='+encodeURIComponent(id)+'&k='+encodeURIComponent(k),{signal:ctl.signal});clearTimeout(t);const d=await r.json();if('users' in d&&!('login' in d))return {err:'old'};return d}catch(e){return {err:'net'}}}
 function keepLocal(){ACC[ME.id]=ME;store.set('unloop.accounts',ACC);store.set('unloop.user',ME.id)}
 let wq=Promise.resolve();
 function sheetSend(){if(!SHEET_URL||!ME||window.__guest)return;const rec=Object.assign({},ME);delete rec.gen_keys;try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(rec)}).catch(()=>{})}catch(e){}}
@@ -245,12 +247,8 @@ function push(f){if(!ME||window.__guest)return;Object.assign(ME,f);keepLocal();d
   const enter=(first)=>{ss.set('unloop.in',ME.id);gate.hidden=true;intro.classList.add('out');document.body.classList.remove('gated');setTimeout(()=>{intro.remove();gate.remove()},950);
     if(!first)push({ultimo_acceso:nowS(),accesos:(+ME.accesos||0)+1});
     if(ME.generos_fav&&!S.genres.length){S.genres=ME.gen_keys||[];save()}
-    $('#fmuser').textContent='Hola, '+ME.nombre;if(goImport){svc=goImport;goImport='';location.hash='importar'}else location.hash=location.hash||'#inicio'};
+    $('#fmuser').textContent='Hola, '+ME.nombre;location.hash=location.hash||'#inicio'};
   $('#gcont').addEventListener('click',()=>enter(false));
-  let goImport='';
-  $$('[data-gapp]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.gapp,n=k==='apple'?'Apple Music':'Amazon Music';goImport=k;$$('[data-gapp]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-    $('#gappnote').hidden=false;$('#gappnote').innerHTML=`${n} no deja que otras webs lean tu cuenta. Regístrate y, al entrar, te enseñamos cómo descargar tu historial de ${n} y subirlo: UNLOOP lo lee en tu navegador.`;
-    $('#r-app').value=n;tab('reg')}));
   $('#gguest').addEventListener('click',()=>{window.__guest=true;ME=null;ss.set('unloop.in','guest');Object.assign(S,{seeds:[],genres:[],energy:0,langs:[],adv:2,fileTop:[],res:null});saved=[];moodList=[];
     gate.hidden=true;intro.classList.add('out');document.body.classList.remove('gated');setTimeout(()=>{intro.remove();gate.remove()},950);guestUI();location.hash=location.hash||'#inicio';route()});
   const spConnected=(d)=>{const box=$('#gsp');box.hidden=false;$('#gforms').hidden=true;$('#gwho').hidden=true;
@@ -276,15 +274,20 @@ function push(f){if(!ME||window.__guest)return;Object.assign(ME,f);keepLocal();d
   const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
   $('#greg').addEventListener('submit',async e=>{e.preventDefault();const st=$('#gstat');const n=$('#r-nombre').value.trim(),m=$('#r-email').value.trim();
     if(!n){st.textContent='Escribe tu nombre.';$('#r-nombre').focus();return}if(!okMail(m)){st.textContent='Escribe un email válido.';$('#r-email').focus();return}
+    const pw=$('#r-pass').value;if(pw.length<6){st.textContent='La contraseña necesita al menos 6 caracteres.';$('#r-pass').focus();return}
     if(!$('#r-ok').checked){st.textContent='Para entrar tienes que aceptar que guardemos tus datos.';return}
     const gk=$$('#r-gen [aria-pressed=true]').map(b=>b.dataset.k);
-    ME={id:await uid(m),nombre:n,email:m.toLowerCase(),edad:$('#r-edad').value,app:$('#r-app').value,horas:$('#r-horas').value,generos_fav:gk.map(k=>G[k][0]).join(', '),gen_keys:gk,registro:'Formulario',alta:nowS(),ultimo_acceso:nowS(),accesos:1,guardado_en:'Este navegador'};
+    ME={id:await uid(m),clave:await passKey(m,pw),nombre:n,email:m.toLowerCase(),edad:$('#r-edad').value,app:$('#r-app').value,horas:$('#r-horas').value,generos_fav:gk.map(k=>G[k][0]).join(', '),gen_keys:gk,registro:'Formulario',alta:nowS(),ultimo_acceso:nowS(),accesos:1,guardado_en:'Este navegador'};
     keepLocal();e.submitter&&(e.submitter.disabled=true);st.textContent='Creando tu cuenta…';dbWrite(true);await Promise.race([wq,new Promise(r=>setTimeout(r,4000))]);enter(true)});
-  $('#glog').addEventListener('submit',async e=>{e.preventDefault();const st=$('#gstat'),m=$('#l-email').value.trim();if(!okMail(m)){st.textContent='Escribe un email válido.';return}
-    const id=await uid(m);if(ACC[id]){ME=ACC[id];keepLocal();enter(false);return}
-    st.textContent='Buscando tu cuenta…';const db=await getDB();
-    if(db){try{const sn=await db.doc('registros/'+id).get();if(sn.exists){ME=Object.assign({id},sn.data());keepLocal();enter(false);return}}catch(e){}}
-    st.textContent='No encontramos esa cuenta. Créala en «Crear cuenta», solo es un momento.'});
+  $('#glog').addEventListener('submit',async e=>{e.preventDefault();const st=$('#gstat'),m=$('#l-email').value.trim(),pw=$('#l-pass').value;if(!okMail(m)){st.textContent='Escribe un email válido.';$('#l-email').focus();return}
+    if(!pw){st.textContent='Escribe tu contraseña.';$('#l-pass').focus();return}
+    const id=await uid(m),k=await passKey(m,pw),loc=ACC[id];
+    if(loc&&loc.clave){if(loc.clave===k){ME=loc;keepLocal();enter(false)}else{st.textContent='La contraseña no es correcta.';$('#l-pass').select()}return}
+    st.textContent='Buscando tu cuenta…';const btn=e.submitter;if(btn)btn.disabled=true;const d=await sheetLogin(id,k);if(btn)btn.disabled=false;
+    if(d.login==='ok'&&d.user){ME=Object.assign({},loc||{},d.user,{id,clave:k});keepLocal();dbWrite(false);enter(false);return}
+    if(d.login==='bad'){st.textContent='La contraseña no es correcta.';$('#l-pass').select();return}
+    if(loc){ME=Object.assign(loc,{clave:k});keepLocal();dbWrite(false);enter(false);return}
+    st.textContent=d.login==='none'?'No hay ninguna cuenta con ese email. Créala en «Regístrate».':d.err==='old'?'La hoja de registros todavía no tiene el inicio de sesión activado (hay que actualizar el script).':'No se ha podido comprobar tu cuenta. Revisa la conexión y vuelve a probar.'});
   if(SP_RET){gate.hidden=false;$('#gforms').hidden=true;const box=$('#gsp');box.hidden=false;box.innerHTML='<div class="gsp-top"><span class="sdot2"></span><div><strong>Conectando con Spotify…</strong><span>Leyendo tus artistas más escuchados</span></div></div><div class="gbar"><i style="width:70%"></i></div>';
     spFinish().then(spConnected).catch(err=>{box.hidden=true;$('#gforms').hidden=false;$('#gstat').textContent=err.message});}
   else setTimeout(()=>{gate.hidden=false;if(ME)showWho();else $('#gspot').focus()},reduce?0:1100);
@@ -667,9 +670,9 @@ $('#surp').addEventListener('click',()=>{const pool=farFromMe().slice();const pi
 $('#v-nuevos').addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(!b)return;const [k,i]=b.dataset.save.split(':');toggleSave(cur[k][+i]);b.setAttribute('aria-pressed',isSaved(cur[k][+i].n))});
 /* encuestas: resultados */
 function renderEnc(){const loop=store.get('unloop.loop',null),R=S.res,n=R?R.fam.length+R.cro.length+R.out.length:0;
-  $('#encres').innerHTML=`<div style="background:var(--rosa);color:#000"><span>Encuesta de descubrimiento</span>${R?`<b class="big">${n}</b><p>artistas recomendados en tres niveles</p><a href="#resultados">Ver mis resultados →</a>`:`<b class="big">—</b><p>Todavía no la has hecho.</p><a href="#encuesta">Hacerla ahora →</a>`}</div>
-   <div style="background:var(--nar);color:#000"><span>¿Cuánto repites?</span>${loop!=null?`<b class="big">${loop}</b><p>tu índice de bucle, de 0 a 100</p><a href="#test-bucle">Repetir el test →</a>`:`<b class="big">—</b><p>Descubre lo cerrado que está tu bucle.</p><a href="#test-bucle">Hacer el test →</a>`}</div>
-   <div style="background:var(--azul);color:#fff"><span>¿Qué te apetece hoy?</span>${moodList.length?`<b class="big">${moodList.length}</b><p>canciones en tu playlist: ${moodList.slice(0,3).map(o=>esc(o.n)).join(', ')}…</p><a href="#tocadiscos" data-mood-dj>Pincharla en el tocadiscos →</a>`:`<b class="big">—</b><p>Una playlist según tu momento y tu mood.</p><a href="#mood">Crear mi playlist →</a>`}</div>`}
+  $('#encres').innerHTML=`<div style="background:var(--rosa);color:#000"><span>Encuesta de descubrimiento</span>${R?`<b class="big">${n}</b><p>artistas recomendados en tres niveles</p><a href="#resultados">Ver mis resultados →</a>`:`<b class="big">5</b><p>preguntas para empezar a salir de tu bucle.</p><a href="#encuesta">Hacerla ahora →</a>`}</div>
+   <div style="background:var(--nar);color:#000"><span>¿Cuánto repites?</span>${loop!=null?`<b class="big">${loop}</b><p>tu índice de bucle, de 0 a 100</p><a href="#test-bucle">Repetir el test →</a>`:`<b class="big">6</b><p>preguntas para saber lo cerrado que está tu bucle.</p><a href="#test-bucle">Hacer el test →</a>`}</div>
+   <div style="background:var(--azul);color:#fff"><span>¿Qué te apetece hoy?</span>${moodList.length?`<b class="big">${moodList.length}</b><p>canciones en tu playlist: ${moodList.slice(0,3).map(o=>esc(o.n)).join(', ')}…</p><a href="#tocadiscos" data-mood-dj>Pincharla en el tocadiscos →</a>`:`<b class="big">3</b><p>preguntas para una playlist según tu momento y tu mood.</p><a href="#mood">Crear mi playlist →</a>`}</div>`}
 $('#encres').addEventListener('click',e=>{if(e.target.closest('[data-mood-dj]'))djSrc='mood'});
 /* mi lista: sugerencias */
 function renderSug(){cur.msug=ART.slice().sort(()=>Math.random()-.5).slice(0,6).map(a=>({n:a.n,s:a.s,why:a.g.map(x=>G[x][0]).join(' · '),col:COL[['nar','rosa','lila','azul'][hash(a.n)%4]],nk:true}));$('#msug').innerHTML=cur.msug.map((o,i)=>cardHTML(o,'msug',o.col,i)).join('')}

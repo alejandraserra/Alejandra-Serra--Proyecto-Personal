@@ -4,9 +4,13 @@ La web está en GitHub Pages, que no guarda datos. Para reunir en un mismo sitio
 
 ## Qué se guarda
 
-Una fila por persona: nombre, email, edad, app de música, géneros favoritos, cómo se registró, top de artistas y canciones de Spotify, top del historial subido de Apple Music o Amazon Music, respuestas de las encuestas, resultados, índice de bucle, playlist mood, Mi lista y los artistas que ya conocía. Quien entra como anónimo no se guarda.
+Una fila por persona: nombre, email, edad, app de música, géneros favoritos, cómo se registró, top de artistas y canciones de Spotify, top del historial subido de Apple Music o Amazon Music, respuestas de las encuestas, resultados, índice de bucle, playlist mood, Mi lista y los artistas que ya conocía. Quien entra como anónimo no se guarda. La contraseña nunca se guarda tal cual: llega cifrada (SHA-256) en la columna «Clave (cifrada)».
 
 La hoja se descarga como Excel en Archivo → Descargar → Microsoft Excel (.xlsx).
+
+## Iniciar sesión desde cualquier dispositivo
+
+Al iniciar sesión, la web manda a la hoja el ID de la cuenta y la contraseña cifrada. Si coinciden, la hoja devuelve los datos de esa persona (sin la clave) y la web los recupera. Así se puede entrar desde otro navegador o desde el móvil.
 
 ## Cómo aprende la web
 

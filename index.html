@@ -22,18 +22,16 @@
     <p class="gl" id="gsub">Entra para guardar tus encuestas y recibir recomendaciones a tu medida.</p>
     <div class="gwho" id="gwho" hidden><button class="gsub" id="gcont">Continuar como <span id="gname"></span></button><button class="glink" id="gother">No soy yo · usar otra cuenta</button></div>
     <div id="gforms">
-      <p class="gsec">Conecta tu música <span>· recomendado</span></p>
+      <p class="gsec">Entra con Spotify <span>· recomendado</span></p>
       <div class="gapps">
         <button type="button" class="gspot" id="gspot"><span></span>Spotify</button>
-        <button type="button" class="gapp" data-gapp="apple"><i style="background:#FA2D48"></i>Apple Music</button>
-        <button type="button" class="gapp" data-gapp="amazon"><i style="background:#25D1DA"></i>Amazon Music</button>
       </div>
-      <p class="gappnote" id="gappnote" hidden></p>
       <p class="gor"><span>o con tu email</span></p>
       <div class="gtabs" role="tablist"><button role="tab" data-gt="reg" aria-selected="false">Regístrate</button><button role="tab" data-gt="log" aria-selected="false">Inicia sesión</button></div>
       <form class="gf" id="greg" novalidate hidden>
         <label>Nombre<input type="text" id="r-nombre" autocomplete="given-name" required maxlength="60"></label>
         <label>Email<input type="email" id="r-email" autocomplete="email" required maxlength="120"></label>
+        <label>Contraseña <span class="gmin">(mínimo 6 caracteres)</span><input type="password" id="r-pass" autocomplete="new-password" required minlength="6" maxlength="80"></label>
         <label>¿Con qué app escuchas música?<select id="r-app"><option value="">Elige</option><option>Spotify</option><option>Apple Music</option><option>Amazon Music</option><option>YouTube Music</option><option>Otra</option></select></label>
         <div class="g2">
           <label>Edad<select id="r-edad"><option value="">Elige</option><option>Menos de 18</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45 o más</option></select></label>
@@ -45,6 +43,7 @@
       </form>
       <form class="gf" id="glog" novalidate hidden>
         <label>Email<input type="email" id="l-email" autocomplete="email" required maxlength="120"></label>
+        <label>Contraseña<input type="password" id="l-pass" autocomplete="current-password" required maxlength="80"></label>
         <button class="gsub" type="submit">Entrar</button>
       </form>
       <div class="ganon">
@@ -64,7 +63,7 @@
       <button class="glink" id="gspback" type="button">← Volver</button>
     </div>
     <p id="gstat" role="status" aria-live="polite"></p>
-    <p class="gfine" id="gfine">Es un prototipo de clase: entras con Spotify o con tu email, sin contraseña. Tus datos solo los ve la autora del proyecto y sirven para mejorar las recomendaciones.</p>
+    <p class="gfine" id="gfine">Tu cuenta guarda tus encuestas y lo que escuchas, para que las recomendaciones mejoren cada vez que vuelves.</p>
   </div>
 </div>
 
@@ -432,17 +431,6 @@
         <p class="mx-help">Izquierda: suena A · Centro: los dos · Derecha: suena B</p><div class="mx-xf"><span>A</span><input type="range" id="xf" min="0" max="1" step="0.01" value="0.5" aria-label="Crossfader: de A a B"><span>B</span></div>
         <button class="st-mixb" id="mix">Mezclar al otro plato ⇄</button>
         <label class="dk-chk mx-auto"><input type="checkbox" id="autodj"> Auto DJ: cuando una canción acaba, mezcla sola con la siguiente de la lista</label>
-        <p class="st-k" style="margin:16px 0 4px">Efectos</p><p class="mx-help" style="margin:0 0 8px">Púlsalos para encenderlos y apagarlos.</p>
-        <div class="pads st-fx">
-          <button data-fx="filter" title="Quita los agudos, como si sonara en otra habitación"><b>Filtro</b><small>otra habitación</small></button>
-          <button data-fx="echo" title="Repite el sonido como un eco"><b>Eco</b><small>se repite</small></button>
-          <button data-fx="cut" title="Corta el sonido a ritmo"><b>Corte</b><small>a trozos</small></button>
-          <button data-fx="bass" title="Sube los graves"><b>Graves</b><small>más bajo</small></button>
-          <button data-fx="verb" title="Suena como en una sala grande"><b>Sala</b><small>reverberación</small></button>
-          <button data-fx="phone" title="Suena como por teléfono"><b>Teléfono</b><small>lo-fi</small></button>
-        </div>
-        <p class="st-k" style="margin:16px 0 8px">Vinilos</p>
-        <div class="mats" id="mats" role="group" aria-label="Color de los vinilos"></div>
       </section>
       <section class="dk" id="dk1" data-d="1" style="--dc:#2037DC">
         <div class="dk-head"><span class="dk-l">B</span><div class="dk-t"><b id="tt1">Plato vacío</b><span id="ta1">Carga una canción desde la lista de abajo</span></div><span class="dk-cv" id="cv1" aria-hidden="true"></span></div>
@@ -461,6 +449,21 @@
         <div class="dk-cues"><span class="st-k" title="Pulsa 1, 2 o 3 para guardar un momento de la canción; vuelve a pulsar para saltar a él">Memorias</span><button data-cue="0" title="Primera vez: guarda este momento. Después: salta a él">1</button><button data-cue="1" title="Primera vez: guarda este momento. Después: salta a él">2</button><button data-cue="2" title="Primera vez: guarda este momento. Después: salta a él">3</button><button data-act="clrcue" class="dk-clr" title="Borra las memorias">Borrar</button></div>
         <label class="st-sl">Velocidad<input type="range" id="rt1" min="0.75" max="1.25" step="0.01" value="1"><output id="rtv1">100 %</output></label>
         <label class="dk-chk"><input type="checkbox" id="kl1"> Mantener el tono al cambiar la velocidad</label>
+      </section>
+    </div>
+    <div class="dj-extra">
+      <section class="dj-x"><p class="st-k">Efectos</p><p class="mx-help">Púlsalos para encenderlos y apagarlos.</p>
+        <div class="pads st-fx">
+          <button data-fx="filter" title="Quita los agudos, como si sonara en otra habitación"><b>Filtro</b><small>otra habitación</small></button>
+          <button data-fx="echo" title="Repite el sonido como un eco"><b>Eco</b><small>se repite</small></button>
+          <button data-fx="cut" title="Corta el sonido a ritmo"><b>Corte</b><small>a trozos</small></button>
+          <button data-fx="bass" title="Sube los graves"><b>Graves</b><small>más bajo</small></button>
+          <button data-fx="verb" title="Suena como en una sala grande"><b>Sala</b><small>reverberación</small></button>
+          <button data-fx="phone" title="Suena como por teléfono"><b>Teléfono</b><small>lo-fi</small></button>
+        </div>
+      </section>
+      <section class="dj-x dj-x-mats"><p class="st-k">Vinilos</p><p class="mx-help">Cambia el color de los discos.</p>
+        <div class="mats" id="mats" role="group" aria-label="Color de los vinilos"></div>
       </section>
     </div>
     <div class="st-grid">
