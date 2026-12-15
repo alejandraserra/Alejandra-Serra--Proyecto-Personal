@@ -449,6 +449,7 @@ NO SIRVE SI:
 - [Aparecen fondos o colores fuera de la paleta definida en la memoria.]
 
 LO SABRÉ PORQUE: [La portada y la entrada mantienen el lenguaje visual de las capturas del Figma en escritorio y móvil.]
+
 ## [16/12] · [Disco de géneros y fotos siempre]
 
 QUIERO: [Un mapa de géneros que combine con el Figma y sea interactivo, y que ningún artista, canción o disco se quede sin foto.]
