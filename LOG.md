@@ -199,3 +199,7 @@ Aprendido: [Se movieron los diez `.js` y los cinco `.css` y se actualizaron sus 
 ## [15/12] · [Estética de Figma y apartados completos]
 Criterio: [Seguir las capturas de la memoria de Figma y completar Encuestas, Tocadiscos y Novedades. ✅ · registro de la URL en Spotify pendiente]
 Aprendido: [La web se reunió en `index.html`, `css/unloop.css` y `javascript/unloop.js` con la composición de las capturas; logo e icono de Spotify pasan a `assets/`. Se retiraron las páginas anteriores (Descubre, Cómo funciona, Sobre el proyecto, Novedades y Estudio) y su código. Novedades añade «Sigue a un artista», Bandsintown y un bloque de noticias y vídeos; Novedades entra en el menú principal. Revisado en ordenador, tableta y móvil sin errores. El inicio de sesión con Spotify necesita que la URL de la web esté en Redirect URIs.]
+
+## [15/12] · [Sobre UNLOOP e Investigación con la memoria]
+Criterio: [Rellenar las partes vacías con la información necesaria de la memoria de Figma, sin pasar toda la memoria a la web. ✅]
+Aprendido: [En Sobre UNLOOP se añadieron la idea (concepto e hipótesis, bucle, zona de confort y mapa musical), qué quiero que sienta, piense y haga quien la usa, «Si UNLOOP fuera una persona» (misión, villano, superpoder, personas a salvar, kriptonita y personalidad) y cómo habla UNLOOP. En Investigación se añadieron cómo analicé los datos, sus límites y cómo paso de los datos a la web. Se quitaron un bloque vacío y un hueco bajo los títulos. Revisado en ordenador y móvil sin errores.]

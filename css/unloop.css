@@ -544,3 +544,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .nov-chips .pill{cursor:pointer;color:var(--ink)}
 .nov-chips .pill:hover{border-color:var(--rosa);color:var(--rosa)}
 .nov-chips p{margin:0;font-size:15px}
+
+/* Sobre UNLOOP e Investigación · textos de la memoria */
+.ab-lead{max-width:34ch;margin:28px 0 0;font-size:clamp(19px,2vw,24px)}
+.ab-txt{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;max-width:1100px}
+.ab-txt p{margin:0;font-size:17px;line-height:1.6;color:rgba(255,255,255,.85)}
+.ab-yo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ab-yo .ab-q h3{font-size:clamp(26px,2.6vw,36px);margin:16px 0 12px}
+.ab-yo .ab-q .pill{font-size:13px}
+.ab-3 .ab-q p{margin-top:16px;font-size:18px}
+.ab-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+@media (max-width:900px){.ab-yo{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.ab-txt,.ab-yo{grid-template-columns:1fr}}
