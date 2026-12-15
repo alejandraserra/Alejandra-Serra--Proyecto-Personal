@@ -239,3 +239,7 @@ Aprendido: [«Inicia sesión» solo encontraba cuentas creadas en el mismo naveg
 ## [15/12] · [Contraseña con sentido y dónde se guardan los registros]
 Criterio: [Que el inicio de sesión explique la contraseña y que los registros se vean en el Excel. ✅]
 Aprendido: [Los registros sí llegaban a la hoja, pero a la pestaña «Registros», no a «Hoja 1», que es la que se abre primero. En el registro ahora pone «Crea una contraseña», e iniciar sesión explica que quien se registró sin contraseña o con Spotify puede escribir una nueva y se guarda. Se añade un enlace «¿No tienes cuenta? Regístrate».]
+
+## [15/12] · [Portadas de las canciones en un solo color]
+Criterio: [Que la lista del tocadiscos y el buscador enseñen la portada de cada canción, tratada con un color de la web, en vez de un cuadrado negro. ✅]
+Aprendido: [La portada no salía porque se escribía dentro de un atributo style con comillas dobles y el HTML se cortaba. Ahora es una imagen: se pasa a blanco y negro con más contraste y se tiñe con un solo color de la paleta (morado, rosa, azul o naranja), como la referencia de «Personas a salvar». Si no hay portada, se ve la bola de color.]
