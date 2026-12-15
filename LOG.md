@@ -263,3 +263,8 @@ Aprendido: [El script nuevo de google-sheets/registros.gs se pegó en Apps Scrip
 ## [16/12] · [Interacción al estilo Apple]
 Criterio: [Más interacción siguiendo el Figma: discos, formas redondas, onda que no para y tarjetas que se enderezan al pasar por encima. ✅]
 Aprendido: [«Cómo funciona» y «Tres niveles» se unen en una escena fija de tres pantallas de alto: el vinilo gira con el scroll y al arrastrarlo, aparece el bucle y después los tres anillos con tus artistas (o unos de ejemplo). En el móvil, deslizar en vertical sigue bajando la página y deslizar de lado gira el disco. La portada se aleja al bajar, las tarjetas se inclinan siguiendo el cursor, las cifras cuentan hacia arriba y las capturas de los referentes se amplían. El visor de ampliar tapaba la página aunque estuviera oculto; se corrigió antes de subirlo. Con «reducir movimiento» activado, todo se ve quieto y completo.]
+
+
+## [16/12/2026] · [Portada alineada con el grafismo de Figma]
+Criterio: [Seguir el lenguaje visual de la memoria Figma sin desmontar la web ni sus funciones. ✅]
+Aprendido: [La paleta se limita a negro, grises cálidos y acentos naranja, amarillo, rosa, lila y azul. Se da más presencia a la tipografía Archivo Black, a la onda inferior y a las formas redondas, con la navegación en píldora y las tarjetas oscuras del sistema visual. En la portada se añaden tres círculos con movimiento suave, separados del titular, y la secuencia de entrada llena la pantalla y se desvanece sin logotipo. Se conservan el contenido y los enlaces existentes. La comprobación visual en navegadores aún queda pendiente.]

@@ -232,11 +232,7 @@ function push(f){if(!ME||window.__guest)return;Object.assign(ME,f);keepLocal();d
   if(ME&&ss.get('unloop.in')===ME.id){intro.remove();$('#gate').remove();
     spBack(spAfter());
     return}
-  const balls=(first)=>{const cols=innerWidth<600?5:8, rows=Math.ceil(innerHeight/(innerWidth/cols))+1;intro.style.setProperty('--c',cols);
-    const pal=['#2037DC','#A43BF1','#FF0EB8','#FF7D00','#EEC800'];let h='';
-    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const t=(c/(cols-1))*4,i=Math.min(3,Math.floor(t)),a=pal[i],b=pal[i+1];h+=`<i style="background:radial-gradient(circle at 30% 30%,${a},${b});animation-delay:${reduce||!first?0:(r+c)*35}ms"></i>`}
-    intro.innerHTML=h};
-  balls(true);let rsz=0;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(()=>{if(intro.isConnected&&!intro.classList.contains('out'))balls(false)},150)});document.body.classList.add('gated');
+  const balls=(first)=>{const w=innerWidth,h=innerHeight,cols=w<600?5:Math.max(5,Math.ceil(w/Math.max(1,h/5))),rows=w<600?Math.max(5,Math.ceil(h/(w/5))):5,cell=Math.max(w/cols,h/rows);intro.style.setProperty('--c',cols);intro.style.setProperty('--rows',rows);intro.style.setProperty('--bubble-size',cell+'px');const pal=['#2037DC','#A43BF1','#FF0EB8','#FF7D00','#EEC800'],offset=[0,2,0,1,1];let html='';for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const t=Math.max(0,Math.min(4,Math.round(c/Math.max(1,cols-1)*4+offset[r%offset.length]))),a=pal[Math.min(4,t)],b=pal[Math.min(4,t+1)];html+='<i style="--delay:'+(reduce?0:((r*cols+c)%9)*14)+'ms;background:radial-gradient(circle at 30% 28%,'+a+','+b+')"></i>'}intro.innerHTML=html;};let introSizeTimer;addEventListener('resize',()=>{clearTimeout(introSizeTimer);introSizeTimer=setTimeout(()=>{if(intro.isConnected&&!intro.classList.contains('out'))balls(false)},120)});  balls(true);document.body.classList.add('gated');setTimeout(()=>{if(intro.isConnected)intro.classList.add('out')},1650);
   const gate=$('#gate');
   $('#r-gen').innerHTML=['pop','reggaeton','indiepop','rock','hiphop','trap','electronica','rnb','latinpop','flamenco','jazz','kpop'].map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${G[k][0]}</button>`).join('');
   $('#r-gen').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const on=b.getAttribute('aria-pressed')==='true';if(!on&&$$('#r-gen [aria-pressed=true]').length>=3){$('#gstat').textContent='Puedes elegir hasta 3 géneros.';return}b.setAttribute('aria-pressed',!on);$('#gstat').textContent=''});

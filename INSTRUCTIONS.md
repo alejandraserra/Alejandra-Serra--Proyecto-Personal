@@ -433,3 +433,19 @@ NO SIRVE SI:
 - [Aparecen formas o colores que no están en el Figma.]
 
 LO SABRÉ PORQUE: [Bajo por el inicio en el móvil y en el ordenador, giro el disco y amplío la captura de un referente.]
+
+
+## [16/12] · [Ajuste visual con la memoria Figma]
+
+QUIERO: [Que la web siga el grafismo y las capturas web que hay en la memoria Figma de UNLOOP, manteniendo las funciones que ya tiene.]
+
+SERÁ BUENO SI:
+- [La portada combina titulares Archivo Black, paleta UNLOOP, círculos de color y onda animada, con espacio entre cada elemento.]
+- [La navegación en píldora y las tarjetas oscuras redondeadas usan rosa para señalar estados activos.]
+- [La entrada de círculos llena la pantalla, se desvanece y no muestra el logotipo.]
+
+NO SIRVE SI:
+- [La onda, el título, los círculos o los botones se pisan.]
+- [Aparecen fondos o colores fuera de la paleta definida en la memoria.]
+
+LO SABRÉ PORQUE: [La portada y la entrada mantienen el lenguaje visual de las capturas del Figma en escritorio y móvil.]

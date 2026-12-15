@@ -96,3 +96,7 @@ Al terminar las preguntas, UNLOOP busca canciones, álbumes y artistas del catá
 La portada se centra en la pregunta y la encuesta. El menú hamburguesa organiza los destinos en columnas y la barra de accesos fija queda bajo la cabecera para saltar entre Inicio, Encuesta, Descubre, Novedades y Estudio. Spotify, Google y Apple vuelven a UNLOOP tras autorizarse cuando estén configuradas sus credenciales. Apple ID autentica la cuenta; Apple Music requiere una conexión musical distinta con MusicKit.
 
 Actualización 15/12: la web se entra con Spotify, con cuenta de email o como invitado; los datos se guardan en el navegador. Hay tres encuestas (descubrimiento, «¿Cuánto repites?» y «¿Qué te apetece hoy?»), un tocadiscos que mezcla canciones de encuestas, mood, Mi lista, playlists propias o búsquedas (fragmentos de 30 s) y Novedades con lanzamientos de Spotify, enlaces a conciertos y noticias. Falta añadir la URL de la web a Redirect URIs en Spotify for Developers para que el inicio de sesión funcione aquí.
+
+
+## Ajuste visual según la memoria Figma (16/12/2026)
+La web aplica el grafismo de UNLOOP a la portada y sus interacciones: fondo negro, grises cálidos en tarjetas, tipografía Archivo Black para titulares y TikTok Sans para interfaz, acentos naranja/amarillo/rosa/lila/azul, tarjetas redondeadas y navegación en píldora. La portada incorpora los círculos de color y mantiene la onda animada. La entrada de círculos ocupa el viewport, no lleva logotipo y se desvanece antes de mostrar el acceso.
