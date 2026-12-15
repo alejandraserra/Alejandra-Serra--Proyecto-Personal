@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/unloop.css?v=1216c">
+<link rel="stylesheet" href="css/unloop.css?v=1216e">
 </head>
 <body>
 
@@ -131,24 +131,27 @@
     </div>
     <div class="rowbtns" style="margin-top:28px"><a class="btn" href="#novedades">Ver novedades</a></div>
   </div></div>
-  <div class="band"><div class="wrap">
-    <div class="ab-head"><h2>Cómo funciona</h2><p class="lead">UNLOOP parte de lo que ya escuchas y te lleva, paso a paso, hacia música que normalmente no buscarías.</p></div>
-    <ol class="hsteps">
-      <li><span class="hn" style="color:var(--nar)">01</span><div><h3>Cuéntanos qué escuchas</h3><p>Responde una encuesta de cinco preguntas o conecta tu Spotify.</p></div></li>
-      <li><span class="hn" style="color:var(--rosa)">02</span><div><h3>Dibujamos tu bucle</h3><p>Situamos tus artistas y géneros en un mapa musical: esa es tu zona de confort.</p></div></li>
-      <li><span class="hn" style="color:var(--azul)">03</span><div><h3>Te sacamos de él</h3><p>Recibes artistas y canciones a tres distancias distintas, para salir poco a poco o de golpe.</p></div></li>
-    </ol>
-  </div></div>
-  <div class="band hlv-band"><div class="wrap">
-    <div class="ab-head"><h2>Tres niveles</h2><p class="lead">Cuanto más a la derecha, más lejos de tu zona de confort.</p></div>
-    <div class="hlv">
-      <div class="hlv-line" aria-hidden="true"></div>
-      <div class="hlv-i"><span class="hlv-c" style="background:var(--nar)">1</span><h3>Familiar Territory</h3><p>Artistas parecidos a los que ya escuchas. Un primer paso fuera, sin sustos.</p></div>
-      <div class="hlv-i"><span class="hlv-c" style="background:var(--rosa)">2</span><h3>Crossover</h3><p>Mezclas entre lo que conoces y algo distinto: géneros vecinos, otros idiomas.</p></div>
-      <div class="hlv-i"><span class="hlv-c" style="background:var(--azul);color:#fff">3</span><h3>Out of Comfort</h3><p>Música alejada de tus gustos habituales. Aquí está lo que nunca habrías buscado.</p></div>
-    </div>
-    <div class="ends" style="margin-top:28px"><span>← Zona de confort</span><span>Lo desconocido →</span></div>
-  </div></div>
+  <section class="loopscene" id="loopscene" aria-label="Cómo funciona UNLOOP">
+    <div class="ls-sticky"><div class="wrap ls-grid">
+      <div class="ls-txt">
+        <p class="mut">Cómo funciona</p>
+        <ol class="ls-steps">
+          <li data-st="0"><span class="hn" style="color:var(--nar)">01</span><h3>Cuéntanos qué escuchas</h3><p>Responde una encuesta corta o conecta tu Spotify. En el centro del disco estás tú.</p></li>
+          <li data-st="1"><span class="hn" style="color:var(--rosa)">02</span><h3>Dibujamos tu bucle</h3><p>Tus artistas y géneros forman un círculo cerrado: tu zona de confort.</p></li>
+          <li data-st="2"><span class="hn" style="color:#5468FF">03</span><h3>Te sacamos de él</h3><p>Artistas a tres distancias: Familiar Territory, Crossover y Out of Comfort. Sal poco a poco o de golpe.</p></li>
+        </ol>
+        <p class="ls-hint">Arrastra el disco para girarlo.</p>
+      </div>
+      <div class="ls-stage" id="lsstage">
+        <div class="ls-ring" data-r="2" style="--c:var(--azul)"><span>Out of Comfort</span></div>
+        <div class="ls-ring" data-r="1" style="--c:var(--rosa)"><span>Crossover</span></div>
+        <div class="ls-ring" data-r="0" style="--c:var(--nar)"><span>Familiar Territory</span></div>
+        <div class="ls-loop" aria-hidden="true"></div>
+        <div class="ls-disc" id="lsdisc" role="img" aria-label="Disco de vinilo que gira: en el centro estás tú"><div class="ls-lab"><b>Tú</b></div></div>
+        <div class="ls-arts" id="lsarts" aria-hidden="true"></div>
+      </div>
+    </div></div>
+  </section>
   <div class="band"><div class="wrap">
     <div class="ab-head"><h2>Hoy en UNLOOP</h2><p class="lead">Tres cosas para hacer ahora mismo.</p></div>
     <div class="today3" id="today3"></div>
@@ -668,6 +671,6 @@
   <div class="wrap fbot2"><span>© 2026 UNLOOP · Catálogo de muestra de unos 140 artistas</span><span class="flinks"><a href="#about">Sobre UNLOOP</a><a href="#investigacion">Investigación</a><a href="#preguntas">Preguntas</a><a href="#admin">Registros (autora)</a></span></div>
 </footer>
 
-<script src="javascript/unloop.js?v=1216c"></script>
+<script src="javascript/unloop.js?v=1216e"></script>
 </body>
 </html>

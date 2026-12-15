@@ -418,3 +418,18 @@ NO SIRVE SI:
 - [En «Sobre UNLOOP» aparecen el villano, el tono de voz o las cuatro preguntas.]
 
 LO SABRÉ PORQUE: [Bajo por todas las páginas en el móvil y en el ordenador y todo está en su sitio.]
+
+## [16/12] · [Interacción como la web de Apple]
+
+QUIERO: [Que la web sea más interactiva, con cosas para mover, girar y ampliar, como la web de Apple, pero siguiendo la estética del Figma.]
+
+SERÁ BUENO SI:
+- [Al bajar por el inicio, un disco gira y va enseñando cómo funciona UNLOOP y los tres niveles.]
+- [El disco se puede girar con el dedo o el ratón.]
+- [Las tarjetas reaccionan al pasar por encima, las cifras cuentan y las imágenes se pueden ampliar.]
+
+NO SIRVE SI:
+- [El movimiento tapa el contenido o impide bajar por la página en el móvil.]
+- [Aparecen formas o colores que no están en el Figma.]
+
+LO SABRÉ PORQUE: [Bajo por el inicio en el móvil y en el ordenador, giro el disco y amplío la captura de un referente.]

@@ -7,6 +7,7 @@ Web de descubrimiento musical para salir del bucle de escuchar siempre lo mismo.
 ## Qué hace
 
 - **Entrada**: las bolas de colores se quedan detrás mientras eliges cómo entrar: con Spotify, registrándote con email y contraseña, iniciando sesión (también desde otro dispositivo, porque la cuenta se comprueba en la hoja de Google) o como anónimo (no se guarda nada y las recomendaciones son menos exactas). Al entrar, las bolas desaparecen.
+- **Inicio**: al bajar, el título se aleja y la onda crece. «Cómo funciona» es una escena fija en la que un vinilo gira con el scroll (también se puede girar arrastrándolo) y de él salen tu bucle, los tres niveles y tus artistas.
 - **Encuestas**: encuesta de descubrimiento (5 pasos: artistas, géneros, energía, idioma y distancia), «¿Cuánto repites?» (índice de bucle) y «¿Qué te apetece hoy?» (playlist según tu mood).
 - **Resultados**: tu bucle en el centro de un mapa y artistas en tres niveles: Familiar Territory, Crossover y Out of Comfort.
 - **Tocadiscos**: dos platos (A y B) y una mesa de mezclas, con una guía de tres pasos (elige, pon a sonar, mezcla). En el modo sencillo cada plato tiene su canción, brazo, barra de avance, «Poner» e «Inicio»; la mesa tiene crossfader, «Mezclar al otro plato» y Auto DJ; debajo de los platos están los efectos y los vinilos. «Más controles» añade ecualizador y filtro por plato, bucle, memorias, igualar y velocidad. Además: pads, caja de ritmos y grabación de la mezcla.
@@ -16,6 +17,8 @@ Web de descubrimiento musical para salir del bucle de escuchar siempre lo mismo.
 - **Sobre UNLOOP**: la idea del proyecto, la investigación (con los cinco referentes) y preguntas frecuentes.
 
 ## Dispositivos
+
+Las tarjetas se inclinan siguiendo el cursor, las cifras cuentan hacia arriba al aparecer y las capturas de los referentes se amplían al pulsarlas. Todo el movimiento se desactiva si el dispositivo pide reducirlo.
 
 La web se adapta a móvil, tableta (iPad en vertical y horizontal), portátil y pantallas grandes, y se reorganiza al estrechar la ventana. Revisada de 320 a 1920 píxeles de ancho. No hay que desplazarse de lado en ninguna página: las tarjetas van en cuadrícula y los bloques aparecen con una animación suave al bajar (sin animación si el dispositivo pide reducir el movimiento).
 

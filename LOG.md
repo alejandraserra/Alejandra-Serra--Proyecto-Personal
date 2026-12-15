@@ -259,3 +259,7 @@ Aprendido: [Algunas canciones se quedaban sin portada porque solo se guardaba si
 ## [16/12] · [Script de la hoja actualizado y fichas al día]
 Criterio: [Que el inicio de sesión funcione desde cualquier dispositivo y que las fichas recojan los cambios. ✅]
 Aprendido: [El script nuevo de google-sheets/registros.gs se pegó en Apps Script y se publicó como versión 2 de la misma implementación, así la URL no cambia. Se comprobó que responde al inicio de sesión. CONTEXT, INSTRUCTIONS, SOUL y README se actualizan con los cambios del 16/12 sin cambiar su estructura.]
+
+## [16/12] · [Interacción al estilo Apple]
+Criterio: [Más interacción siguiendo el Figma: discos, formas redondas, onda que no para y tarjetas que se enderezan al pasar por encima. ✅]
+Aprendido: [«Cómo funciona» y «Tres niveles» se unen en una escena fija de tres pantallas de alto: el vinilo gira con el scroll y al arrastrarlo, aparece el bucle y después los tres anillos con tus artistas (o unos de ejemplo). En el móvil, deslizar en vertical sigue bajando la página y deslizar de lado gira el disco. La portada se aleja al bajar, las tarjetas se inclinan siguiendo el cursor, las cifras cuentan hacia arriba y las capturas de los referentes se amplían. El visor de ampliar tapaba la página aunque estuviera oculto; se corrigió antes de subirlo. Con «reducir movimiento» activado, todo se ve quieto y completo.]

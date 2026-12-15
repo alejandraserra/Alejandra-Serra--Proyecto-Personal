@@ -923,3 +923,52 @@ h1,h2,h3{overflow-wrap:break-word}
 @media (max-width:1100px){.st-pad,.st-seq{grid-column:span 12}}
 @media (max-width:760px){.dk,.mx,.dj-x,.st-box{padding:16px}.dj,.dj-extra,.st-grid{gap:16px}.dj-x .st-fx{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.st-pads{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.st-pads button{aspect-ratio:auto;min-height:72px}.st-pads button b{font-size:18px}}
+/* ===== Interacción tipo Apple ===== */
+/* Escena del vinilo: se queda fija mientras bajas y el disco gira */
+.loopscene{height:300svh;position:relative;border-top:1px solid var(--line)}
+.ls-sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
+.ls-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;width:100%}
+.ls-steps{list-style:none;margin:16px 0 0;padding:0;display:grid}
+.ls-steps li{grid-area:1/1;opacity:0;transform:translateY(24px);transition:opacity .5s ease-in-out,transform .5s ease-in-out}
+.ls-steps li.on{opacity:1;transform:none}
+.ls-steps .hn{font-family:var(--h);font-size:clamp(40px,5vw,64px);line-height:1}
+.ls-steps h3{font-size:clamp(28px,3.4vw,40px);margin:8px 0 16px}
+.ls-steps p{margin:0;font-size:clamp(17px,1.6vw,20px);line-height:1.4;color:rgba(255,255,255,.82);max-width:34ch}
+.ls-hint{margin:40px 0 0;font-size:15px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.ls-hint::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--rosa);animation:blink 1.4s ease-in-out infinite}
+.ls-stage{position:relative;aspect-ratio:1;width:min(100%,72svh);margin:0 auto;container-type:size;display:grid;place-items:center}
+.ls-disc{position:absolute;width:46%;aspect-ratio:1;border-radius:50%;cursor:grab;touch-action:none;will-change:transform;
+  background:radial-gradient(circle,transparent 30%,rgba(255,255,255,.05) 31%,transparent 32%),repeating-radial-gradient(circle,#0d0d0d 0 2px,#1c1c1c 2px 4px);box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.08)}
+.ls-disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 10%,rgba(255,255,255,.14) 14%,transparent 20% 60%,rgba(255,255,255,.1) 64%,transparent 70%)}
+.ls-disc.grab{cursor:grabbing}
+.ls-lab{position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle at 30% 28%,#FF7D00,#FF0EB8 50%,#A43BF1);display:grid;place-items:center}
+.ls-lab b{font-family:var(--h);font-weight:400;font-size:clamp(16px,6cqmin,34px);color:#000}
+.ls-lab::after{content:"";position:absolute;width:10%;aspect-ratio:1;border-radius:50%;background:#000}
+.ls-lab b{transform:translateY(-34%)}
+.ls-loop{position:absolute;width:56%;aspect-ratio:1;border-radius:50%;border:3px dashed var(--rosa);box-shadow:0 0 40px rgba(255,14,184,.35);animation:lsloop 12s linear infinite;opacity:0}
+@keyframes lsloop{to{transform:rotate(360deg)}}
+.ls-ring{position:absolute;aspect-ratio:1;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--c) 70%,#fff);opacity:0;transition:none}
+.ls-ring[data-r="0"]{width:62%}.ls-ring[data-r="1"]{width:80%}.ls-ring[data-r="2"]{width:98%}
+.ls-ring span{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);background:var(--c);color:#000;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.ls-ring[data-r="2"] span{color:#fff}
+.ls-arts{position:absolute;inset:0}
+.ls-a{position:absolute;left:50%;top:50%;width:12cqmin;height:12cqmin;border-radius:50%;opacity:0;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+@media (max-width:860px){.ls-grid{grid-template-columns:1fr;gap:16px;align-content:center}.ls-stage{width:min(100%,46svh);order:-1}.ls-hint{margin-top:16px}.ls-steps h3{margin:4px 0 8px}}
+@media (prefers-reduced-motion:reduce){.loopscene{height:auto}.ls-sticky{position:static;height:auto;padding:64px 0}.ls-steps{gap:24px}.ls-steps li{grid-area:auto;opacity:1;transform:none}.ls-loop{animation:none}}
+/* Tarjetas que se inclinan siguiendo el cursor, con un brillo que lo sigue */
+.qh,.today3>a,.ref2,.hidx a,.bt{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tilt{transition:transform .12s ease-out}
+.qh.tilt,.today3>a.tilt,.bt.tilt{background-image:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.18),transparent 45%)}
+/* Ampliar imágenes */
+.ref2-disc img{cursor:zoom-in}
+.ref2-disc img:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.zoombox{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.86);display:grid;place-items:center;padding:24px;opacity:0;transition:opacity .3s ease-in-out;cursor:zoom-out}
+.zoombox.on{opacity:1}
+.zoombox img{max-width:min(1100px,100%);max-height:86svh;border-radius:24px;transform:scale(.85);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 80px rgba(0,0,0,.6);cursor:default}
+.zoombox.on img{transform:scale(1)}
+.zb-x{position:absolute;top:24px;right:24px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#000;font-size:28px;line-height:1}
+/* Portada que reacciona al scroll */
+#v-inicio .hero .wrap,#wave{will-change:transform;transform-origin:50% 100%}
+.zoombox[hidden]{display:none}
+.zoombox img{width:min(1000px,92vw);height:auto}
+.ls-disc{touch-action:pan-y}
