@@ -705,7 +705,7 @@ $('#msug').addEventListener('click',e=>{const b=e.target.closest('[data-save]');
 $('#mltd').addEventListener('click',()=>{djSrc='saved'});
 /* inicio: hoy */
 function renderToday(){const a=ART[dayIdx()],loop=store.get('unloop.loop',null);
-  $('#today3').innerHTML=`<a href="#nuevos" style="background:var(--g1)"><span class="pill" style="align-self:flex-start"><i class="dot" style="background:var(--rosa)"></i>Artista del día</span>${art(a.n,COL.rosa)}<h3>${esc(a.n)}</h3><p class="mut">${a.g.map(x=>G[x][0]).join(' · ')} · Escucha “${esc(a.s)}”</p></a>
+  if($('#today3'))$('#today3').innerHTML=`<a href="#nuevos" style="background:var(--g1)"><span class="pill" style="align-self:flex-start"><i class="dot" style="background:var(--rosa)"></i>Artista del día</span>${art(a.n,COL.rosa)}<h3>${esc(a.n)}</h3><p class="mut">${a.g.map(x=>G[x][0]).join(' · ')} · Escucha “${esc(a.s)}”</p></a>
    <a href="#test-bucle" style="background:var(--nar);color:#000"><span>Test</span><h3>¿Cuánto repites?</h3><p>${loop!=null?'Tu último índice de bucle: <b>'+loop+'</b>. ¿Ha cambiado?':'Seis preguntas para medir lo cerrado que está tu bucle.'}</p><span style="margin-top:auto;font-size:26px">→</span></a>
    <a href="#mood" style="background:var(--azul);color:#fff"><span>Playlist</span><h3>¿Qué te apetece hoy?</h3><p>Dinos el momento y el mood y te montamos una playlist para el tocadiscos.</p><span style="margin-top:auto;font-size:26px">→</span></a>`}
 

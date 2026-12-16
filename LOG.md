@@ -292,3 +292,7 @@ Aprendido: [Se clasificaron los textos en ayuda (cómo usar algo) y contenido (i
 ## [16/12] · [Unloop-it y Descubre]
 Criterio: [Un nombre propio para las encuestas y juntar Novedades y Explorar en un solo apartado. ✅]
 Aprendido: [Elegí «Unloop-it» para las encuestas y «Descubre» para el apartado unido. Descubre tiene un solo título y una barra de pestañas (Novedades, Artistas, Géneros, Mi lista) que marca dónde estás; cada pestaña sigue teniendo su propia dirección, así los enlaces antiguos funcionan. El menú pasa de cinco a cuatro apartados y el desplegable se renumera (01 a 04). En el inicio, el bloque de novedades se llama Descubre y el índice final, Apartados.]
+
+## [16/12] · [Tocadiscos directo y menos bloques en el inicio]
+Criterio: [Que al pinchar en el tocadiscos se vea directamente lo importante y que el inicio tenga menos ruido. Solo lo que elegí: platos lo primero y fuera los bloques repetidos del inicio. ✅]
+Aprendido: [El orden del tocadiscos pasa a ser: título, platos con la mesa, lista de canciones, efectos y vinilos, pads, ritmo y grabar, y la guía al final. Se quita el subtítulo «Pincha y mezcla», que repetía el título de la página, y queda solo el botón «+ Más controles». En el inicio se quitan «Hoy en UNLOOP» y «Apartados»; el código que rellenaba «Hoy en UNLOOP» se protege para que no dé error.]

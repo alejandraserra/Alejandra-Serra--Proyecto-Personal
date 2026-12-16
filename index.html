@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/unloop.css?v=1216l">
+<link rel="stylesheet" href="css/unloop.css?v=1216m">
 <link rel="stylesheet" href="css/figma-alignment.css?v=1216i">
 </head>
 <body>
@@ -151,22 +151,6 @@
       </div>
     </div></div>
   </section>
-  <div class="band"><div class="wrap">
-    <div class="ab-head"><h2 data-tip title="Tres cosas para hacer ahora mismo.">Hoy en UNLOOP</h2></div>
-    <div class="today3" id="today3"></div>
-    <div class="stats4"><div><b style="color:var(--nar)">140</b><span>artistas en el catálogo</span></div><div><b style="color:var(--rosa)">30</b><span>géneros en el mapa</span></div><div><b style="color:var(--lila)">7</b><span>idiomas</span></div><div><b style="color:var(--azul)">3</b><span>niveles para salir del bucle</span></div></div>
-  </div></div>
-  <div class="band"><div class="wrap">
-    <div class="ab-head"><h2 data-tip title="Todo lo que puedes hacer en UNLOOP.">Apartados</h2></div>
-    <nav class="hidx" aria-label="Apartados">
-      <a href="#encuestas" style="--c:var(--rosa)"><i></i><b>Unloop-it</b><span>Descubrimiento, ¿Cuánto repites? y ¿Qué te apetece hoy?</span><em>→</em></a>
-      <a href="#tocadiscos" style="--c:var(--nar)"><i></i><b>Tocadiscos</b><span>Pincha tus descubrimientos y mezcla como un DJ.</span><em>→</em></a>
-      <a href="#novedades" style="--c:var(--rosa)"><i></i><b>Novedades</b><span>Lanzamientos y conciertos de tus artistas.</span><em>→</em></a>
-      <a href="#nuevos" style="--c:var(--ama)"><i></i><b>Artistas</b><span>El artista del día, la semana y el catálogo entero.</span><em>→</em></a>
-      <a href="#generos" style="--c:var(--lila)"><i></i><b>Géneros</b><span>El mapa de los 30 géneros: qué hay al lado y qué queda lejos.</span><em>→</em></a>
-      <a href="#about" style="--c:var(--azul)"><i></i><b>Sobre UNLOOP</b><span>De dónde sale la idea y para quién es.</span><em>→</em></a>
-    </nav>
-  </div></div>
 </section>
 
 <!-- ============ EMPEZAR ============ -->
@@ -366,24 +350,8 @@
   <p class="lead tip">Dos platos y una mesa de mezclas. Carga una canción en cada plato, baja el brazo y mezcla. Todo se toca.</p>
   <div class="st simple" id="studio">
     <p class="djdemo" id="djdemo" hidden>En esta versión no se pueden reproducir las canciones reales: suena un ritmo generado. Para escucharlas de verdad, abre <a href="https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/#tocadiscos" target="_blank" rel="noopener">la web de UNLOOP ↗</a>.</p>
-    <ol class="dj-guide">
-      <li><b>1</b><strong>Elige una canción</strong><span>Búscala o elige una lista, y pulsa <span class="ldx" style="background:#FF7D00">A</span> o <span class="ldx" style="background:#2037DC;color:#fff">B</span> para ponerla en ese plato.</span></li>
-      <li><b>2</b><strong>Ponla a sonar</strong><span>Baja el brazo sobre el disco o pulsa «▶ Poner». Arrastra el disco para hacer scratch.</span></li>
-      <li><b>3</b><strong>Mezcla</strong><span>Pon otra canción en el otro plato y pulsa «Mezclar al otro plato»: pasa de una a otra poco a poco.</span></li>
-    </ol>
-    <section class="st-box st-lib2">
-      <h3>Elige tus canciones</h3>
-      <div class="lib-top">
-        <form class="djsearch" id="djsf" role="search"><input type="search" id="djq" placeholder="Busca una canción o un artista" aria-label="Buscar canción o artista" autocomplete="off"><button type="submit">Buscar</button></form>
-        <div class="srcs" id="srcs"><button data-src="res">Mis resultados</button><button data-src="mood">Mi mood</button><button data-src="saved">Mi lista</button><button data-src="rand">Al azar</button><button data-src="paste">Pegar playlist</button></div>
-      </div>
-      <div class="paste" id="paste" hidden><p style="margin:14px 0 8px;font-size:15px">Una canción por línea, como «Artista - Canción».</p><textarea id="ptxt" placeholder="Rosalía - Malamente&#10;Bad Bunny - Tití Me Preguntó&#10;Arctic Monkeys - Do I Wanna Know?"></textarea><button class="btn" id="pgo" style="margin-top:10px">Cargar playlist</button></div>
-      <div class="djres" id="djres" aria-live="polite"></div>
-      
-      <div class="queue" id="queue"></div>
-    </section>
     <p class="djhint" id="djhint" role="status">Empieza eligiendo una canción en el paso 1.</p>
-    <div class="dj-bar"><h3 class="dj-h">Pincha y mezcla</h3><button class="dj-more" id="djmore" aria-pressed="false">＋ Más controles</button></div>
+    <div class="dj-bar"><button class="dj-more" id="djmore" aria-pressed="false">＋ Más controles</button></div>
     <div class="dj">
       <section class="dk" id="dk0" data-d="0" style="--dc:#FF7D00">
         <div class="dk-head"><span class="dk-l">A</span><div class="dk-t"><b id="tt0"></b><span id="ta0"></span></div><span class="dk-cv" id="cv0" aria-hidden="true"></span></div>
@@ -443,6 +411,17 @@
         <label class="dk-chk"><input type="checkbox" id="kl1"> Mantener el tono al cambiar la velocidad</label>
       </section>
     </div>
+    <section class="st-box st-lib2">
+      <h3>Elige tus canciones</h3>
+      <div class="lib-top">
+        <form class="djsearch" id="djsf" role="search"><input type="search" id="djq" placeholder="Busca una canción o un artista" aria-label="Buscar canción o artista" autocomplete="off"><button type="submit">Buscar</button></form>
+        <div class="srcs" id="srcs"><button data-src="res">Mis resultados</button><button data-src="mood">Mi mood</button><button data-src="saved">Mi lista</button><button data-src="rand">Al azar</button><button data-src="paste">Pegar playlist</button></div>
+      </div>
+      <div class="paste" id="paste" hidden><p style="margin:14px 0 8px;font-size:15px">Una canción por línea, como «Artista - Canción».</p><textarea id="ptxt" placeholder="Rosalía - Malamente&#10;Bad Bunny - Tití Me Preguntó&#10;Arctic Monkeys - Do I Wanna Know?"></textarea><button class="btn" id="pgo" style="margin-top:10px">Cargar playlist</button></div>
+      <div class="djres" id="djres" aria-live="polite"></div>
+      
+      <div class="queue" id="queue"></div>
+    </section>
     <div class="dj-extra">
       <section class="dj-x"><p class="st-k" title="Púlsalos para encenderlos y apagarlos">Efectos</p>
         <div class="pads st-fx">
@@ -474,6 +453,11 @@
         <a id="recdl" class="btn" hidden download="mi-mezcla-unloop.webm">Descargar mi mezcla</a>
       </section>
     </div>
+    <ol class="dj-guide">
+      <li><b>1</b><strong>Elige una canción</strong><span>Búscala o elige una lista, y pulsa <span class="ldx" style="background:#FF7D00">A</span> o <span class="ldx" style="background:#2037DC;color:#fff">B</span> para ponerla en ese plato.</span></li>
+      <li><b>2</b><strong>Ponla a sonar</strong><span>Baja el brazo sobre el disco o pulsa «▶ Poner». Arrastra el disco para hacer scratch.</span></li>
+      <li><b>3</b><strong>Mezcla</strong><span>Pon otra canción en el otro plato y pulsa «Mezclar al otro plato»: pasa de una a otra poco a poco.</span></li>
+    </ol>
     <p class="djnote">Suenan fragmentos de 30 segundos de cada canción (vistas previas de Apple Music). Si una canción no tiene vista previa, suena un ritmo generado. Para escucharla entera, abre la canción en Spotify desde la lista.</p>
   </div>
 </div></div>
@@ -650,6 +634,6 @@
   <div class="wrap fbot2"><span>© 2026 UNLOOP · Catálogo de muestra de unos 140 artistas</span><span class="flinks"><a href="#about">Sobre UNLOOP</a><a href="#investigacion">Investigación</a><a href="#preguntas">Preguntas</a><a href="#admin">Registros (autora)</a></span></div>
 </footer>
 
-<script src="javascript/unloop.js?v=1216l"></script>
+<script src="javascript/unloop.js?v=1216m"></script>
 </body>
 </html>
