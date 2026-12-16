@@ -1000,3 +1000,11 @@ h1,h2,h3{overflow-wrap:break-word}
 /* Un solo título por página, más contenido */
 .page h1,.ab-hero2 h1{font-size:clamp(30px,3.6vw,48px);line-height:1.05;margin:0 0 16px;max-width:none}
 .ab-hero2 .ab-lead{margin-top:8px}
+/* Más directo: las explicaciones salen al pasar el ratón */
+.tip{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:0!important}
+[data-tip]{cursor:help}
+[data-tip]::after{content:"i";display:inline-grid;place-items:center;width:18px;height:18px;margin-left:10px;border:1px solid rgba(255,255,255,.35);border-radius:50%;font:600 11px/1 var(--b);color:rgba(255,255,255,.6);vertical-align:middle;transform:translateY(-2px)}
+.dj-x .st-k[title],.mx-auto[title],.mx-ch[title]{cursor:help}
+#djhint:empty{display:none}
+.dk-t b:empty+span:empty{display:none}
+.dj>.mx{display:flex;flex-direction:column;justify-content:center;gap:16px}

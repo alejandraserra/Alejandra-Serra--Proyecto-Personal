@@ -465,3 +465,18 @@ NO SIRVE SI:
 - [Queda alguna ficha de artista sin foto.]
 
 LO SABRÉ PORQUE: [Pulso varios géneros en el móvil y en el ordenador, giro el disco y todas las fichas de artista tienen foto.]
+
+## [16/12] · [Web más directa]
+
+QUIERO: [Menos información innecesaria: que todo aparezca más directo, empezando por el tocadiscos.]
+
+SERÁ BUENO SI:
+- [Cada página tiene un solo título y se entiende de un vistazo.]
+- [Las explicaciones de uso salen al pasar el ratón, no en pantalla.]
+- [No hay avisos repetidos de modo anónimo en cada página.]
+
+NO SIRVE SI:
+- [Se pierde contenido de la investigación o del proyecto.]
+- [Algún control deja de entenderse sin explicación.]
+
+LO SABRÉ PORQUE: [Abro el tocadiscos y solo veo los platos, la mezcla y los nombres de los botones.]
