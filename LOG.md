@@ -317,3 +317,7 @@ Aprendido: [Sale de la entrada («Continuar con Spotify» y su formulario), de N
 ## [16/12] · [Fotos en Géneros]
 Criterio: [Que en Géneros salgan las fotos de los artistas, como en el resto de la web. ✅]
 Aprendido: [Las fotos se buscaban un momento después del último cambio de la página. El disco de géneros gira y cambia la página sin parar, así que ese momento no llegaba nunca y no se buscaba ninguna foto. Ahora se buscan como mucho cada 150 ms aunque la página siga cambiando. Lo mismo se hace con la aparición de bloques al bajar.]
+
+## [16/12] · [Inicio con más escenas que se mueven al bajar]
+Criterio: [Llevar a más bloques del inicio la interacción del disco de «Cómo funciona»: Qué es UNLOOP, Unloop-it, Tocadiscos y Descubre. ✅]
+Aprendido: [Cada bloque se mueve con el scroll de una forma distinta. En «Qué es UNLOOP», una línea de colores une los tres pasos y se van encendiendo. En Unloop-it, las tres encuestas empiezan en un montón y se abren en abanico mientras la sección se queda quieta. En el Tocadiscos, la sección también se queda quieta y pasa por los cuatro pasos: entra el vinilo, baja el brazo y gira, aparece el segundo disco con el crossfader y al final se encienden los pads al ritmo. En Descubre, una fila de artistas con su foto se desliza de lado. En el móvil, Unloop-it no se queda quieta: las tarjetas entran desde los lados. Con «reducir movimiento» todo se ve quieto. La función $$ de la web no acepta un contenedor, así que los selectores tienen que ser exactos.]

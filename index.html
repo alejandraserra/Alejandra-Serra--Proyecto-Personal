@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/unloop.css?v=1216t">
+<link rel="stylesheet" href="css/unloop.css?v=1216w">
 <link rel="stylesheet" href="css/figma-alignment.css?v=1216i">
 </head>
 <body>
@@ -93,34 +93,47 @@
 
   <div class="band qes"><div class="wrap">
     <div class="ab-head"><h2>Qué es UNLOOP</h2><p class="lead">Una web para descubrir música fuera de lo que escuchas siempre. No te pide cambiar de gustos: parte de lo que ya te gusta y te propone ir un poco más lejos cada vez.</p></div>
-    <div class="qes-steps">
+    <div class="qes-steps" id="qessteps"><i class="qes-line" aria-hidden="true"></i>
       <a href="#encuestas" style="--c:var(--rosa)"><span>01</span><b>Responde</b><p>En Unloop-it contestas unas preguntas cortas sobre lo que escuchas.</p></a>
       <a href="#nuevos" style="--c:var(--nar)"><span>02</span><b>Descubre</b><p>Te proponemos artistas en tres niveles: cerca de lo tuyo, géneros vecinos y fuera de tu zona de confort.</p></a>
       <a href="#tocadiscos" style="--c:var(--azul)"><span>03</span><b>Mezcla</b><p>Llevas lo que descubras al tocadiscos y lo pruebas mezclándolo.</p></a>
     </div>
   </div></div>
 
-  <div class="band"><div class="wrap">
+  <div class="pin" id="pinfan"><div class="pin-in"><div class="wrap">
     <div class="ab-head"><h2 data-tip title="Tres maneras de salir de tu bucle. Ninguna tarda más de un minuto.">Unloop-it</h2></div>
-    <div class="qhub" style="margin-top:0">
+    <div class="qhub" id="fanhub" style="margin-top:0">
       <a class="qh" href="#encuesta" style="--r:-1deg"><span class="pill" style="align-self:flex-start"><i class="dot" style="background:var(--rosa)"></i>5 preguntas</span><h3>Encuesta de descubrimiento</h3><p>Tus artistas, géneros, energía e idiomas. Te devuelve recomendaciones en tres niveles.</p><span class="go">→</span></a>
       <a class="qh" href="#test-bucle" style="--r:.8deg"><span class="pill" style="align-self:flex-start"><i class="dot" style="background:var(--nar)"></i>6 preguntas</span><h3>¿Cuánto repites?</h3><p>Un test rápido para saber lo cerrado que está tu bucle de escucha.</p><span class="go">→</span></a>
       <a class="qh" href="#mood" style="--r:-.6deg"><span class="pill" style="align-self:flex-start"><i class="dot" style="background:var(--azul)"></i>3 preguntas</span><h3>¿Qué te apetece hoy?</h3><p>Dinos el momento y el mood y te hacemos una playlist para el tocadiscos.</p><span class="go">→</span></a>
     </div>
-  </div></div>
-  <div class="band"><div class="wrap">
-    <div class="ab-head"><h2 data-tip title="Mezcla tus canciones como un DJ: las de tus encuestas, las que te recomendamos o las que quieras.">Tocadiscos</h2></div>
-    <ol class="djsteps" style="margin-top:0">
-      <li><b style="background:var(--rosa)">1</b><strong>Elige las canciones</strong><span>Tus resultados, tu mood, tu lista, una playlist tuya o cualquier canción que busques.</span></li>
-      <li><b style="background:var(--nar)">2</b><strong>Pon el disco</strong><span>Baja el brazo sobre el vinilo y empieza a sonar.</span></li>
-      <li><b style="background:var(--lila)">3</b><strong>Mezcla</strong><span>Pasa poco a poco a la siguiente canción, como un DJ.</span></li>
-      <li><b style="background:var(--azul);color:#fff">4</b><strong>Juega</strong><span>Efectos, scratch, pads, tu propio ritmo y grabar tu mezcla.</span></li>
-    </ol>
-    <div class="rowbtns" style="margin-top:28px"><a class="btn" href="#tocadiscos">Ir al tocadiscos</a></div>
-  </div></div>
+  </div></div></div>
+  <section class="pin" id="djscene" aria-label="Tocadiscos"><div class="pin-in"><div class="wrap djs-grid">
+    <div class="djs-txt">
+      <h2 data-tip title="Mezcla tus canciones como un DJ: las de tus encuestas, las que te recomendamos o las que quieras.">Tocadiscos</h2>
+      <ol class="ls-steps djs-steps">
+        <li><span class="hn" style="color:var(--nar)">01</span><h3>Elige las canciones</h3><p>Tus resultados, tu mood, tu lista o cualquier canción que busques.</p></li>
+        <li><span class="hn" style="color:var(--rosa)">02</span><h3>Pon el disco</h3><p>Baja el brazo sobre el vinilo y empieza a sonar.</p></li>
+        <li><span class="hn" style="color:var(--lila)">03</span><h3>Mezcla</h3><p>Pasa poco a poco a la siguiente canción, como un DJ.</p></li>
+        <li><span class="hn" style="color:#5468FF">04</span><h3>Juega</h3><p>Efectos, scratch, pads, tu propio ritmo y grabar tu mezcla.</p></li>
+      </ol>
+      <div class="rowbtns" style="margin-top:32px"><a class="btn" href="#tocadiscos">Ir al tocadiscos</a></div>
+    </div>
+    <div class="djs-stage" id="djstage" aria-hidden="true">
+      <div class="djs-body"></div>
+      <div class="djs-v" data-d="1"><div class="djs-lab" data-ph="Stromae" style="--c1:#A43BF1;--c2:#2037DC"></div></div>
+      <div class="djs-v" data-d="0"><div class="djs-lab" data-ph="Rosalía" style="--c1:#FF7D00;--c2:#FF0EB8"></div></div>
+      <div class="djs-arm"><i></i></div>
+      <div class="djs-fader"><span>A</span><i></i><span>B</span></div>
+      <div class="djs-pads"><i style="--c:var(--nar)"></i><i style="--c:var(--ama)"></i><i style="--c:var(--rosa)"></i><i style="--c:var(--lila)"></i><i style="--c:var(--azul)"></i><i style="--c:var(--rosa)"></i><i style="--c:var(--nar)"></i><i style="--c:var(--lila)"></i></div>
+    </div>
+  </div></div></section>
   <div class="band"><div class="wrap">
     <div class="ab-head"><h2 data-tip title="Lo último de tus artistas favoritos y de los que decidas seguir.">Descubre</h2></div>
-    <div class="steps2" style="margin-top:0">
+  </div>
+  <div class="dsc-strip" id="dscstrip"><div class="dsc-row"><a href="#nuevos" class="dsc-t"><span data-ph="Rosalía"></span><b>Rosalía</b></a><a href="#nuevos" class="dsc-t"><span data-ph="SZA"></span><b>SZA</b></a><a href="#nuevos" class="dsc-t"><span data-ph="Bad Bunny"></span><b>Bad Bunny</b></a><a href="#nuevos" class="dsc-t"><span data-ph="Little Simz"></span><b>Little Simz</b></a><a href="#nuevos" class="dsc-t"><span data-ph="Fujii Kaze"></span><b>Fujii Kaze</b></a><a href="#nuevos" class="dsc-t"><span data-ph="Tame Impala"></span><b>Tame Impala</b></a><a href="#nuevos" class="dsc-t"><span data-ph="Nina Simone"></span><b>Nina Simone</b></a><a href="#nuevos" class="dsc-t"><span data-ph="Doechii"></span><b>Doechii</b></a><a href="#nuevos" class="dsc-t"><span data-ph="Celia Cruz"></span><b>Celia Cruz</b></a><a href="#nuevos" class="dsc-t"><span data-ph="Frank Ocean"></span><b>Frank Ocean</b></a><a href="#nuevos" class="dsc-t"><span data-ph="NewJeans"></span><b>NewJeans</b></a><a href="#nuevos" class="dsc-t"><span data-ph="Brian Eno"></span><b>Brian Eno</b></a><a href="#nuevos" class="dsc-t"><span data-ph="Stromae"></span><b>Stromae</b></a><a href="#nuevos" class="dsc-t"><span data-ph="Khruangbin"></span><b>Khruangbin</b></a></div></div>
+  <div class="wrap">
+    <div class="steps2" id="dscsteps">
       <div><b style="color:var(--nar)">Lanzamientos</b><span class="mut">Sus discos y singles más recientes.</span></div>
       <div><b style="color:var(--rosa)">Conciertos</b><span class="mut">Fechas y entradas en Songkick, Bandsintown y Ticketmaster.</span></div>
       <div><b style="color:var(--lila)">Noticias y vídeos</b><span class="mut">Entrevistas, noticias y vídeos nuevos de cada artista.</span></div>
@@ -627,6 +640,6 @@
   <div class="wrap fbot2"><span>© 2026 UNLOOP · Catálogo de muestra de unos 140 artistas</span><span class="flinks"><a href="#about">Sobre UNLOOP</a><a href="#investigacion">Investigación</a><a href="#preguntas">Preguntas</a><a href="#admin">Registros (autora)</a></span></div>
 </footer>
 
-<script src="javascript/unloop.js?v=1216u"></script>
+<script src="javascript/unloop.js?v=1216y"></script>
 </body>
 </html>

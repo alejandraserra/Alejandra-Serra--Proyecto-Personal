@@ -1070,3 +1070,53 @@ h1,h2,h3{overflow-wrap:break-word}
 .ar-week.car .today{outline-offset:-3px}
 
 #novstats{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* ---------- Inicio: escenas que se mueven con el scroll (como el disco de «Cómo funciona») ---------- */
+.pin{position:relative;height:240svh;border-top:1px solid var(--line)}
+.pin-in{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
+.pin-in>.wrap{width:100%}
+#pinfan{height:200svh}
+/* Qué es: una línea une los tres pasos y se van encendiendo */
+.qes-steps{position:relative;padding-top:32px}
+.qes-line{position:absolute;left:0;right:0;top:0;height:3px;border-radius:2px;background:var(--grad);transform-origin:0 50%;transform:scaleX(var(--p,1))}
+.scn .qes-steps a{opacity:.3;transform:translateY(24px);transition:opacity .5s ease-in-out,transform .5s ease-in-out,border-color .25s}
+.scn .qes-steps a.qon{opacity:1;transform:none;border-color:var(--c)}
+/* Unloop-it: las tarjetas salen del montón y se abren en abanico */
+#fanhub .qh{will-change:translate,rotate}
+/* Tocadiscos */
+.djs-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.djs-txt h2{margin:0 0 24px}
+.djs-stage{position:relative;aspect-ratio:1;width:min(100%,72svh);margin:0 auto;container-type:size}
+.djs-body{position:absolute;inset:2%;border-radius:32px;background:var(--g1);border:1px solid var(--line)}
+.djs-v{position:absolute;left:50%;top:42%;width:62cqmin;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#161616 0 1.5px,#050505 1.5px 3.5px);box-shadow:0 16px 40px rgba(0,0,0,.6);will-change:transform}
+.djs-v::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 10%,rgba(255,255,255,.14) 14%,transparent 20% 60%,rgba(255,255,255,.1) 64%,transparent 70%);z-index:1}
+.djs-lab{position:absolute!important;inset:33%;border-radius:50%;background:radial-gradient(circle at 30% 28%,var(--c1),var(--c2))}
+.djs-lab::after{content:"";position:absolute;left:50%;top:50%;width:12%;aspect-ratio:1;border-radius:50%;background:#000;transform:translate(-50%,-50%);z-index:3}
+.djs-arm{position:absolute;left:84%;top:8%;width:0;height:0;will-change:transform}
+.djs-arm::before{content:"";position:absolute;width:8cqmin;height:8cqmin;border-radius:50%;background:var(--g2);border:2px solid #555;transform:translate(-50%,-50%)}
+.djs-arm i{position:absolute;left:-.8cqmin;top:0;width:1.6cqmin;height:36cqmin;border-radius:1cqmin;background:linear-gradient(#bbb,#777)}
+.djs-arm i::after{content:"";position:absolute;left:50%;bottom:-2cqmin;width:4.5cqmin;height:6cqmin;border-radius:1cqmin;background:#ddd;transform:translateX(-50%)}
+.djs-fader{position:absolute;left:24%;right:24%;top:80%;height:1.6cqmin;border-radius:1cqmin;background:var(--g2);display:flex;align-items:center;justify-content:space-between}
+.djs-fader span{font-family:var(--h);font-size:3.6cqmin;transform:translateX(-170%)}
+.djs-fader span:last-child{transform:translateX(170%)}
+.djs-fader i{position:absolute;left:calc(var(--k,0)*(100% - 9cqmin));top:50%;width:9cqmin;height:6cqmin;border-radius:1.2cqmin;background:#fff;transform:translateY(-50%)}
+.djs-pads{position:absolute;left:12%;right:12%;top:68%;display:grid;grid-template-columns:repeat(4,1fr);gap:2.4cqmin}
+.djs-pads i{aspect-ratio:1.5;border-radius:2cqmin;background:color-mix(in srgb,var(--c) 25%,#000);transition:background .12s,box-shadow .12s}
+.djs-pads i.lit{background:var(--c);box-shadow:0 0 24px var(--c)}
+/* Descubre: los artistas pasan de lado mientras bajas */
+.dsc-strip{overflow:hidden;margin:0 0 40px}
+.dsc-row{display:flex;gap:24px;width:max-content;padding:0 max(24px,calc((100vw - 1280px)/2));will-change:transform}
+.dsc-t{display:grid;gap:12px;width:clamp(150px,15vw,200px);color:#fff;text-decoration:none}
+.dsc-t span{aspect-ratio:1;border-radius:24px;background:var(--g1)}
+.dsc-t b{font-family:var(--h);font-weight:400;font-size:17px}
+.dsc-t:nth-child(even){margin-top:48px}
+.scn #dscsteps>div{opacity:.3;transition:opacity .5s ease-in-out}
+.scn #dscsteps>div.qon{opacity:1}
+@media(max-width:860px){
+  #pinfan{height:auto}#pinfan .pin-in{position:static;height:auto;padding:80px 0;overflow:visible}
+  .djs-grid{grid-template-columns:1fr;gap:16px;align-content:center}.djs-stage{width:min(100%,44svh);order:-1}
+  .djs-txt h2{margin:0 0 8px}.djs-steps h3{margin:4px 0 8px}.djs-txt .rowbtns{margin-top:16px!important}
+  .dsc-t:nth-child(even){margin-top:24px}}
+@media (prefers-reduced-motion:reduce){.pin{height:auto}.pin-in{position:static;height:auto;padding:80px 0}}
+#fanhub{position:relative}
+.djs-stage{overflow:hidden;border-radius:32px}
