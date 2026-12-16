@@ -313,3 +313,7 @@ Aprendido: [Un mismo carrusel con flechas sirve para cinco listas: canciones del
 ## [16/12] · [Fuera el inicio de sesión con Spotify]
 Criterio: [Quitar todo lo que pide iniciar sesión o conectar con Spotify, porque en modo de prueba solo funciona con 5 cuentas. Que las canciones y los artistas sigan llevando a Spotify. ✅]
 Aprendido: [Sale de la entrada («Continuar con Spotify» y su formulario), de Novedades (el aviso verde y el dato «Spotify conectado»), de «¿Cómo quieres empezar?» (ahora es «Subir mi historial de Spotify», como Apple Music y Amazon Music) y de la página de conectar, que pasa a llamarse «Sube tu historial». Se cambian los textos que hablaban de conectar Spotify (Cómo funciona, Sobre UNLOOP y la pregunta frecuente) y se borra el CSS que ya no se usa. El registro y el inicio de sesión con email se volvieron a probar y funcionan.]
+
+## [16/12] · [Fotos en Géneros]
+Criterio: [Que en Géneros salgan las fotos de los artistas, como en el resto de la web. ✅]
+Aprendido: [Las fotos se buscaban un momento después del último cambio de la página. El disco de géneros gira y cambia la página sin parar, así que ese momento no llegaba nunca y no se buscaba ninguna foto. Ahora se buscan como mucho cada 150 ms aunque la página siga cambiando. Lo mismo se hace con la aparición de bloques al bajar.]

@@ -399,7 +399,7 @@ function tipSync(){$$('p.tip').forEach(p=>{let h=p.id?document.querySelector(`[d
 function rowClamp(){tipSync();const n=innerWidth<700?4:8;$$('.row:not(.car)').forEach(r=>{const k=[...r.children].filter(c=>c.classList.contains('card'));if(r.dataset.cl==k.length+'|'+n)return;r.dataset.cl=k.length+'|'+n;let b=r.nextElementSibling;if(b&&b.classList.contains('rowmore'))b.remove();k.forEach((c,i)=>c.hidden=i>=n);if(k.length>n){b=document.createElement('button');b.type='button';b.className='btn o rowmore';b.textContent=`Ver ${k.length-n} más`;b.onclick=()=>{k.forEach(c=>c.hidden=false);b.remove()};r.after(b)}})}
 function rvScan(){rowClamp();if(!rvIO)return;$$(RV_SEL).forEach(el=>{if(el.dataset.rv||el.closest('#gate,#studio,nav,.dj,.st-grid,#dmenu,.qz'))return;el.dataset.rv='1';const sib=[...el.parentElement.children].filter(x=>x.dataset.rv);el.style.setProperty('--rvd',Math.min(sib.indexOf(el),4)*70+'ms');el.classList.add('rv');rvIO.observe(el)})}
 if(!rvIO){new MutationObserver(()=>rowClamp()).observe(document.body,{childList:true,subtree:true})}
-if(rvIO){let rvT;new MutationObserver(ms=>{if(ms.every(m=>m.target.closest&&m.target.closest('#studio,.dj,#gate,#viz')))return;clearTimeout(rvT);rvT=setTimeout(rvScan,60)}).observe(document.body,{childList:true,subtree:true})}
+if(rvIO){let rvT;new MutationObserver(ms=>{if(ms.every(m=>m.target.closest&&m.target.closest('#studio,.dj,#gate,#viz')))return;if(rvT)return;rvT=setTimeout(()=>{rvT=0;rvScan()},100)}).observe(document.body,{childList:true,subtree:true})}
 
 /* ---------- carruseles: artistas, álbumes y canciones en fila con flechas ---------- */
 function carInit(sel){const el=$(sel);if(!el||el.dataset.car)return;el.dataset.car='1';el.classList.add('car');
@@ -521,7 +521,8 @@ async function phPump(){while(phQ.length&&phRun<3){const el=phQ.shift();if(!el.i
 async function phBroken(n){const k=norm(n);if(phTry['x'+k])return;phTry['x'+k]=1;document.querySelectorAll('[data-ph]').forEach(x=>{if(norm(x.dataset.ph)===k){x.querySelectorAll('.ph,.ph-tint').forEach(e=>e.remove());x.classList.remove('has-ph')}});
   const u=await phItunes(n,k);if(u){PH[k]=u;phSave();phAll(n,u)}}
 function phScan(root){(root||document).querySelectorAll('[data-ph]:not([data-phq])').forEach(el=>{el.dataset.phq='1';const u=PH[norm(el.dataset.ph)];if(u){phPaint(el,u);return}if(u===''||phOff)return;phQ.push(el)});phPump()}
-new MutationObserver(()=>{clearTimeout(phScan.t);phScan.t=setTimeout(()=>phScan(),60)}).observe(document.body,{childList:true,subtree:true});
+/* Se busca como mucho cada 150 ms; antes se aplazaba con cada cambio y el disco de géneros, que cambia sin parar, no dejaba que empezara nunca */
+new MutationObserver(()=>{if(phScan.t)return;phScan.t=setTimeout(()=>{phScan.t=0;phScan()},150)}).observe(document.body,{childList:true,subtree:true});
 
 /* ---------- recommendation engine ---------- */
 const dist=(a,b)=>Math.hypot(G[a][1]-G[b][1],G[a][2]-G[b][2]);
