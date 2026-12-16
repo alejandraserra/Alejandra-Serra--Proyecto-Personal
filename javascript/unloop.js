@@ -321,12 +321,13 @@ async function renderNov(err){const list=novArtists(),tok=spTok();
   const key=list.join('|')+(tok?'|sp':'');
   if(!NOVC||NOVC.key!==key){$('#novrel').innerHTML='<p class="mut nov-empty">Buscando las últimas canciones de tus artistas…</p>';const rel=[];
     await Promise.all(list.map(async n=>{try{const a=await jsonp('https://itunes.apple.com/search?entity=musicArtist&limit=3&country=es&term='+encodeURIComponent(n),7000);const ar=(a.results||[]).find(x=>norm(x.artistName)===norm(n))||(a.results||[])[0];if(!ar)return;
-      const l=await jsonp('https://itunes.apple.com/lookup?entity=song&limit=25&sort=recent&country=es&id='+ar.artistId,7000);
-      const own=x=>{const ca=norm(x.collectionArtistName||'');return (!ca||ca===norm(ar.artistName))&&norm(x.artistName||'').includes(norm(ar.artistName))&&!/various|varios|vari[oa]s artistas|compilation|recopilaci/i.test((x.collectionArtistName||'')+' '+(x.collectionName||''))};
-      const songs=(l.results||[]).filter(x=>x.wrapperType==='track'&&x.trackName&&own(x)).sort((x,y)=>(y.releaseDate||'').localeCompare(x.releaseDate||''));const byCol=new Map();
-      songs.forEach(x=>{const c=x.collectionId||x.collectionName;if(!byCol.has(c))byCol.set(c,[]);byCol.get(c).push(x)});
-      [...byCol.values()].slice(0,2).forEach(g=>{const cn=norm((g[0].collectionName||'').replace(/ - (Single|EP)$/i,''));const x=g.find(y=>norm(y.trackName)===cn)||g.sort((p,q)=>(p.trackNumber||1)-(q.trackNumber||1))[0];const single=/ - (Single|EP)$/i.test(x.collectionName||'')||(x.trackCount||0)<=3;
-        rel.push({a:n,t:x.trackName,d:(x.releaseDate||'').slice(0,10),ty:single?'single':'album',al:(x.collectionName||'').replace(/ - (Single|EP)$/i,''),img:(x.artworkUrl100||'').replace('100x100bb','400x400bb'),apple:x.trackViewUrl||'',prev:x.previewUrl||'',sp:''})})}catch(e){}}));
+      const L=await jsonp('https://itunes.apple.com/lookup?entity=album&limit=60&sort=recent&country=es&id='+ar.artistId,7000);
+      const bad=/various|varios|vari[oa]s artistas|compilation|recopilaci|dj mix|\(mix\)|hits del momento/i;
+      const albs=(L.results||[]).filter(x=>x.wrapperType==='collection'&&x.artistId===ar.artistId&&!bad.test((x.collectionName||'')+' '+(x.artistName||''))).sort((x,y)=>(y.releaseDate||'').localeCompare(x.releaseDate||''));
+      const seenA=new Set();for(const al of albs){const k=norm((al.collectionName||'').replace(/ - (Single|EP)$/i,'').replace(/\s*[\(\[][^\)\]]*[\)\]]/g,''));if(seenA.has(k))continue;seenA.add(k);if(seenA.size>2)break;
+        const T=await jsonp('https://itunes.apple.com/lookup?entity=song&country=es&id='+al.collectionId,7000);const tr=(T.results||[]).filter(x=>x.wrapperType==='track'&&x.trackName);if(!tr.length)continue;
+        const x=tr.find(y=>norm(y.trackName)===k)||tr.find(y=>y.previewUrl)||tr[0];const single=/ - (Single|EP)$/i.test(al.collectionName||'')||(al.trackCount||0)<=3;
+        rel.push({a:n,t:x.trackName,d:(al.releaseDate||'').slice(0,10),ty:single?'single':'album',al:(al.collectionName||'').replace(/ - (Single|EP)$/i,''),img:(al.artworkUrl100||x.artworkUrl100||'').replace('100x100bb','400x400bb'),apple:x.trackViewUrl||al.collectionViewUrl||'',prev:x.previewUrl||'',sp:''})}}catch(e){}}));
     if(tok){await Promise.all(rel.slice(0,24).map(async r=>{try{const q=await fetch('https://api.spotify.com/v1/search?type=track&limit=1&q='+encodeURIComponent(`track:${r.t} artist:${r.a}`),{headers:{Authorization:'Bearer '+tok}});if(!q.ok)return;const d=await q.json();const tr=d.tracks&&d.tracks.items&&d.tracks.items[0];if(tr&&tr.external_urls)r.sp=tr.external_urls.spotify}catch(e){}}))}
     const seen=new Set();NOVC=rel.filter(r=>{const k=norm(r.a+'|'+r.t),ka=norm(r.a+'|al|'+r.al);if(seen.has(k)||seen.has(ka))return false;seen.add(k);seen.add(ka);return true}).sort((x,y)=>y.d.localeCompare(x.d)).slice(0,16);NOVC.key=key;
     if(!$('#v-novedades').classList.contains('on'))return}
