@@ -325,3 +325,7 @@ Aprendido: [Cada bloque se mueve con el scroll de una forma distinta. En «Qué 
 ## [16/12] · [Inicio sin Descubre]
 Criterio: [Quitar del inicio lo de Explorar y lo de Novedades. ✅]
 Aprendido: [En el inicio las dos cosas estaban en un mismo bloque, «Descubre»: la fila de artistas y Lanzamientos, Conciertos y Noticias, con el botón «Ver novedades». Se quita el bloque entero, con su código. Descubre sigue en el menú y en «Qué es UNLOOP».]
+
+## [16/12] · [Sin cinta de palabras y tocadiscos con aire]
+Criterio: [Quitar la cinta de palabras que pasaba de lado al final de Sobre UNLOOP y dejar solo «¿Sales del bucle?». En el tocadiscos, que la caja «Graba tu mezcla» no choque con los tres pasos de debajo. ✅]
+Aprendido: [La cinta sale con su código y su estilo. Entre la caja de grabar y los pasos ahora hay 24 px, como entre el resto de cajas.]

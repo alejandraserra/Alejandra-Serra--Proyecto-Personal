@@ -497,11 +497,6 @@ body.menu-open{overflow:hidden}
 .bola[aria-pressed=true]{box-shadow:0 0 0 3px #fff}
 .ptext{background:var(--g1);border-radius:24px;padding:32px;min-height:220px}
 .ptext h3{font-size:clamp(28px,3.4vw,40px);margin:12px 0}
-.ticker{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;margin-top:8px}
-.ticker div{display:flex;gap:48px;width:max-content;animation:tick 38s linear infinite}
-.ticker span{font-family:var(--h);font-size:clamp(28px,4vw,48px);white-space:nowrap;display:flex;align-items:center;gap:48px}
-.ticker span::after{content:'';width:16px;height:16px;border-radius:50%;background:var(--c)}
-@keyframes tick{to{transform:translateX(-50%)}}
 .gpills{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .gsel{margin-top:48px;border-top:1px solid var(--line);padding-top:32px}
 .gsel h2{font-size:clamp(36px,6vw,72px)}
@@ -1111,3 +1106,6 @@ h1,h2,h3{overflow-wrap:break-word}
 @media (prefers-reduced-motion:reduce){.pin{height:auto}.pin-in{position:static;height:auto;padding:80px 0}}
 #fanhub{position:relative}
 .djs-stage{overflow:hidden;border-radius:32px}
+
+/* Tocadiscos: la guía no se pega a la caja de grabar */
+.st-grid+.dj-guide{margin-top:24px}

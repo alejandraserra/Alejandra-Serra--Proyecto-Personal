@@ -618,7 +618,7 @@ $('#dmenu').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dmenu').hidden){menu(false);$('#burger').focus()}});
 /* ---------- about ---------- */
 function renderAbout(){ if(!$('#abwave').innerHTML)$('#abwave').innerHTML=$('#wave').innerHTML.replace(/id="wg"/,'id="wg3"').replace(/url\(#wg\)/g,'url(#wg3)');
-  if(!$('#tick').innerHTML){const KW=[['Interactividad','#A43BF1'],['Conexiones musicales','#2037DC'],['Personalización','#FF7D00'],['Repetición','#FF0EB8'],['Descubrimiento musical','#EEC800'],['Zona de confort','#A43BF1'],['Hábitos de escucha','#2037DC'],['Curiosidad','#FF0EB8'],['Exploración','#EEC800'],['Diversidad musical','#FF7D00']];const s=KW.map(([w,c])=>`<span style="--c:${c}">${w}</span>`).join('');$('#tick').innerHTML=s+s;} }
+   }
 /* ---------- genres ---------- */
 let gSel=null;
 function renderGen(){ if(!gSel){const p=(S.genres&&S.genres[0])||'pop';gSel=G[p]?p:'pop'}

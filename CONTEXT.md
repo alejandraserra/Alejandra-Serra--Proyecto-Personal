@@ -72,6 +72,7 @@ La web invita a usar lo conocido como punto de partida para explorar música nue
 - 16/12/2026 · Se quita iniciar sesión y conectar con Spotify en toda la web (en modo de prueba solo deja 5 cuentas y no sirve para la clase). Las canciones y artistas siguen llevando a Spotify, y el historial descargado se sube en «Sube tu historial».
 - 16/12/2026 · El inicio suma escenas que se mueven al bajar, como el disco de «Cómo funciona»: los pasos de «Qué es UNLOOP» se encienden, las encuestas de Unloop-it se abren en abanico, el tocadiscos se monta paso a paso (vinilo, brazo, segundo disco con crossfader, pads).
 - 16/12/2026 · El bloque «Descubre» (Explorar y Novedades) sale del inicio; se llega desde el menú.
+- 16/12/2026 · Sobre UNLOOP termina solo con «¿Sales del bucle?» (sin la cinta de palabras). En el tocadiscos, 24 px entre «Graba tu mezcla» y los pasos.
 - 14/12/2026 · Las capturas más recientes de la web en Figma son la referencia visual directa: cabecera en una píldora con navegación y menú; portada «Break the listening loop» con la pregunta, dos CTA y onda; tarjetas de encuestas y bloque «Tus resultados».
 
 ## Hipótesis (sin comprobar)
