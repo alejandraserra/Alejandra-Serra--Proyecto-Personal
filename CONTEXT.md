@@ -67,6 +67,7 @@ La web invita a usar lo conocido como punto de partida para explorar música nue
 - 16/12/2026 · El menú queda en cuatro apartados: Unloop-it (las encuestas, con un nombre propio de la web), Tocadiscos, Descubre y Sobre UNLOOP. Descubre junta Novedades y Explorar en un solo apartado, con un título y cuatro pestañas: Novedades, Artistas, Géneros y Mi lista.
 - 16/12/2026 · Menos ruido visual: al entrar en el tocadiscos salen primero los platos y la mezcla; la lista de canciones va debajo y la guía de tres pasos al final. En el inicio se quitan «Hoy en UNLOOP» y «Apartados», que repetían el menú.
 - 16/12/2026 · La entrada sigue el referente del Figma: todo centrado, logo arriba, título en mayúsculas, botones-píldora oscuros con icono («Continuar con Spotify», «Continuar con email», «Continuar sin cuenta»), campos blancos redondeados y «¿No tienes cuenta?» abajo; sin amarillo. Al volver, el título es «¡Hola de nuevo!». En Novedades solo salen discos y singles del propio artista, no recopilatorios.
+- 16/12/2026 · Unloop-it sin el enlace «Conecta tu app» (ni en el submenú) y con las cuatro tarjetas alineadas. En Sobre UNLOOP se quita la frase «Tenemos millones de canciones…», porque la pregunta de debajo dice lo mismo.
 - 14/12/2026 · Las capturas más recientes de la web en Figma son la referencia visual directa: cabecera en una píldora con navegación y menú; portada «Break the listening loop» con la pregunta, dos CTA y onda; tarjetas de encuestas y bloque «Tus resultados».
 
 ## Hipótesis (sin comprobar)

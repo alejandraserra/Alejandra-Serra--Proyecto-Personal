@@ -1044,3 +1044,8 @@ h1,h2,h3{overflow-wrap:break-word}
 .gwho{display:grid;gap:12px;justify-items:center}
 .gwho .gsub{max-width:400px}
 .gwho .glink{justify-self:center}
+
+/* Unloop-it: las cuatro tarjetas alineadas (títulos y textos en la misma línea) */
+.enc-guide{grid-template-rows:auto auto;column-gap:24px}
+.enc-guide a{grid-row:span 2;grid-template-rows:subgrid;row-gap:12px;padding:24px 0}
+.enc-guide a b{align-self:end}
