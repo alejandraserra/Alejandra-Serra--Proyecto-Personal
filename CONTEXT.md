@@ -69,6 +69,7 @@ La web invita a usar lo conocido como punto de partida para explorar música nue
 - 16/12/2026 · La entrada sigue el referente del Figma: todo centrado, logo arriba, título en mayúsculas, botones-píldora oscuros con icono («Continuar con Spotify», «Continuar con email», «Continuar sin cuenta»), campos blancos redondeados y «¿No tienes cuenta?» abajo; sin amarillo. Al volver, el título es «¡Hola de nuevo!». En Novedades solo salen discos y singles del propio artista, no recopilatorios.
 - 16/12/2026 · Unloop-it sin el enlace «Conecta tu app» (ni en el submenú) y con las cuatro tarjetas alineadas. En Sobre UNLOOP se quita la frase «Tenemos millones de canciones…», porque la pregunta de debajo dice lo mismo, y también el título visible «Sobre UNLOOP»: la página empieza con la onda y la pregunta hace de título.
 - 16/12/2026 · Artistas, álbumes y canciones en carrusel con flechas y tarjetas más grandes (tocadiscos, «Esta semana», «Sorpréndeme» y Novedades). En el inicio, debajo de la portada, un bloque «Qué es UNLOOP» con tres pasos: Responde, Descubre, Mezcla.
+- 16/12/2026 · Se quita iniciar sesión y conectar con Spotify en toda la web (en modo de prueba solo deja 5 cuentas y no sirve para la clase). Las canciones y artistas siguen llevando a Spotify, y el historial descargado se sube en «Sube tu historial».
 - 14/12/2026 · Las capturas más recientes de la web en Figma son la referencia visual directa: cabecera en una píldora con navegación y menú; portada «Break the listening loop» con la pregunta, dos CTA y onda; tarjetas de encuestas y bloque «Tus resultados».
 
 ## Hipótesis (sin comprobar)
@@ -80,9 +81,9 @@ La web invita a usar lo conocido como punto de partida para explorar música nue
 - 18/11/2026 · Crear un Spotify Wrapped personal: UNLOOP usa la información para descubrir música, no solo para mostrar rankings.
 
 ## Estado
-Hecho (16/12/2026): análisis de mi historial y referentes; definición de UNLOOP; web publicada en GitHub Pages con entrada (Spotify, email con contraseña o anónimo), tres encuestas con resultados en tres niveles, tocadiscos de dos platos, Novedades, Explorar (artistas, disco de géneros, Mi lista), Sobre UNLOOP e Investigación; registros en la hoja de Google con inicio de sesión desde cualquier dispositivo; fotos de artistas y portadas en toda la web.
+Hecho (16/12/2026): análisis de mi historial y referentes; definición de UNLOOP; web publicada en GitHub Pages con entrada (email con contraseña o anónimo), tres encuestas con resultados en tres niveles, tocadiscos de dos platos, Novedades, Explorar (artistas, disco de géneros, Mi lista), Sobre UNLOOP e Investigación; registros en la hoja de Google con inicio de sesión desde cualquier dispositivo; fotos de artistas y portadas en toda la web.
 
-Siguiente: hacer un inicio de sesión completo con Spotify desde la web (la app ya tiene bien la Redirect URI y la cuenta de la autora está en User Management); probar el tocadiscos con sonido real en Safari, iPhone e iPad; revisar que cada foto de artista sea la persona correcta; decidir si la escena del vinilo de Inicio se queda o se vuelve a «Cómo funciona» y «Tres niveles» como antes; decidir si conciertos y noticias se quedan como enlaces de búsqueda.
+Siguiente: probar el tocadiscos con sonido real en Safari, iPhone e iPad; revisar que cada foto de artista sea la persona correcta; decidir si la escena del vinilo de Inicio se queda o se vuelve a «Cómo funciona» y «Tres niveles» como antes; decidir si conciertos y noticias se quedan como enlaces de búsqueda.
 
 La encuesta principal avanza con Enter. Las encuestas express muestran resultados del catálogo Spotify en reproductores integrados. El Client ID está configurado; para iniciar OAuth, la URL de retorno debe estar autorizada en Spotify for Developers. La función Mix pertenece a Spotify; UNLOOP deja lista la secuencia y crea la playlist.
 

@@ -480,3 +480,14 @@ NO SIRVE SI:
 - [Algún control deja de entenderse sin explicación.]
 
 LO SABRÉ PORQUE: [Abro el tocadiscos y solo veo los platos, la mezcla y los nombres de los botones.]
+
+QUIERO: [Quitar todo lo de iniciar sesión o conectar con Spotify, porque no funciona para todo el mundo.]
+
+SERÁ BUENO SI:
+- [Las canciones y los artistas siguen llevando a Spotify.]
+- [Se puede seguir subiendo el historial descargado de Spotify, Apple Music o Amazon Music.]
+
+NO SIRVE SI:
+- [Queda algún botón, aviso o texto que invite a conectar Spotify.]
+
+LO SABRÉ PORQUE: [En la entrada solo veo email y entrar sin cuenta, y en Novedades ya no sale el aviso verde.]

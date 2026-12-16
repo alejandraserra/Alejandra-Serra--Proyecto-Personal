@@ -6,7 +6,7 @@ Web de descubrimiento musical para salir del bucle de escuchar siempre lo mismo.
 
 ## Qué hace
 
-- **Entrada**: las bolas de colores se quedan detrás mientras eliges cómo entrar: con Spotify, registrándote con email y contraseña, iniciando sesión (también desde otro dispositivo, porque la cuenta se comprueba en la hoja de Google) o como anónimo (no se guarda nada y las recomendaciones son menos exactas). Al entrar, las bolas desaparecen.
+- **Entrada**: las bolas de colores se quedan detrás mientras eliges cómo entrar: registrándote con email y contraseña, iniciando sesión (también desde otro dispositivo, porque la cuenta se comprueba en la hoja de Google) o como anónimo (no se guarda nada y las recomendaciones son menos exactas). Al entrar, las bolas desaparecen.
 - **Inicio**: al bajar, el título se aleja y la onda crece. «Cómo funciona» es una escena fija en la que un vinilo gira con el scroll (también se puede girar arrastrándolo) y de él salen tu bucle, los tres niveles y tus artistas.
 - **Unloop-it** (las encuestas): encuesta de descubrimiento (5 pasos: artistas, géneros, energía, idioma y distancia), «¿Cuánto repites?» (índice de bucle) y «¿Qué te apetece hoy?» (playlist según tu mood).
 - **Resultados**: tu bucle en el centro de un mapa y artistas en tres niveles: Familiar Territory, Crossover y Out of Comfort.
@@ -37,15 +37,7 @@ La web se adapta a móvil, tableta (iPad en vertical y horizontal), portátil y 
 
 ## Spotify
 
-El inicio de sesión con Spotify usa el Client ID de la app de Spotify for Developers (`SPOTIFY_CLIENT_ID` en `javascript/unloop.js`) y OAuth PKCE, sin Client Secret. En el panel de la app de Spotify hay que añadir esta Redirect URI exacta:
-
-```
-https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/
-```
-
-La app está en modo desarrollo: la titular necesita Spotify Premium y solo pueden entrar las cuentas añadidas en *User Management* (máximo 5). Spotify ya no comparte el email de la cuenta, así que la web lo pide aparte (opcional).
-
-Apple Music y Amazon Music no permiten que otras webs lean la cuenta de una persona: se usa el historial que cada servicio deja descargar, y la web lo lee en el navegador.
+La web no inicia sesión con Spotify: en modo de prueba Spotify solo deja entrar a 5 cuentas, así que se quitó. Cada canción y artista tiene su enlace para abrirlo en Spotify, y el historial descargado de Spotify, Apple Music o Amazon Music se puede subir en «Sube tu historial», donde se lee en el navegador.
 
 ## Excel compartido
 

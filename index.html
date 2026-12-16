@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/unloop.css?v=1216r">
+<link rel="stylesheet" href="css/unloop.css?v=1216t">
 <link rel="stylesheet" href="css/figma-alignment.css?v=1216i">
 </head>
 <body>
@@ -24,7 +24,6 @@
     <div class="gwho" id="gwho" hidden><button class="gsub" id="gcont">Continuar como <span id="gname"></span></button><button class="glink" id="gother">No soy yo · usar otra cuenta</button></div>
     <div id="gforms">
       <div class="gapps">
-        <button type="button" class="gpillb gspot" id="gspot"><span class="gi gi-sp" aria-hidden="true"></span>Continuar con Spotify</button>
         <button type="button" class="gpillb" id="gmail" data-gt-go="log"><span class="gi gi-mail" aria-hidden="true"></span>Continuar con email</button>
       </div>
       <div class="gtabs" role="tablist" hidden><button role="tab" data-gt="reg" aria-selected="false">Regístrate</button><button role="tab" data-gt="log" aria-selected="false">Inicia sesión</button></div>
@@ -44,7 +43,7 @@
       <form class="gf" id="glog" novalidate hidden>
         <label>Email<input type="email" id="l-email" autocomplete="email" required maxlength="120"></label>
         <label>Contraseña<input type="password" id="l-pass" autocomplete="current-password" required maxlength="80"></label>
-        <p class="gfine" style="margin:0">Si te registraste antes de que hubiera contraseña o entraste con Spotify, escribe la que quieras: se guardará como tu contraseña.</p>
+        <p class="gfine" style="margin:0">Si te registraste antes de que hubiera contraseña, escribe la que quieras: se guardará como tu contraseña.</p>
         <button class="gsub" type="submit">Entrar</button>
         <p class="gfine" style="margin:0;text-align:center">¿No tienes cuenta? <button type="button" class="glink" data-gt-go="reg" style="display:inline;padding:0">Regístrate</button></p>
       </form>
@@ -53,17 +52,6 @@
         <p class="gwarn">Sin cuenta <b>no se guardan tus respuestas</b> y las recomendaciones son <b>menos exactas</b>.</p>
       </div>
       <button type="button" class="glink gnew" data-gt-go="reg">¿No tienes cuenta?</button>
-    </div>
-    <div id="gsp" hidden>
-      <div class="gsp-top"><span class="sdot2"></span><div><strong>Conecta tu Spotify</strong><span>UNLOOP leerá tus artistas más escuchados para crear tu cuenta.</span></div></div>
-      <form class="gf" id="gspf" novalidate>
-        <label>Nombre<input type="text" id="s-nombre" autocomplete="given-name" maxlength="60"></label>
-        <label>Email de tu cuenta de Spotify<input type="email" id="s-email" autocomplete="email" maxlength="120"></label>
-        <label class="gchk"><input type="checkbox" id="s-ok"> Acepto que UNLOOP guarde estos datos y mis respuestas para este proyecto de clase.</label>
-        <button class="gsub gsub-sp" type="submit">Conectar con Spotify</button>
-      </form>
-      <p class="gfine" style="margin-top:12px">Vista de prueba: el inicio de sesión real de Spotify funciona en la web publicada.</p>
-      <button class="glink" id="gspback" type="button">← Volver</button>
     </div>
     <p id="gstat" role="status" aria-live="polite"></p>
     <p class="gfine" id="gfine" hidden></p>
@@ -133,7 +121,7 @@
   <div class="band"><div class="wrap">
     <div class="ab-head"><h2 data-tip title="Lo último de tus artistas favoritos y de los que decidas seguir.">Descubre</h2></div>
     <div class="steps2" style="margin-top:0">
-      <div><b style="color:var(--nar)">Lanzamientos</b><span class="mut">Sus discos y singles más recientes, con tu Spotify conectado.</span></div>
+      <div><b style="color:var(--nar)">Lanzamientos</b><span class="mut">Sus discos y singles más recientes.</span></div>
       <div><b style="color:var(--rosa)">Conciertos</b><span class="mut">Fechas y entradas en Songkick, Bandsintown y Ticketmaster.</span></div>
       <div><b style="color:var(--lila)">Noticias y vídeos</b><span class="mut">Entrevistas, noticias y vídeos nuevos de cada artista.</span></div>
     </div>
@@ -144,7 +132,7 @@
       <div class="ls-txt">
         <p class="mut">Cómo funciona</p>
         <ol class="ls-steps">
-          <li data-st="0"><span class="hn" style="color:var(--nar)">01</span><h3>Cuéntanos qué escuchas</h3><p>Responde una encuesta corta o conecta tu Spotify. En el centro del disco estás tú.</p></li>
+          <li data-st="0"><span class="hn" style="color:var(--nar)">01</span><h3>Cuéntanos qué escuchas</h3><p>Responde una encuesta corta o sube tu historial. En el centro del disco estás tú.</p></li>
           <li data-st="1"><span class="hn" style="color:var(--rosa)">02</span><h3>Dibujamos tu bucle</h3><p>Tus artistas y géneros forman un círculo cerrado: tu zona de confort.</p></li>
           <li data-st="2"><span class="hn" style="color:#5468FF">03</span><h3>Te sacamos de él</h3><p>Artistas a tres distancias: Familiar Territory, Crossover y Out of Comfort. Sal poco a poco o de golpe.</p></li>
         </ol>
@@ -165,10 +153,10 @@
 <!-- ============ EMPEZAR ============ -->
 <section id="v-empezar" class="view"><div class="page"><div class="wrap">
   <h1>¿Cómo quieres empezar?</h1>
-  <p class="lead tip">Elige cómo nos cuentas lo que escuchas. Con cualquiera de las tres opciones llegas a tus recomendaciones en tres niveles.</p>
+  <p class="lead tip">Elige cómo nos cuentas lo que escuchas. Con cualquiera de ellas llegas a tus recomendaciones en tres niveles.</p>
   <div class="opts">
     <a class="opt" href="#encuesta"><span class="ic" style="background:var(--rosa);color:#fff"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5"/><path d="M4 12l1.5 1.5L8 11"/><path d="M4 18l1.5 1.5L8 17"/><path d="M11 6h9M11 12h9M11 18h9"/></svg></span><span>Hacer la encuesta<small>Cinco preguntas, un minuto. Recomendado.</small></span><span class="ar">→</span></a>
-    <button class="opt" data-svc="spotify"><span class="ic" style="background:#1ED760;color:#000"></span><span>Conectar con Spotify<small>Inicia sesión con tu cuenta · o sube tu historial</small></span><span class="ar">→</span></button>
+    <button class="opt" data-svc="spotify"><span class="ic" style="background:#1ED760;color:#000"></span><span>Subir mi historial de Spotify<small>Descarga tus datos de Spotify y súbelos aquí</small></span><span class="ar">→</span></button>
     <button class="opt" data-svc="apple"><span class="ic" style="background:#FA2D48;color:#fff"></span><span>Subir mi historial de Apple Music<small>Descarga tus datos de Apple y súbelos aquí</small></span><span class="ar">→</span></button>
     <button class="opt" data-svc="amazon"><span class="ic" style="background:#25D1DA;color:#000"></span><span>Subir mi historial de Amazon Music<small>Descarga tus datos de Amazon y súbelos aquí</small></span><span class="ar">→</span></button>
   </div>
@@ -177,7 +165,6 @@
   <div class="ab-head"><h2 data-tip title="Todas llevan al mismo sitio. Cambia lo que necesitas y lo precisas que son.">Compara las opciones</h2></div>
   <div class="cmp-w"><table class="cmp"><thead><tr><th>Opción</th><th>Tiempo</th><th>Qué necesitas</th><th>Qué obtienes</th></tr></thead><tbody>
     <tr><td style="color:var(--rosa)">Hacer la encuesta</td><td data-l="Tiempo">1 minuto</td><td data-l="Qué necesitas">Nada: solo responder</td><td data-l="Qué obtienes">Recomendaciones según lo que nos cuentas</td></tr>
-    <tr><td style="color:var(--nar)">Conectar tu app</td><td data-l="Tiempo">30 segundos</td><td data-l="Qué necesitas">Tu cuenta de Spotify</td><td data-l="Qué obtienes">Tus artistas y canciones más escuchados, y recomendaciones a partir de ellos</td></tr>
     <tr><td style="color:var(--azul)">Subir tu historial</td><td data-l="Tiempo">Unos días para recibir tus datos de la app, y luego 1 minuto</td><td data-l="Qué necesitas">El archivo de datos que te da Spotify, Apple Music o Amazon Music</td><td data-l="Qué obtienes">Recomendaciones a partir de lo que escuchas de verdad</td></tr>
   </tbody></table></div>
 </div></div>
@@ -193,13 +180,12 @@
 <!-- ============ IMPORTAR ============ -->
 <section id="v-importar" class="view"><div class="page"><div class="wrap">
   <p class="mut"><a href="#empezar">← Volver</a></p>
-  <h1 id="imph">Conecta tu app</h1>
+  <h1 id="imph">Sube tu historial</h1>
   <div class="tabs" role="tablist" id="tabs">
     <button role="tab" data-svc="spotify">Spotify</button><button role="tab" data-svc="apple">Apple Music</button><button role="tab" data-svc="amazon">Amazon Music</button>
   </div>
   <div class="conn" id="conn"></div>
-  <h2 style="font-size:clamp(24px,3vw,32px);margin:56px 0 12px">O sube tu historial real</h2>
-  <p class="lead tip">Cada servicio te deja descargar tus datos. Sube ese archivo y UNLOOP lo lee aquí mismo, en tu navegador.</p>
+  <div style="height:24px"></div>
   <div class="how" id="how"></div>
   <label class="drop" id="drop">
     <input type="file" id="file" multiple accept=".json,.csv,application/json,text/csv">
@@ -503,7 +489,7 @@
   <div class="band"><div class="wrap">
     <div class="ab-head"><h2>La idea</h2><p class="lead">Una web para salir poco a poco de la música que escuchas siempre.</p></div>
     <div class="ab-txt">
-      <p>UNLOOP parte de lo que ya escuchas, a través de unas encuestas cortas o de tu cuenta de Spotify. Con eso te propone artistas nuevos: primero los que se parecen a tu música y después otros cada vez más lejos de ella.</p>
+      <p>UNLOOP parte de lo que ya escuchas, a través de unas encuestas cortas o de tu historial de escucha. Con eso te propone artistas nuevos: primero los que se parecen a tu música y después otros cada vez más lejos de ella.</p>
       <p>Está pensada para quien escucha música a diario, repite mucho los mismos artistas y tiene ganas de conocer otros, sin que nadie juzgue sus gustos.</p>
     </div>
     <div class="steps2">
@@ -582,7 +568,7 @@
     <details open><summary style="font-size:clamp(20px,2.4vw,28px)">¿Qué es UNLOOP?</summary><p>Una web que parte de lo que ya escuchas y te propone artistas y canciones a tres distancias: cerca (Familiar Territory), a medio camino (Crossover) y lejos (Out of Comfort).</p></details>
     <details><summary style="font-size:clamp(20px,2.4vw,28px)">¿Se guardan mis datos?</summary><p>Al crear tu cuenta guardamos tu nombre, tu email y tus respuestas para este proyecto de clase, y solo los ve la autora. El historial que subas se lee en tu navegador y no se envía a ningún sitio. <span hidden>No salen de tu navegador. Tus respuestas y tu lista se guardan solo en este dispositivo, y el historial que subas se lee aquí mismo sin enviarse a ningún sitio.</span></p></details>
     <details><summary style="font-size:clamp(20px,2.4vw,28px)">¿Cómo elige los artistas?</summary><p>Cada género tiene un lugar en un mapa musical. UNLOOP mira dónde están tus géneros y busca artistas a distintas distancias de ahí, teniendo en cuenta también la energía y los idiomas que elijas.</p></details>
-    <details><summary style="font-size:clamp(20px,2.4vw,28px)">¿Puedo conectar mi Spotify, Apple Music o Amazon Music de verdad?</summary><p>En esta versión la conexión es una demo con un perfil de ejemplo. Para usar tus datos reales, descarga tu historial desde la app y súbelo en «Conecta tu app». La conexión directa es el siguiente paso del proyecto.</p></details>
+    <details><summary style="font-size:clamp(20px,2.4vw,28px)">¿Puedo usar mi Spotify, Apple Music o Amazon Music?</summary><p>No se inicia sesión con ninguna de las tres. Para usar tus datos reales, descarga tu historial desde la app y súbelo en «Sube tu historial»: se lee en tu navegador. Desde cualquier canción o artista puedes abrirlo en Spotify.</p></details>
     <details><summary style="font-size:clamp(20px,2.4vw,28px)">Un artista que escucho no aparece, ¿pasa algo?</summary><p>El catálogo es de unos 140 artistas de 30 géneros. Si escribes uno que no está, elige también tus géneros en la encuesta y UNLOOP se orientará por ellos.</p></details>
 
     <details><summary style="font-size:clamp(20px,2.4vw,28px)">¿Por qué tengo que crear una cuenta?</summary><p>Para que tus encuestas, tu índice de bucle, tu mood y tu lista se queden guardados y no tengas que empezar de cero cada vez. Basta con tu email: no hay contraseña.</p></details>
@@ -641,6 +627,6 @@
   <div class="wrap fbot2"><span>© 2026 UNLOOP · Catálogo de muestra de unos 140 artistas</span><span class="flinks"><a href="#about">Sobre UNLOOP</a><a href="#investigacion">Investigación</a><a href="#preguntas">Preguntas</a><a href="#admin">Registros (autora)</a></span></div>
 </footer>
 
-<script src="javascript/unloop.js?v=1216r"></script>
+<script src="javascript/unloop.js?v=1216s"></script>
 </body>
 </html>
