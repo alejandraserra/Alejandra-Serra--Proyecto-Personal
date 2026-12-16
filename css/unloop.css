@@ -1053,3 +1053,34 @@ h1,h2,h3{overflow-wrap:break-word}
 /* Sobre UNLOOP: el título solo para lectores de pantalla; la pregunta hace de título */
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #v-about .ab-top{padding-bottom:0}
+
+/* Carruseles: artistas, álbumes y canciones más grandes, en una fila con flechas */
+.car{display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:clamp(220px,20vw,264px);gap:24px!important;overflow-x:auto!important;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;max-height:none!important;padding:4px 2px 8px!important;margin:0!important}
+.car::-webkit-scrollbar{display:none}
+.car>*{scroll-snap-align:start;min-width:0;width:auto!important}
+.car>p{align-self:center}
+#nsurp.car{grid-auto-columns:clamp(260px,24vw,320px)}
+.car-nav{display:flex;gap:8px;justify-content:flex-end;margin:0 0 16px}
+.car-nav[hidden]{display:none}
+.car-nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:20px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
+.car-nav button:hover:not(:disabled){background:#fff;color:#000}
+.car-nav button:disabled{opacity:.3;cursor:default}
+#queue.car .qi,#djres.car .dr{flex-direction:column;align-items:stretch;gap:12px;padding:12px;border-radius:24px;background:#000;transform:none}
+#queue.car .qi .tcv,#djres.car .dr .tcv{width:100%;height:auto;aspect-ratio:1;border-radius:16px}
+#queue.car .qi b,#djres.car .dr b{font-size:17px}
+.qa{display:flex;align-items:center;gap:8px}
+.qa>:first-child{margin-right:auto}
+#djres.car .dr .qa button:not(.ld){padding:8px 12px}
+.ar-week.car>div{padding:16px;gap:10px;border-radius:24px}
+.ar-week.car b{font-size:20px}
+@media(max-width:600px){.car{grid-auto-columns:72%!important;gap:16px!important}}
+
+/* Inicio: qué es UNLOOP */
+.qes-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.qes-steps a{display:grid;gap:12px;align-content:start;padding:32px;border-radius:24px;background:var(--g1);color:#fff;text-decoration:none;border:1px solid transparent;transition:border-color .25s,transform .35s}
+.qes-steps a:hover{border-color:var(--c);transform:translateY(-4px)}
+.qes-steps span{font-family:var(--h);font-size:16px;color:var(--c)}
+.qes-steps b{font-family:var(--h);font-weight:400;font-size:clamp(28px,2.6vw,36px);line-height:1;color:var(--c)}
+.qes-steps p{margin:0;color:var(--mut);font-size:16px;line-height:1.45}
+@media(max-width:800px){.qes-steps{grid-template-columns:1fr;gap:16px}.qes-steps a{padding:24px}}
+.ar-week.car .today{outline-offset:-3px}
