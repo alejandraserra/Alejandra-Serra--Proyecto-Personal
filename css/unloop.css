@@ -997,3 +997,6 @@ h1,h2,h3{overflow-wrap:break-word}
 .gmap-leg .lg-mine{border:2px solid var(--rosa)}
 @media (max-width:700px){.gmap{padding:8px}.gm-n text{font-size:11.5px}.gm-center text{font-size:18px}#gmcn{font-size:11px!important}}
 .gmap-leg .lg-r{border:2px dashed;background:none}
+/* Un solo título por página, más contenido */
+.page h1,.ab-hero2 h1{font-size:clamp(30px,3.6vw,48px);line-height:1.05;margin:0 0 16px;max-width:none}
+.ab-hero2 .ab-lead{margin-top:8px}

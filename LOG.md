@@ -280,3 +280,7 @@ Aprendido: [Se quitan los círculos de la portada (HTML y estilos de css/figma-a
 ## [16/12] · [Spotify: dirección de vuelta corregida]
 Criterio: [Que el botón de Spotify lleve a la página de permisos de Spotify desde cualquier parte de la web. ✅]
 Aprendido: [El error «redirect_uri: Not matching configuration» no venía de la web: en Spotify for Developers la app «Unloop» solo tenía como Redirect URI la dirección de la web antigua (Web-Tona-Unloop). Se cambiaron la Redirect URI y la Website por https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/ y se quitó la antigua. Comprobado: Spotify ya enseña la pantalla «Permitir que Spotify se conecte a Unloop» con la cuenta aleserra. La cuenta de la autora ya está en User Management (1 de 5).]
+
+## [16/12] · [Un solo título por página]
+Criterio: [Quitar información repetida: cada apartado tenía una etiqueta pequeña con su nombre y debajo el título, que decía casi lo mismo. ✅]
+Aprendido: [Se quitan las etiquetas repetidas de 12 páginas y el título baja de 80 a 48 px en ordenador (30 px en móvil). El tamaño lo marcaba css/figma-alignment.css, que se carga después de unloop.css, así que se cambió allí esa única línea. En «Sobre UNLOOP» el título ya no repite «Break the listening loop.».]
