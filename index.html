@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/unloop.css?v=1216k">
+<link rel="stylesheet" href="css/unloop.css?v=1216l">
 <link rel="stylesheet" href="css/figma-alignment.css?v=1216i">
 </head>
 <body>
@@ -72,10 +72,9 @@
 
 <nav class="top" aria-label="Menú">
   <a class="logo" href="#inicio" aria-label="UNLOOP, ir al inicio"><span class="mark"><img src="assets/unloop-mark.png" alt=""><span>UNLOOP</span></span></a>
-  <a class="l hide" href="#encuestas" data-v="encuestas">Encuestas</a>
+  <a class="l hide" href="#encuestas" data-v="encuestas">Unloop-it</a>
   <a class="l hide" href="#tocadiscos" data-v="tocadiscos">Tocadiscos</a>
-  <a class="l hide" href="#novedades" data-v="novedades">Novedades</a>
-  <a class="l hide" href="#generos" data-v="explorar">Explorar</a>
+  <a class="l hide" href="#novedades" data-v="descubre">Descubre</a>
   <a class="l hide" href="#about" data-v="sobre">Sobre UNLOOP</a>
   <a class="btn" href="#encuestas">Empezar</a>
   <button class="gpill" id="gpill" data-tocuenta hidden title="Estás en modo anónimo: no se guarda nada. Pulsa para crear tu cuenta.">● <span>Anónimo ·</span> Crear cuenta</button>
@@ -84,11 +83,10 @@
 <div class="fmenu" id="dmenu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
   <div class="fm-top"><a href="#inicio" class="fm-home">← Inicio</a><div class="fm-acc"><span id="fmuser"></span><button id="logout">Cerrar sesión</button></div><button class="fm-x" id="fmx" aria-label="Cerrar menú">×</button></div>
   <nav class="fm-list" aria-label="Apartados">
-    <div class="fm-item"><a href="#encuestas" class="fm-big"><span style="color:var(--rosa)">01</span>Encuestas</a><div class="fm-sub"><a href="#encuesta">Descubrimiento</a><a href="#test-bucle">¿Cuánto repites?</a><a href="#mood">¿Qué te apetece hoy?</a><a href="#empezar">Conectar mi app</a></div></div>
+    <div class="fm-item"><a href="#encuestas" class="fm-big"><span style="color:var(--rosa)">01</span>Unloop-it</a><div class="fm-sub"><a href="#encuesta">Descubrimiento</a><a href="#test-bucle">¿Cuánto repites?</a><a href="#mood">¿Qué te apetece hoy?</a><a href="#empezar">Conectar mi app</a></div></div>
     <div class="fm-item"><a href="#tocadiscos" class="fm-big"><span style="color:var(--nar)">02</span>Tocadiscos</a><div class="fm-sub"><a href="#tocadiscos">Pincha tu bucle</a></div></div>
-    <div class="fm-item"><a href="#novedades" class="fm-big"><span style="color:var(--ama)">03</span>Novedades</a><div class="fm-sub"><a href="#novedades">Tus artistas</a></div></div>
-    <div class="fm-item"><a href="#generos" class="fm-big"><span style="color:var(--lila)">04</span>Explorar</a><div class="fm-sub"><a href="#generos">Géneros</a><a href="#nuevos">Nuevos artistas</a><a href="#mi-lista">Mi lista</a></div></div>
-    <div class="fm-item"><a href="#about" class="fm-big"><span style="color:var(--azul)">05</span>Sobre UNLOOP</a><div class="fm-sub"><a href="#about">El proyecto</a><a href="#investigacion">Investigación</a><a href="#preguntas">Preguntas</a></div></div>
+    <div class="fm-item"><a href="#novedades" class="fm-big"><span style="color:var(--ama)">03</span>Descubre</a><div class="fm-sub"><a href="#novedades">Novedades</a><a href="#nuevos">Artistas</a><a href="#generos">Géneros</a><a href="#mi-lista">Mi lista</a></div></div>
+    <div class="fm-item"><a href="#about" class="fm-big"><span style="color:var(--azul)">04</span>Sobre UNLOOP</a><div class="fm-sub"><a href="#about">El proyecto</a><a href="#investigacion">Investigación</a><a href="#preguntas">Preguntas</a></div></div>
   </nav>
   <svg class="fm-wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" id="fmwave"></svg>
 </div>
@@ -106,7 +104,7 @@
   </div>
 
   <div class="band"><div class="wrap">
-    <div class="ab-head"><h2 data-tip title="Tres maneras de salir de tu bucle. Ninguna tarda más de un minuto.">Encuestas</h2></div>
+    <div class="ab-head"><h2 data-tip title="Tres maneras de salir de tu bucle. Ninguna tarda más de un minuto.">Unloop-it</h2></div>
     <div class="qhub" style="margin-top:0">
       <a class="qh" href="#encuesta" style="--r:-1deg"><span class="pill" style="align-self:flex-start"><i class="dot" style="background:var(--rosa)"></i>5 preguntas</span><h3>Encuesta de descubrimiento</h3><p>Tus artistas, géneros, energía e idiomas. Te devuelve recomendaciones en tres niveles.</p><span class="go">→</span></a>
       <a class="qh" href="#test-bucle" style="--r:.8deg"><span class="pill" style="align-self:flex-start"><i class="dot" style="background:var(--nar)"></i>6 preguntas</span><h3>¿Cuánto repites?</h3><p>Un test rápido para saber lo cerrado que está tu bucle de escucha.</p><span class="go">→</span></a>
@@ -124,7 +122,7 @@
     <div class="rowbtns" style="margin-top:28px"><a class="btn" href="#tocadiscos">Ir al tocadiscos</a></div>
   </div></div>
   <div class="band"><div class="wrap">
-    <div class="ab-head"><h2 data-tip title="Lo último de tus artistas favoritos y de los que decidas seguir.">Novedades</h2></div>
+    <div class="ab-head"><h2 data-tip title="Lo último de tus artistas favoritos y de los que decidas seguir.">Descubre</h2></div>
     <div class="steps2" style="margin-top:0">
       <div><b style="color:var(--nar)">Lanzamientos</b><span class="mut">Sus discos y singles más recientes, con tu Spotify conectado.</span></div>
       <div><b style="color:var(--rosa)">Conciertos</b><span class="mut">Fechas y entradas en Songkick, Bandsintown y Ticketmaster.</span></div>
@@ -159,9 +157,9 @@
     <div class="stats4"><div><b style="color:var(--nar)">140</b><span>artistas en el catálogo</span></div><div><b style="color:var(--rosa)">30</b><span>géneros en el mapa</span></div><div><b style="color:var(--lila)">7</b><span>idiomas</span></div><div><b style="color:var(--azul)">3</b><span>niveles para salir del bucle</span></div></div>
   </div></div>
   <div class="band"><div class="wrap">
-    <div class="ab-head"><h2 data-tip title="Todo lo que puedes hacer en UNLOOP.">Explora</h2></div>
+    <div class="ab-head"><h2 data-tip title="Todo lo que puedes hacer en UNLOOP.">Apartados</h2></div>
     <nav class="hidx" aria-label="Apartados">
-      <a href="#encuestas" style="--c:var(--rosa)"><i></i><b>Encuestas</b><span>Descubrimiento, ¿Cuánto repites? y ¿Qué te apetece hoy?</span><em>→</em></a>
+      <a href="#encuestas" style="--c:var(--rosa)"><i></i><b>Unloop-it</b><span>Descubrimiento, ¿Cuánto repites? y ¿Qué te apetece hoy?</span><em>→</em></a>
       <a href="#tocadiscos" style="--c:var(--nar)"><i></i><b>Tocadiscos</b><span>Pincha tus descubrimientos y mezcla como un DJ.</span><em>→</em></a>
       <a href="#novedades" style="--c:var(--rosa)"><i></i><b>Novedades</b><span>Lanzamientos y conciertos de tus artistas.</span><em>→</em></a>
       <a href="#nuevos" style="--c:var(--ama)"><i></i><b>Artistas</b><span>El artista del día, la semana y el catálogo entero.</span><em>→</em></a>
@@ -251,7 +249,8 @@
 
 <!-- ============ MI LISTA ============ -->
 <section id="v-mi-lista" class="view"><div class="page"><div class="wrap">
-  <h1>Mi lista</h1>
+  <h1>Descubre</h1>
+  <nav class="dtabs" aria-label="Descubre"><a href="#novedades" data-dt="novedades">Novedades</a><a href="#nuevos" data-dt="nuevos">Artistas</a><a href="#generos" data-dt="generos">Géneros</a><a href="#mi-lista" data-dt="mi-lista">Mi lista</a></nav>
   <p class="lead tip">Lo que guardas con ♥ se queda aquí, en este navegador.</p>
   <div class="saved" id="saved"></div>
   <div class="rowbtns"><button class="btn" id="copy">Copiar lista</button><a class="btn o" href="#empezar">Descubrir más</a></div>
@@ -336,7 +335,7 @@
 
 <!-- ============ ENCUESTAS ============ -->
 <section id="v-encuestas" class="view"><div class="page"><div class="wrap">
-  <h1>Encuestas</h1>
+  <h1>Unloop-it</h1>
   <p class="lead tip">Tres maneras de empezar. Ninguna tarda más de un minuto.</p>
   <div class="qhub" id="qhub">
     <a class="qh" href="#encuesta" style="--r:-1deg"><span class="pill" style="align-self:flex-start"><i class="dot" style="background:var(--rosa)"></i>5 preguntas</span><h3>Encuesta de descubrimiento</h3><p>Tus artistas, géneros, energía e idiomas. Te devuelve recomendaciones en tres niveles.</p><span class="go">→</span></a>
@@ -544,7 +543,8 @@
 
 <!-- ============ GÉNEROS ============ -->
 <section id="v-generos" class="view"><div class="page"><div class="wrap">
-  <h1>Géneros</h1>
+  <h1>Descubre</h1>
+  <nav class="dtabs" aria-label="Descubre"><a href="#novedades" data-dt="novedades">Novedades</a><a href="#nuevos" data-dt="nuevos">Artistas</a><a href="#generos" data-dt="generos">Géneros</a><a href="#mi-lista" data-dt="mi-lista">Mi lista</a></nav>
   <p class="lead tip">Así se reparten los 30 géneros de UNLOOP. Pulsa uno en el mapa o en la lista para ver sus artistas, los géneros que tiene al lado y los que quedan más lejos.</p>
   <div class="gmap"><svg id="gmap" viewBox="0 0 660 660" role="img" aria-label="Disco de géneros: el elegido en el centro y el resto según lo cerca o lejos que suenan"></svg>
     <div class="gmap-leg"><span><i class="lg-sel"></i>En el centro, el género elegido</span><span><i class="lg-mine"></i>Tus géneros</span><span><i class="lg-r" style="border-color:#FF7D00"></i>Cerca</span><span><i class="lg-r" style="border-color:#FF0EB8"></i>A medio camino</span><span><i class="lg-r" style="border-color:#5468FF"></i>Lejos</span><span>Pulsa un género para ponerlo en el centro. Arrastra el disco para girarlo.</span></div></div>
@@ -555,7 +555,8 @@
 <!-- ============ NUEVOS ARTISTAS ============ -->
 <section id="v-nuevos" class="view">
   <div class="page" style="padding-bottom:0;min-height:0"><div class="wrap">
-    <h1>Artistas</h1>
+    <h1>Descubre</h1>
+  <nav class="dtabs" aria-label="Descubre"><a href="#novedades" data-dt="novedades">Novedades</a><a href="#nuevos" data-dt="nuevos">Artistas</a><a href="#generos" data-dt="generos">Géneros</a><a href="#mi-lista" data-dt="mi-lista">Mi lista</a></nav>
     <p class="lead tip" id="ntext">Cada día, un artista distinto del catálogo. Y si quieres más, pide que te sorprenda.</p>
     <div class="stats4" id="arstats"></div>
     <div class="ar-feat" id="nday"></div>
@@ -608,7 +609,8 @@
 
 <section id="v-novedades" class="view">
   <div class="page" style="padding-bottom:0;min-height:0"><div class="wrap">
-    <h1>Novedades de tus artistas</h1>
+    <h1>Descubre</h1>
+  <nav class="dtabs" aria-label="Descubre"><a href="#novedades" data-dt="novedades">Novedades</a><a href="#nuevos" data-dt="nuevos">Artistas</a><a href="#generos" data-dt="generos">Géneros</a><a href="#mi-lista" data-dt="mi-lista">Mi lista</a></nav>
     <p class="lead tip" id="novlead">Lo último que han sacado y dónde mirar si tienen conciertos cerca.</p>
     <div class="nov-con" id="novcon" hidden></div>
     <div class="stats4" id="novstats"></div>
@@ -641,13 +643,13 @@
   <div class="wrap fwrap">
     <a href="#inicio" class="flogo" aria-label="UNLOOP, ir al inicio"><span class="mark fmark"><img id="flogoimg" alt=""><span>UNLOOP</span></span><span class="ftag">Break the<br>listening loop.</span></a>
     <nav class="fnav" aria-label="Pie de página">
-      <a href="#encuestas"><i style="background:var(--rosa)"></i>Encuestas</a><a href="#tocadiscos"><i style="background:var(--nar)"></i>Tocadiscos</a><a href="#novedades"><i style="background:var(--rosa)"></i>Novedades</a><a href="#nuevos"><i style="background:var(--ama)"></i>Artistas</a><a href="#generos"><i style="background:var(--lila)"></i>Géneros</a><a href="#mi-lista"><i style="background:var(--azul)"></i>Mi lista</a>
+      <a href="#encuestas"><i style="background:var(--rosa)"></i>Unloop-it</a><a href="#tocadiscos"><i style="background:var(--nar)"></i>Tocadiscos</a><a href="#novedades"><i style="background:var(--rosa)"></i>Novedades</a><a href="#nuevos"><i style="background:var(--ama)"></i>Artistas</a><a href="#generos"><i style="background:var(--lila)"></i>Géneros</a><a href="#mi-lista"><i style="background:var(--azul)"></i>Mi lista</a>
     </nav>
     <button class="ftop" id="ftop" aria-label="Volver arriba">↑</button>
   </div>
   <div class="wrap fbot2"><span>© 2026 UNLOOP · Catálogo de muestra de unos 140 artistas</span><span class="flinks"><a href="#about">Sobre UNLOOP</a><a href="#investigacion">Investigación</a><a href="#preguntas">Preguntas</a><a href="#admin">Registros (autora)</a></span></div>
 </footer>
 
-<script src="javascript/unloop.js?v=1216j"></script>
+<script src="javascript/unloop.js?v=1216l"></script>
 </body>
 </html>

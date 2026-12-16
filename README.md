@@ -8,12 +8,13 @@ Web de descubrimiento musical para salir del bucle de escuchar siempre lo mismo.
 
 - **Entrada**: las bolas de colores se quedan detrás mientras eliges cómo entrar: con Spotify, registrándote con email y contraseña, iniciando sesión (también desde otro dispositivo, porque la cuenta se comprueba en la hoja de Google) o como anónimo (no se guarda nada y las recomendaciones son menos exactas). Al entrar, las bolas desaparecen.
 - **Inicio**: al bajar, el título se aleja y la onda crece. «Cómo funciona» es una escena fija en la que un vinilo gira con el scroll (también se puede girar arrastrándolo) y de él salen tu bucle, los tres niveles y tus artistas.
-- **Encuestas**: encuesta de descubrimiento (5 pasos: artistas, géneros, energía, idioma y distancia), «¿Cuánto repites?» (índice de bucle) y «¿Qué te apetece hoy?» (playlist según tu mood).
+- **Unloop-it** (las encuestas): encuesta de descubrimiento (5 pasos: artistas, géneros, energía, idioma y distancia), «¿Cuánto repites?» (índice de bucle) y «¿Qué te apetece hoy?» (playlist según tu mood).
 - **Resultados**: tu bucle en el centro de un mapa y artistas en tres niveles: Familiar Territory, Crossover y Out of Comfort.
 - **Tocadiscos**: dos platos (A y B) y una mesa de mezclas, con una guía de tres pasos (elige, pon a sonar, mezcla). En el modo sencillo cada plato tiene su canción, brazo, barra de avance, «Poner» e «Inicio»; la mesa tiene crossfader, «Mezclar al otro plato» y Auto DJ; debajo de los platos están los efectos y los vinilos. «Más controles» añade ecualizador y filtro por plato, bucle, memorias, igualar y velocidad. Además: pads, caja de ritmos y grabación de la mezcla.
-- **Novedades**: tus artistas y los que decidas seguir. De cada lanzamiento sale su canción más reciente: se escucha ahí mismo, se abre en Spotify o Apple Music o se lleva al tocadiscos. También conciertos (Songkick, Bandsintown y Ticketmaster) y noticias y vídeos nuevos.
+- **Descubre**, con cuatro pestañas:
+  - **Novedades**: tus artistas y los que decidas seguir. De cada lanzamiento sale su canción más reciente: se escucha ahí mismo, se abre en Spotify o Apple Music o se lleva al tocadiscos. También conciertos (Songkick, Bandsintown y Ticketmaster) y noticias y vídeos nuevos.
 - **Fotos y portadas**: las fotos de artistas salen de Deezer o Wikipedia y, si no hay ninguna, de la portada de su canción más conocida; se muestran en duotono con los colores de UNLOOP. Cada canción lleva su portada (catálogo de Apple Music), en un solo color de la paleta en las listas del tocadiscos.
-- **Explorar**: artista del día, catálogo de unos 140 artistas, disco de géneros (el elegido en el centro y el resto en tres surcos según lo cerca o lejos que suena; se gira arrastrándolo) y Mi lista.
+  - **Artistas, Géneros y Mi lista**: artista del día, catálogo de unos 140 artistas, disco de géneros (el elegido en el centro y el resto en tres surcos según lo cerca o lejos que suena; se gira arrastrándolo) y Mi lista.
 - **Sobre UNLOOP**: la idea del proyecto, la investigación (con los cinco referentes) y preguntas frecuentes.
 
 ## Dispositivos
