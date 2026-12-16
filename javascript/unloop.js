@@ -239,8 +239,8 @@ function push(f){if(!ME||window.__guest)return;Object.assign(ME,f);keepLocal();d
   const tab=t=>{$$('.gtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.gt===t));$('#greg').hidden=t!=='reg';$('#glog').hidden=t!=='log';$('#gstat').textContent='';(t==='reg'?$('#r-nombre'):$('#l-email')).focus()};
   $$('.gtabs button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.gt)));
   $$('[data-gt-go]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.gtGo)));
-  const showWho=()=>{$('#gwho').hidden=false;$('#gforms').hidden=true;$('#gname').textContent=ME.nombre;$('#gsub').textContent='Hola de nuevo. Entra con tu cuenta o cambia de persona.';$('#gcont').focus()};
-  $('#gother').addEventListener('click',()=>{$('#gwho').hidden=true;$('#gforms').hidden=false;$('#gsub').textContent='Crea tu cuenta o inicia sesión con tu email.';tab('log')});
+  const showWho=()=>{$('#gwho').hidden=false;$('#gforms').hidden=true;$('#gname').textContent=ME.nombre;$('#gtit').textContent='¡Hola de nuevo!';$('#gsub').textContent='Entra con tu cuenta o cambia de persona.';$('#gcont').focus()};
+  $('#gother').addEventListener('click',()=>{$('#gwho').hidden=true;$('#gforms').hidden=false;$('#gtit').textContent='Break the listening loop.';$('#gsub').textContent='Entra con Spotify, con tu email o sin cuenta.'});
   const enter=(first)=>{ss.set('unloop.in',ME.id);gate.hidden=true;intro.classList.add('out');document.body.classList.remove('gated');setTimeout(()=>{intro.remove();gate.remove()},950);
     if(!first)push({ultimo_acceso:nowS(),accesos:(+ME.accesos||0)+1});
     if(ME.generos_fav&&!S.genres.length){S.genres=ME.gen_keys||[];save()}
@@ -322,12 +322,13 @@ async function renderNov(err){const list=novArtists(),tok=spTok();
   if(!NOVC||NOVC.key!==key){$('#novrel').innerHTML='<p class="mut nov-empty">Buscando las últimas canciones de tus artistas…</p>';const rel=[];
     await Promise.all(list.map(async n=>{try{const a=await jsonp('https://itunes.apple.com/search?entity=musicArtist&limit=3&country=es&term='+encodeURIComponent(n),7000);const ar=(a.results||[]).find(x=>norm(x.artistName)===norm(n))||(a.results||[])[0];if(!ar)return;
       const l=await jsonp('https://itunes.apple.com/lookup?entity=song&limit=25&sort=recent&country=es&id='+ar.artistId,7000);
-      const songs=(l.results||[]).filter(x=>x.wrapperType==='track'&&x.trackName).sort((x,y)=>(y.releaseDate||'').localeCompare(x.releaseDate||''));const byCol=new Map();
+      const own=x=>{const ca=norm(x.collectionArtistName||'');return (!ca||ca===norm(ar.artistName))&&norm(x.artistName||'').includes(norm(ar.artistName))&&!/various|varios|vari[oa]s artistas|compilation|recopilaci/i.test((x.collectionArtistName||'')+' '+(x.collectionName||''))};
+      const songs=(l.results||[]).filter(x=>x.wrapperType==='track'&&x.trackName&&own(x)).sort((x,y)=>(y.releaseDate||'').localeCompare(x.releaseDate||''));const byCol=new Map();
       songs.forEach(x=>{const c=x.collectionId||x.collectionName;if(!byCol.has(c))byCol.set(c,[]);byCol.get(c).push(x)});
       [...byCol.values()].slice(0,2).forEach(g=>{const cn=norm((g[0].collectionName||'').replace(/ - (Single|EP)$/i,''));const x=g.find(y=>norm(y.trackName)===cn)||g.sort((p,q)=>(p.trackNumber||1)-(q.trackNumber||1))[0];const single=/ - (Single|EP)$/i.test(x.collectionName||'')||(x.trackCount||0)<=3;
         rel.push({a:n,t:x.trackName,d:(x.releaseDate||'').slice(0,10),ty:single?'single':'album',al:(x.collectionName||'').replace(/ - (Single|EP)$/i,''),img:(x.artworkUrl100||'').replace('100x100bb','400x400bb'),apple:x.trackViewUrl||'',prev:x.previewUrl||'',sp:''})})}catch(e){}}));
     if(tok){await Promise.all(rel.slice(0,24).map(async r=>{try{const q=await fetch('https://api.spotify.com/v1/search?type=track&limit=1&q='+encodeURIComponent(`track:${r.t} artist:${r.a}`),{headers:{Authorization:'Bearer '+tok}});if(!q.ok)return;const d=await q.json();const tr=d.tracks&&d.tracks.items&&d.tracks.items[0];if(tr&&tr.external_urls)r.sp=tr.external_urls.spotify}catch(e){}}))}
-    const seen=new Set();NOVC=rel.filter(r=>{const k=norm(r.a+'|'+r.t);if(seen.has(k))return false;seen.add(k);return true}).sort((x,y)=>y.d.localeCompare(x.d)).slice(0,16);NOVC.key=key;
+    const seen=new Set();NOVC=rel.filter(r=>{const k=norm(r.a+'|'+r.t),ka=norm(r.a+'|al|'+r.al);if(seen.has(k)||seen.has(ka))return false;seen.add(k);seen.add(ka);return true}).sort((x,y)=>y.d.localeCompare(x.d)).slice(0,16);NOVC.key=key;
     if(!$('#v-novedades').classList.contains('on'))return}
   $('#nvn').textContent=NOVC.length;
   $('#novrl').textContent=NOVC.length?'La canción más reciente de cada lanzamiento. Escúchala aquí, ábrela en Spotify o llévala al tocadiscos.':'Abre cada artista en Spotify para ver su último lanzamiento.';

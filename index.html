@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/unloop.css?v=1216m">
+<link rel="stylesheet" href="css/unloop.css?v=1216n">
 <link rel="stylesheet" href="css/figma-alignment.css?v=1216i">
 </head>
 <body>
@@ -18,17 +18,16 @@
 <div id="intro" aria-hidden="true"></div>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtit" hidden>
   <div class="gcard">
-    <span class="glogo">UNLOOP</span>
+    <span class="glogo mark"><img src="assets/unloop-mark.png" alt=""><span>UNLOOP</span></span>
     <h1 id="gtit">Break the listening loop.</h1>
     <p class="gl" id="gsub">Entra para guardar tus encuestas y recibir recomendaciones a tu medida.</p>
     <div class="gwho" id="gwho" hidden><button class="gsub" id="gcont">Continuar como <span id="gname"></span></button><button class="glink" id="gother">No soy yo · usar otra cuenta</button></div>
     <div id="gforms">
-      <p class="gsec">Entra con Spotify <span>· recomendado</span></p>
       <div class="gapps">
-        <button type="button" class="gspot" id="gspot"><span></span>Spotify</button>
+        <button type="button" class="gpillb gspot" id="gspot"><span class="gi gi-sp" aria-hidden="true"></span>Continuar con Spotify</button>
+        <button type="button" class="gpillb" id="gmail" data-gt-go="log"><span class="gi gi-mail" aria-hidden="true"></span>Continuar con email</button>
       </div>
-      <p class="gor"><span>o con tu email</span></p>
-      <div class="gtabs" role="tablist"><button role="tab" data-gt="reg" aria-selected="false">Regístrate</button><button role="tab" data-gt="log" aria-selected="false">Inicia sesión</button></div>
+      <div class="gtabs" role="tablist" hidden><button role="tab" data-gt="reg" aria-selected="false">Regístrate</button><button role="tab" data-gt="log" aria-selected="false">Inicia sesión</button></div>
       <form class="gf" id="greg" novalidate hidden>
         <label>Nombre<input type="text" id="r-nombre" autocomplete="given-name" required maxlength="60"></label>
         <label>Email<input type="email" id="r-email" autocomplete="email" required maxlength="120"></label>
@@ -50,9 +49,10 @@
         <p class="gfine" style="margin:0;text-align:center">¿No tienes cuenta? <button type="button" class="glink" data-gt-go="reg" style="display:inline;padding:0">Regístrate</button></p>
       </form>
       <div class="ganon">
-        <div class="gwarn"><b>Entrar como anónimo</b><p>Puedes usar toda la web sin registrarte, pero <strong>tus respuestas no se guardan y las recomendaciones de las encuestas no serán tan exactas</strong>, porque no sabemos lo que escuchas.</p></div>
-        <button type="button" class="ganon-b" id="gguest">Entrar como anónimo</button>
+        <button type="button" class="gpillb" id="gguest"><span class="gi gi-anon" aria-hidden="true"></span>Continuar sin cuenta</button>
+        <p class="gwarn">Sin cuenta <b>no se guardan tus respuestas</b> y las recomendaciones son <b>menos exactas</b>.</p>
       </div>
+      <button type="button" class="glink gnew" data-gt-go="reg">¿No tienes cuenta?</button>
     </div>
     <div id="gsp" hidden>
       <div class="gsp-top"><span class="sdot2"></span><div><strong>Conecta tu Spotify</strong><span>UNLOOP leerá tus artistas más escuchados para crear tu cuenta.</span></div></div>
@@ -66,7 +66,7 @@
       <button class="glink" id="gspback" type="button">← Volver</button>
     </div>
     <p id="gstat" role="status" aria-live="polite"></p>
-    <p class="gfine" id="gfine">Tu cuenta guarda tus encuestas y lo que escuchas, para que las recomendaciones mejoren cada vez que vuelves.</p>
+    <p class="gfine" id="gfine" hidden></p>
   </div>
 </div>
 
@@ -634,6 +634,6 @@
   <div class="wrap fbot2"><span>© 2026 UNLOOP · Catálogo de muestra de unos 140 artistas</span><span class="flinks"><a href="#about">Sobre UNLOOP</a><a href="#investigacion">Investigación</a><a href="#preguntas">Preguntas</a><a href="#admin">Registros (autora)</a></span></div>
 </footer>
 
-<script src="javascript/unloop.js?v=1216m"></script>
+<script src="javascript/unloop.js?v=1216n"></script>
 </body>
 </html>
