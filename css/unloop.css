@@ -1103,20 +1103,11 @@ h1,h2,h3{overflow-wrap:break-word}
 .djs-pads{position:absolute;left:12%;right:12%;top:68%;display:grid;grid-template-columns:repeat(4,1fr);gap:2.4cqmin}
 .djs-pads i{aspect-ratio:1.5;border-radius:2cqmin;background:color-mix(in srgb,var(--c) 25%,#000);transition:background .12s,box-shadow .12s}
 .djs-pads i.lit{background:var(--c);box-shadow:0 0 24px var(--c)}
-/* Descubre: los artistas pasan de lado mientras bajas */
-.dsc-strip{overflow:hidden;margin:0 0 40px}
-.dsc-row{display:flex;gap:24px;width:max-content;padding:0 max(24px,calc((100vw - 1280px)/2));will-change:transform}
-.dsc-t{display:grid;gap:12px;width:clamp(150px,15vw,200px);color:#fff;text-decoration:none}
-.dsc-t span{aspect-ratio:1;border-radius:24px;background:var(--g1)}
-.dsc-t b{font-family:var(--h);font-weight:400;font-size:17px}
-.dsc-t:nth-child(even){margin-top:48px}
-.scn #dscsteps>div{opacity:.3;transition:opacity .5s ease-in-out}
-.scn #dscsteps>div.qon{opacity:1}
 @media(max-width:860px){
   #pinfan{height:auto}#pinfan .pin-in{position:static;height:auto;padding:80px 0;overflow:visible}
   .djs-grid{grid-template-columns:1fr;gap:16px;align-content:center}.djs-stage{width:min(100%,44svh);order:-1}
   .djs-txt h2{margin:0 0 8px}.djs-steps h3{margin:4px 0 8px}.djs-txt .rowbtns{margin-top:16px!important}
-  .dsc-t:nth-child(even){margin-top:24px}}
+}
 @media (prefers-reduced-motion:reduce){.pin{height:auto}.pin-in{position:static;height:auto;padding:80px 0}}
 #fanhub{position:relative}
 .djs-stage{overflow:hidden;border-radius:32px}
