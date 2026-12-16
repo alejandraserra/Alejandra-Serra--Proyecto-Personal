@@ -276,3 +276,7 @@ Aprendido: [El mapa ahora es un disco: el género elegido es la etiqueta del cen
 ## [16/12] · [Portada sin círculos y repaso general]
 Criterio: [Quitar los círculos de color de la portada, que el título no quede bajo el menú y repasar qué funciona y qué no. ✅]
 Aprendido: [Se quitan los círculos de la portada (HTML y estilos de css/figma-alignment.css) sin tocar el resto. El título se metía bajo el menú porque la portada tenía una altura fija y el contenido iba centrado; ahora el contenido se apoya abajo y deja sitio a la onda, así los botones no la pisan. Se comprobó en seis tamaños, de 320 a 1920 px. Repaso: sin errores ni enlaces rotos; encuestas, tocadiscos, novedades, entrada con contraseña y los doce tamaños de pantalla funcionan en las pruebas. Lo que queda pendiente está en «Estado» de CONTEXT.md.]
+
+## [16/12] · [Spotify: dirección de vuelta corregida]
+Criterio: [Que el botón de Spotify lleve a la página de permisos de Spotify desde cualquier parte de la web. ✅]
+Aprendido: [El error «redirect_uri: Not matching configuration» no venía de la web: en Spotify for Developers la app «Unloop» solo tenía como Redirect URI la dirección de la web antigua (Web-Tona-Unloop). Se cambiaron la Redirect URI y la Website por https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/ y se quitó la antigua. Comprobado: Spotify ya enseña la pantalla «Permitir que Spotify se conecte a Unloop» con la cuenta aleserra. La cuenta de la autora ya está en User Management (1 de 5).]

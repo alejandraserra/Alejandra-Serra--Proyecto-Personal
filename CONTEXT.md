@@ -75,7 +75,7 @@ La web invita a usar lo conocido como punto de partida para explorar música nue
 ## Estado
 Hecho (16/12/2026): análisis de mi historial y referentes; definición de UNLOOP; web publicada en GitHub Pages con entrada (Spotify, email con contraseña o anónimo), tres encuestas con resultados en tres niveles, tocadiscos de dos platos, Novedades, Explorar (artistas, disco de géneros, Mi lista), Sobre UNLOOP e Investigación; registros en la hoja de Google con inicio de sesión desde cualquier dispositivo; fotos de artistas y portadas en toda la web.
 
-Siguiente: probar Spotify con cuentas añadidas en User Management de Spotify for Developers; probar el tocadiscos con sonido real en Safari, iPhone e iPad; revisar que cada foto de artista sea la persona correcta; decidir si la escena del vinilo de Inicio se queda o se vuelve a «Cómo funciona» y «Tres niveles» como antes; decidir si conciertos y noticias se quedan como enlaces de búsqueda.
+Siguiente: hacer un inicio de sesión completo con Spotify desde la web (la app ya tiene bien la Redirect URI y la cuenta de la autora está en User Management); probar el tocadiscos con sonido real en Safari, iPhone e iPad; revisar que cada foto de artista sea la persona correcta; decidir si la escena del vinilo de Inicio se queda o se vuelve a «Cómo funciona» y «Tres niveles» como antes; decidir si conciertos y noticias se quedan como enlaces de búsqueda.
 
 La encuesta principal avanza con Enter. Las encuestas express muestran resultados del catálogo Spotify en reproductores integrados. El Client ID está configurado; para iniciar OAuth, la URL de retorno debe estar autorizada en Spotify for Developers. La función Mix pertenece a Spotify; UNLOOP deja lista la secuencia y crea la playlist.
 
