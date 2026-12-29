@@ -228,26 +228,18 @@
 </div></div></section>
 
 <!-- ============ MI LISTA ============ -->
-<section id="v-mi-lista" class="view"><div class="page"><div class="wrap">
+<section id="v-mi-lista" class="view"><div class="page ds-page"><div class="wrap">
   <h1>Descubre</h1>
   <nav class="dtabs" aria-label="Descubre"><a href="#novedades" data-dt="novedades">Novedades</a><a href="#nuevos" data-dt="nuevos">Artistas</a><a href="#generos" data-dt="generos">Géneros</a><a href="#mi-lista" data-dt="mi-lista">Mi lista</a></nav>
-  <p class="lead tip">Lo que guardas con ♥ se queda aquí, en este navegador.</p>
-  <div class="saved" id="saved"></div>
-  <div class="rowbtns"><button class="btn" id="copy">Copiar lista</button><a class="btn o" href="#empezar">Descubrir más</a></div>
-  <p class="note" id="copystat" aria-live="polite"></p>
-</div></div>
-<div class="band"><div class="wrap">
-  <div class="ab-head"><h2 data-tip title="Tu lista es el puente entre descubrir y escuchar de verdad.">Cómo usar tu lista</h2></div>
-  <div class="tips3">
-    <div><i style="background:var(--rosa)"></i><h3>Guarda</h3><p>Pulsa ♥ en cualquier artista de tus resultados, de Géneros o de Artistas.</p></div>
-    <div><i style="background:var(--nar)"></i><h3>Escucha</h3><p>Abre cada canción en Spotify, Apple Music, Amazon o YouTube desde su tarjeta.</p></div>
-    <div><i style="background:var(--azul)"></i><h3>Pínchala</h3><p>En el tocadiscos, elige «Mi lista» y mezcla tus descubrimientos.</p></div>
+  <div id="mlbox" hidden>
+    <div class="cx" id="mlcx"></div>
+    <div class="rowbtns ds-c"><a class="btn" href="#tocadiscos" id="mltd">Pinchar mi lista en el tocadiscos</a><button class="btn o" id="copy">Copiar lista</button></div>
+    <p class="note ds-c" id="copystat" aria-live="polite"></p>
   </div>
-  <div class="rowbtns" style="margin-top:24px"><a class="btn" href="#tocadiscos" id="mltd">Pinchar mi lista en el tocadiscos</a></div>
 </div></div>
-<div class="band"><div class="wrap">
-  <div class="ab-head"><h2 data-tip title="Una selección distinta cada vez que entras. Guarda los que te llamen.">Para empezar, prueba con estos</h2></div>
-  <div class="row" id="msug"></div>
+<div class="band"><div class="wrap sw-g">
+  <div><h2 id="swt">¿Te la quedas?</h2><p class="lead">Desliza la carta a la derecha para guardarla en tu lista o a la izquierda para pasar. También puedes usar los botones.</p><p class="sw-n" id="swn" aria-live="polite"></p></div>
+  <div class="sw" id="sw"><div class="sw-st" id="swst"></div><div class="sw-b"><button type="button" data-sw="-1" aria-label="Pasar">×</button><button type="button" data-sw="0" aria-label="Escuchar">▶</button><button type="button" data-sw="1" aria-label="Guardar en mi lista">♥</button></div></div>
 </div></div></section>
 
 <!-- ============ INVESTIGACIÓN ============ -->
@@ -508,44 +500,34 @@
 </section>
 
 <!-- ============ GÉNEROS ============ -->
-<section id="v-generos" class="view"><div class="page"><div class="wrap">
+<section id="v-generos" class="view"><div class="page ds-page"><div class="wrap">
   <h1>Descubre</h1>
   <nav class="dtabs" aria-label="Descubre"><a href="#novedades" data-dt="novedades">Novedades</a><a href="#nuevos" data-dt="nuevos">Artistas</a><a href="#generos" data-dt="generos">Géneros</a><a href="#mi-lista" data-dt="mi-lista">Mi lista</a></nav>
-  <p class="lead tip">Así se reparten los 30 géneros de UNLOOP. Pulsa uno en el mapa o en la lista para ver sus artistas, los géneros que tiene al lado y los que quedan más lejos.</p>
-  <div class="gmap"><svg id="gmap" viewBox="0 0 660 660" role="img" aria-label="Disco de géneros: el elegido en el centro y el resto según lo cerca o lejos que suenan"></svg>
-    <div class="gmap-leg"><span><i class="lg-sel"></i>En el centro, el género elegido</span><span><i class="lg-mine"></i>Tus géneros</span><span><i class="lg-r" style="border-color:#FF7D00"></i>Cerca</span><span><i class="lg-r" style="border-color:#FF0EB8"></i>A medio camino</span><span><i class="lg-r" style="border-color:#5468FF"></i>Lejos</span><span>Pulsa un género para ponerlo en el centro. Arrastra el disco para girarlo.</span></div></div>
-  <div class="gpills" id="gpills"></div>
-  <div class="gsel" id="gsel"></div>
+  <div class="gx">
+    <div class="gmap"><svg id="gmap" viewBox="0 0 660 660" role="img" aria-label="Disco de géneros: el elegido en el centro y el resto según lo cerca o lejos que suenan"></svg>
+      <p class="gmap-leg">Pulsa un género para ponerlo en el centro. Arrastra el disco para girarlo.</p></div>
+    <div class="gsel" id="gsel"><h2 id="gsn"></h2><p class="mut" id="gsc"></p><div class="cx cx-s" id="gcx"></div><div class="near" id="gsnear"></div></div>
+  </div>
 </div></div></section>
 
 <!-- ============ NUEVOS ARTISTAS ============ -->
 <section id="v-nuevos" class="view">
-  <div class="page" style="padding-bottom:0;min-height:0"><div class="wrap">
+  <div class="page ds-page"><div class="wrap">
     <h1>Descubre</h1>
-  <nav class="dtabs" aria-label="Descubre"><a href="#novedades" data-dt="novedades">Novedades</a><a href="#nuevos" data-dt="nuevos">Artistas</a><a href="#generos" data-dt="generos">Géneros</a><a href="#mi-lista" data-dt="mi-lista">Mi lista</a></nav>
-    <p class="lead tip" id="ntext">Cada día, un artista distinto del catálogo. Y si quieres más, pide que te sorprenda.</p>
-    <div class="stats4" id="arstats"></div>
-    <div class="ar-feat" id="nday"></div>
+    <nav class="dtabs" aria-label="Descubre"><a href="#novedades" data-dt="novedades">Novedades</a><a href="#nuevos" data-dt="nuevos">Artistas</a><a href="#generos" data-dt="generos">Géneros</a><a href="#mi-lista" data-dt="mi-lista">Mi lista</a></nav>
+    <div class="wk" id="wk"></div>
   </div></div>
+  <div class="band am-band"><div class="wrap am-h">
+    <h2>Todos los artistas</h2>
+    <div class="am-f"><input type="search" id="arq" placeholder="Buscar artista o canción" aria-label="Buscar artista o canción"><select id="arg" aria-label="Género"></select>
+      <div class="chips" id="arlvf" role="group" aria-label="Nivel"></div></div><p class="mut am-t" id="amt" aria-live="polite">Arrastra para moverte. Los que están cerca suenan parecido.</p></div>
+    <div class="am" id="am" tabindex="0" role="application" aria-label="Mapa de artistas. Muévete con las flechas del teclado."><div class="am-w" id="amw"></div>
+      <div class="am-i" id="ami" aria-live="polite"></div></div>
+  </div>
   <div class="band"><div class="wrap">
-    <div class="ab-head"><h2 data-tip title="Un artista distinto cada día. Vuelve mañana y descubre el siguiente.">Esta semana en UNLOOP</h2></div>
-    <div class="ar-week" id="arweek"></div>
-  </div></div>
-  <div class="band"><div class="wrap">
-    <div class="ab-head"><h2 data-tip title="Tres artistas al azar, lo más lejos posible de lo que sueles escuchar. Pulsa las veces que quieras.">Sorpréndeme</h2></div>
-    <button class="btn pri" id="surp">Sorpréndeme</button>
-    <div class="row" id="nsurp"></div>
-  </div></div>
-  <div class="band"><div class="wrap">
-    <div class="ab-head"><h2 data-tipfrom="arlvt">Desde tu bucle</h2><p class="lead tip" id="arlvt">Artistas del catálogo ordenados por lo lejos que están de lo que escuchas.</p></div>
-    <div class="ar-lv" id="arlv"></div>
-  </div></div>
-  <div class="band"><div class="wrap">
-    <div class="ab-head"><h2 data-tip title="Busca por nombre o filtra por género e idioma. Guarda con ♥ los que quieras escuchar.">Todo el catálogo</h2></div>
-    <div class="ar-filters"><input type="search" id="arq" placeholder="Buscar artista o canción" aria-label="Buscar artista o canción"><select id="arg" aria-label="Género"></select><select id="arl" aria-label="Idioma"></select></div>
-    <p class="mut" id="arc" style="margin:0 0 14px"></p>
-    <div class="ar-all" id="arall"></div>
-    <button class="btn o" id="armore" style="margin-top:16px" hidden>Ver más</button>
+    <div class="sl-h"><h2>Sorpréndeme</h2><p class="lead">Un artista de cada nivel, al azar.</p></div>
+    <div class="sl" id="sl"></div>
+    <div class="ds-c"><button class="btn sl-go" id="surp" type="button">Girar</button></div>
   </div></div>
 </section>
 
@@ -574,25 +556,17 @@
 </main>
 
 <section id="v-novedades" class="view">
-  <div class="page" style="padding-bottom:0;min-height:0"><div class="wrap">
+  <div class="page ds-page"><div class="wrap">
     <h1>Descubre</h1>
-  <nav class="dtabs" aria-label="Descubre"><a href="#novedades" data-dt="novedades">Novedades</a><a href="#nuevos" data-dt="nuevos">Artistas</a><a href="#generos" data-dt="generos">Géneros</a><a href="#mi-lista" data-dt="mi-lista">Mi lista</a></nav>
-    <p class="lead tip" id="novlead">Lo último que han sacado y dónde mirar si tienen conciertos cerca.</p>
-    <div class="stats4" id="novstats"></div>
-    <form class="nov-add" id="novadd" autocomplete="off"><label for="novin">Sigue a un artista</label><div><input id="novin" type="text" placeholder="Escribe un artista, por ejemplo Rosalía"><button class="btn" type="submit">Seguir</button></div></form>
-    <div class="nov-chips" id="novchips"></div>
+    <nav class="dtabs" aria-label="Descubre"><a href="#novedades" data-dt="novedades">Novedades</a><a href="#nuevos" data-dt="nuevos">Artistas</a><a href="#generos" data-dt="generos">Géneros</a><a href="#mi-lista" data-dt="mi-lista">Mi lista</a></nav>
+    <div class="cx" id="novcx"></div>
   </div></div>
   <div class="band"><div class="wrap">
-    <div class="ab-head"><h2 data-tipfrom="novrl">Últimos lanzamientos</h2><p class="lead tip" id="novrl">Álbumes y singles más recientes de los artistas que escuchas.</p></div>
-    <div class="nov-rel" id="novrel"></div>
-  </div></div>
-  <div class="band"><div class="wrap">
-    <div class="ab-head"><h2 data-tip title="Mira si tus artistas tocan cerca. Te llevamos directo a su página en Songkick, Bandsintown y Ticketmaster, donde están las fechas actualizadas.">Próximos conciertos</h2></div>
-    <div class="nov-gig" id="novgig"></div>
-  </div></div>
-  <div class="band"><div class="wrap">
-    <div class="ab-head"><h2 data-tip title="Lo último que se ha publicado de tus artistas: noticias, entrevistas y vídeos nuevos.">Noticias y vídeos</h2></div>
-    <div class="nov-gig" id="novnews"></div>
+    <div class="fo-h"><h2>Tus artistas</h2>
+      <form class="nov-add" id="novadd" autocomplete="off"><label class="sr" for="novin">Sigue a un artista</label><div><input id="novin" type="text" placeholder="Sigue a un artista, por ejemplo Rosalía"><button class="btn" type="submit">Seguir</button></div></form></div>
+    <p class="mut" id="novlead"></p>
+    <div class="fo-r" id="novart" role="group" aria-label="Artistas que sigues"></div>
+    <div class="fo-p" id="novpan" aria-live="polite"></div>
   </div></div>
 </section>
 <section id="v-admin" class="view"><div class="page"><div class="wrap">

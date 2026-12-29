@@ -43,7 +43,7 @@ Diversidad musical, curiosidad y no juzgar los gustos.
 - Unloop-it reúne las tres encuestas: descubrimiento, «¿Cuánto repites?» y «¿Qué te apetece hoy?».
 - Los resultados se colocan sobre la onda: cuanto más a la derecha, más lejos de lo que escuchas.
 - El tocadiscos tiene dos platos y una mesa de mezclas. Suenan fragmentos de 30 segundos de Apple Music.
-- Descubre tiene cuatro pestañas: Novedades, Artistas, Géneros y Mi lista. El mapa de géneros es un disco.
+- Descubre tiene cuatro pestañas: Novedades, Artistas, Géneros y Mi lista. Cada una gira alrededor de una pieza que se toca: la caja de discos, el mapa de artistas, el disco de géneros y las cartas.
 - Sobre UNLOOP cuenta el proyecto con cuatro escenas interactivas: la pregunta, los datos, los tres niveles y el cierre.
 - Las explicaciones de uso salen al pasar el ratón por los títulos con una «i».
 

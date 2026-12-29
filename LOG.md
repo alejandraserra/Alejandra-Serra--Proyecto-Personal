@@ -337,3 +337,7 @@ Aprendido: [La web decía que «la mayor parte» de mi escucha se concentra en p
 ## [29/12] · [Sobre UNLOOP interactivo]
 Criterio: [Que Sobre UNLOOP tenga la misma interacción que el inicio y deje de ser una página de tarjetas quietas. ✅]
 Aprendido: [Se cambian las tarjetas de colores por cuatro escenas. Cada punto de la segunda escena es un artista de mi historial, así que el 12 % se ve en vez de leerse. En la tercera, la bola usa las mismas distancias entre géneros que los resultados de la encuesta. Los textos se acortan y los datos son los mismos. Con «reducir movimiento» las escenas se ven quietas y con todo el texto. Al borrar los estilos antiguos hay que mirar antes si los usan otras páginas: dos de ellos sí se usaban.]
+
+## [29/12] · [Descubre interactivo]
+Criterio: [Que las cuatro pestañas de Descubre tengan el mismo nivel de interacción que el inicio, en vez de fichas y listas. ✅]
+Aprendido: [Había tres listas de artistas repetidas (niveles, catálogo y semana) y dos iguales de conciertos y noticias. Se juntan: el catálogo entero es un mapa que se arrastra, donde los que suenan parecido están cerca, y los conciertos y noticias salen al elegir un artista. La caja de discos es una sola pieza que se usa en Novedades, Géneros y Mi lista. Hay un único reproductor para todo Descubre, así que nunca suenan dos canciones a la vez. Se borran los estilos de las fichas antiguas y se comprueba que las demás páginas no cambian.]
