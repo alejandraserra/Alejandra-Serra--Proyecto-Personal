@@ -1068,6 +1068,8 @@ h1,h2,h3{overflow-wrap:break-word}
 
 /* ---------- Inicio: escenas que se mueven con el scroll (como el disco de «Cómo funciona») ---------- */
 .pin{position:relative;height:240svh;border-top:1px solid var(--line)}
+/* Las tarjetas y los discos entran desde los lados: se recortan aquí para que la página no sea más ancha que el móvil */
+.pin{overflow-x:clip}
 .pin-in{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
 .pin-in>.wrap{width:100%}
 #pinfan{height:200svh}

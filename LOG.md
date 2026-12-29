@@ -329,3 +329,7 @@ Aprendido: [En el inicio las dos cosas estaban en un mismo bloque, «Descubre»:
 ## [16/12] · [Sin cinta de palabras y tocadiscos con aire]
 Criterio: [Quitar la cinta de palabras que pasaba de lado al final de Sobre UNLOOP y dejar solo «¿Sales del bucle?». En el tocadiscos, que la caja «Graba tu mezcla» no choque con los tres pasos de debajo. ✅]
 Aprendido: [La cinta sale con su código y su estilo. Entre la caja de grabar y los pasos ahora hay 24 px, como entre el resto de cajas.]
+
+## [29/12] · [Inicio en el móvil ya no se corta]
+Criterio: [Que en el móvil la página de inicio mida lo mismo que la pantalla y no se corte por los lados. ✅]
+Aprendido: [Las tarjetas de Unloop-it y los discos del Tocadiscos esperan fuera de la pantalla antes de entrar, y eso hacía la página más ancha (524 px en una pantalla de 390). Ahora cada escena recorta lo que sobresale. La animación sigue igual.]
