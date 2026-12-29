@@ -956,6 +956,7 @@ h1,h2,h3{overflow-wrap:break-word}
 .cx-v i::after{content:"";position:absolute;inset:44%;border-radius:50%;background:#000}
 .cx-i{text-align:center;min-height:210px;display:flex;flex-direction:column;align-items:center}
 .cx-i h2{font-size:clamp(30px,5vw,64px);margin:14px 0 6px;max-width:18ch;overflow-wrap:anywhere}
+.cx-i h2.lg{font-size:clamp(24px,3vw,36px);max-width:26ch}
 .cx-i p{margin:0 0 18px}
 .cx-i .ds-a{justify-content:center}
 .cx-del{background:none;border:0;color:var(--mut);text-decoration:underline;padding:12px;font-size:15px}

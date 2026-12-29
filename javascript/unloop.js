@@ -251,7 +251,7 @@ $('#logout').addEventListener('click',()=>{try{sessionStorage.removeItem('unloop
 let NOVC=null;
 const NOVX='unloop.nov.extra';
 function novArtists(){const seen=new Set(),out=[];const add=n=>{const k=norm(n);if(n&&!seen.has(k)){seen.add(k);out.push(n)}};(store.get(NOVX,[])||[]).forEach(add);S.seeds.forEach(add);saved.forEach(o=>add(o.n));
-  if(!out.length){profile().slice(0,3).forEach(g=>ART.filter(a=>a.g.includes(g)).slice(0,3).forEach(a=>add(a.n)))}return out.slice(0,12)}
+  if(!out.length){if(S.genres.length)profile().slice(0,3).forEach(g=>ART.filter(a=>a.g.includes(g)).slice(0,3).forEach(a=>add(a.n)));else['Rosalía','Dua Lipa','Bad Bunny','Aitana','Taylor Swift','Quevedo','Harry Styles','Billie Eilish'].forEach(add)}return out.slice(0,12)}
 const fdate=d=>{if(!d)return '';const p=d.split('-');if(p.length===1)return p[0];const dt=new Date(d+(p.length===2?'-01':''));if(isNaN(dt))return d;return dt.toLocaleDateString('es-ES',p.length===2?{month:'long',year:'numeric'}:{day:'numeric',month:'long',year:'numeric'})};
 $('#novadd').addEventListener('submit',e=>{e.preventDefault();const n=$('#novin').value.trim();if(!n)return;const ex=store.get(NOVX,[])||[];if(!ex.some(x=>norm(x)===norm(n))){ex.unshift(n);store.set(NOVX,ex.slice(0,12))}$('#novin').value='';NOVC=null;renderNov()});
 async function renderNov(){const list=novArtists();
@@ -1042,7 +1042,7 @@ function crate(sel){const el=$(sel);let L=[],pos=0,to=0,cur=-1,drag=null,out=0,s
   el.innerHTML='<div class="cx-st" tabindex="0" role="group" aria-label="Caja de discos. Pasa los discos con las flechas."></div><div class="cx-i"></div>';const st=el.querySelector('.cx-st'),inf=el.querySelector('.cx-i');
   const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),step=()=>st.clientHeight*(innerWidth<700?.5:.62);
   function info(i){cur=i;const t=L[i];if(!t){inf.innerHTML='';return}el.style.setProperty('--c',t.col);
-    inf.innerHTML=`<span class="pill"><i class="dot" style="background:${t.col}"></i>${esc(t.tag)}</span><h2>${esc(t.top)}</h2><p class="mut">${esc(t.sub)}</p>${actsHTML(t)}${t.del?`<button type="button" class="cx-del" ${dA(t)}>Quitar de mi lista</button>`:''}`;
+    inf.innerHTML=`<span class="pill"><i class="dot" style="background:${t.col}"></i>${esc(t.tag)}</span><h2${t.top.length>20?' class="lg"':''}>${esc(t.top)}</h2><p class="mut">${esc(t.sub)}</p>${actsHTML(t)}${t.del?`<button type="button" class="cx-del" ${dA(t)}>Quitar de mi lista</button>`:''}`;
     clearTimeout(pf);pf=setTimeout(()=>{if(!PREV.has(tk(t))&&el.offsetParent!==null)lookup(t)},350)}
   const lp=()=>L.length>4,md=i=>((i%L.length)+L.length)%L.length,go=i=>{to=lp()?i:cl(i,0,L.length-1)},near=i=>{if(!lp())return i;let d=md(i-Math.round(to));if(d>L.length/2)d-=L.length;return Math.round(to)+d};
   st.addEventListener('pointerdown',e=>{if(!L.length)return;const c=e.target.closest('.cx-d');drag={x:e.clientX,p:pos,m:0,i:c?+c.dataset.i:-1,v:0,lx:e.clientX,lt:e.timeStamp};st.setPointerCapture(e.pointerId)});
