@@ -10,18 +10,14 @@ El registro de lo que has probado con la IA y de qué ha pasado.
 # LOG · [UNLOOP]
 
 ## Secciones de la web
-- Scroll 01 · Inicio `#portada` · pregunta central, marca y llamada a explorar.
-- Scroll 02 · Encuesta `#encuesta` · preferencias y propuestas de descubrimiento.
-- Scroll 03 · Descubre `#descubre` · resumen de las tres distancias con acceso a `descubre.html`.
-- Scroll 04 · Estudio `#estudio` · resumen de la mezcla; el espacio interactivo está en `estudio.html`.
-- Scroll 05 · Cómo funciona `#metodo` · tres pasos y acceso a `metodo.html`.
-- Scroll 06 · Nosotros `#nosotros` · introducción breve a `nosotros.html`.
-- Scroll 07 · Mi espacio `#account-panel` · loops, novedades y conciertos tras conectar Spotify.
-- Página Descubre · detalle de rutas, géneros con artistas y mapa interactivo.
-- Página Estudio · reordenación de playlists y paso a Mix en Spotify.
-- Página Novedades · lanzamientos y búsqueda de conciertos.
-- Páginas Cómo funciona y Sobre el proyecto · explicaciones ampliadas.
-- Pie · onda UNLOOP y vuelta al inicio.
+- Entrada · bolas de colores y acceso con email o sin cuenta.
+- Inicio `#inicio` · portada, Qué es UNLOOP, Unloop-it, Tocadiscos y Cómo funciona.
+- Unloop-it `#encuestas` · las tres encuestas y tus resultados.
+- Resultados `#resultados` · los artistas sobre la onda y en tres niveles.
+- Tocadiscos `#tocadiscos` · dos platos, mesa de mezclas, efectos, pads y grabación.
+- Descubre `#novedades`, `#nuevos`, `#generos` y `#mi-lista` · Novedades, Artistas, Géneros y Mi lista.
+- Sobre UNLOOP `#about`, `#investigacion` y `#preguntas` · el proyecto, la investigación y las preguntas frecuentes.
+- Sube tu historial `#importar` · lectura del historial descargado.
 
 ## [18/11] · [Primera propuesta web]
 Criterio: [crear una primera versión navegable de UNLOOP con identidad visual, fotografía, frase principal, navegación y encuesta usable. ✅]
@@ -279,7 +275,7 @@ Aprendido: [Se quitan los círculos de la portada (HTML y estilos de css/figma-a
 
 ## [16/12] · [Spotify: dirección de vuelta corregida]
 Criterio: [Que el botón de Spotify lleve a la página de permisos de Spotify desde cualquier parte de la web. ✅]
-Aprendido: [El error «redirect_uri: Not matching configuration» no venía de la web: en Spotify for Developers la app «Unloop» solo tenía como Redirect URI la dirección de la web antigua (Web-Tona-Unloop). Se cambiaron la Redirect URI y la Website por https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/ y se quitó la antigua. Comprobado: Spotify ya enseña la pantalla «Permitir que Spotify se conecte a Unloop» con la cuenta aleserra. La cuenta de la autora ya está en User Management (1 de 5).]
+Aprendido: [El error «redirect_uri: Not matching configuration» no venía de la web: en Spotify for Developers la app «Unloop» solo tenía como Redirect URI la dirección de la web antigua. Se cambiaron la Redirect URI y la Website por https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/ y se quitó la antigua. Comprobado: Spotify ya enseña la pantalla «Permitir que Spotify se conecte a Unloop» con la cuenta aleserra. La cuenta de la autora ya está en User Management (1 de 5).]
 
 ## [16/12] · [Un solo título por página]
 Criterio: [Quitar información repetida: cada apartado tenía una etiqueta pequeña con su nombre y debajo el título, que decía casi lo mismo. ✅]
@@ -333,3 +329,7 @@ Aprendido: [La cinta sale con su código y su estilo. Entre la caja de grabar y 
 ## [29/12] · [Inicio en el móvil ya no se corta]
 Criterio: [Que en el móvil la página de inicio mida lo mismo que la pantalla y no se corte por los lados. ✅]
 Aprendido: [Las tarjetas de Unloop-it y los discos del Tocadiscos esperan fuera de la pantalla antes de entrar, y eso hacía la página más ancha (524 px en una pantalla de 390). Ahora cada escena recorta lo que sobresale. La animación sigue igual.]
+
+## [29/12] · [Limpieza del repositorio y datos corregidos]
+Criterio: [Que la web diga lo mismo que la memoria, que CONTEXT.md cuente lo que hay ahora y que en el repositorio quede solo lo que se usa. ✅]
+Aprendido: [La web decía que «la mayor parte» de mi escucha se concentra en pocos artistas, y no es verdad: Bad Bunny, Quevedo y Mora suman el 12 %. Se quita del código el inicio de sesión con Spotify, que estaba apagado, la conexión simulada, el icono de Spotify y los estilos que ya no usaba ninguna página. Se corrigen cuatro preguntas frecuentes que contaban cosas antiguas, entre ellas la de los datos: si tienes cuenta y subes tu historial, se guardan tus 15 artistas más escuchados. Para comprobar que nada cambiaba de aspecto, se compararon todas las páginas antes y después, en ordenador y en móvil.]

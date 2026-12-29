@@ -176,36 +176,11 @@ Object.assign(S,store.get('unloop.answers',{}));S.seen=new Set();
 const save=()=>store.set('unloop.answers',{seeds:S.seeds,genres:S.genres,energy:S.energy,langs:S.langs,adv:S.adv,fileTop:S.fileTop});
 let saved=store.get('unloop.saved',[]);
 
-/* ---------- Spotify de verdad (solo cuando la web está publicada fuera de Claude, p. ej. GitHub Pages) ---------- */
-const SPOTIFY_CLIENT_ID='f01880ef34e24d0b986dd422de44d657';
 /* Excel compartido: dirección de la app web de Google Apps Script (ver google-sheets/README.md). Vacío = solo se guarda en este navegador. */
 const SHEET_URL='https://script.google.com/macros/s/AKfycbxsc_37NDgEqKGDcWOwIb7R2OBt4YHC7UUwbrsBy3sSrK7fN_iFwYJVt1O_7JrJZCNASA/exec';
-const SP_REAL=false; /* 16/12: iniciar sesión con Spotify se quita (en modo de prueba solo deja 5 cuentas); las canciones y artistas siguen abriéndose en Spotify */
-const SPICON='assets/spotify-icon.png';
-const SP_CANON='https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/';
-if(location.hostname==='alejandraserra.github.io'&&location.pathname.toLowerCase().startsWith('/alejandra-serra--proyecto-personal')&&location.pathname!=='/Alejandra-Serra--Proyecto-Personal/'){location.replace(SP_CANON+location.search+location.hash)}
-const SP_REDIRECT=location.hostname==='alejandraserra.github.io'?SP_CANON:location.origin+location.pathname;
-const spQ=new URLSearchParams(location.search);const SP_RET=SP_REAL&&(spQ.has('code')||spQ.has('error'))&&spQ.get('state')===(()=>{try{return localStorage.getItem('unloop.sp.state')}catch(e){return null}})();
-const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-async function spLogin(after){const r=crypto.getRandomValues(new Uint8Array(48)),ver=b64u(r),ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ver))),st=b64u(crypto.getRandomValues(new Uint8Array(12)));
-  try{localStorage.setItem('unloop.sp.ver',ver);localStorage.setItem('unloop.sp.state',st);localStorage.setItem('unloop.sp.after',after||'')}catch(e){}
-  location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({response_type:'code',client_id:SPOTIFY_CLIENT_ID,scope:'user-top-read user-read-recently-played user-read-email user-read-private',redirect_uri:SP_REDIRECT,code_challenge_method:'S256',code_challenge:ch,state:st,show_dialog:'true'})}
-const SPG=[['reggaeton|urbano latino|dembow','reggaeton'],['trap','trap'],['k-pop|kpop','kpop'],['latin pop|pop latino|latin','latinpop'],['flamenco|rumba','flamenco'],['hip hop|rap','hiphop'],['r&b|rnb','rnb'],['bedroom pop|indie pop','indiepop'],['indie','indierock'],['house','house'],['techno','techno'],['ambient','ambient'],['electro|edm|electronic|dance','electronica'],['disco','disco'],['city pop','citypop'],['afro','afro'],['soul','soul'],['funk','funk'],['jazz','jazz'],['bossa','bossa'],['salsa','salsa'],['cumbia','cumbia'],['punk','punk'],['metal','metal'],['folk','folk'],['cantautor|singer-songwriter','cantautor'],['chanson','chanson'],['classical|orchestra','clasica'],['rock','rock'],['pop','pop']];
-async function spFinish(){const q=spQ;history.replaceState(null,'',SP_REDIRECT+location.hash);
-  if(q.get('error'))throw new Error(q.get('error')==='access_denied'?'Has cancelado el inicio de sesión con Spotify.':'Spotify ha devuelto un error: '+q.get('error'));
-  let ver=null;try{ver=localStorage.getItem('unloop.sp.ver')}catch(e){}
-  const tr=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'authorization_code',code:q.get('code'),redirect_uri:SP_REDIRECT,client_id:SPOTIFY_CLIENT_ID,code_verifier:ver||''})});
-  const tk=await tr.json();if(!tr.ok||!tk.access_token)throw new Error(/redirect/i.test(tk.error_description||'')?'Spotify no reconoce la dirección de la web. La autora tiene que añadirla en Redirect URIs de Spotify for Developers.':'No se ha podido conectar con Spotify ('+(tk.error_description||tk.error||tr.status)+').');try{sessionStorage.setItem('unloop.sp.tok',JSON.stringify({t:tk.access_token,exp:Date.now()+((tk.expires_in||3600)-60)*1000}))}catch(e){}
-  const api=async u=>{const r=await fetch('https://api.spotify.com/v1/'+u,{headers:{Authorization:'Bearer '+tk.access_token}});if(r.status===403)throw new Error('Spotify no deja entrar a esta cuenta todavía: UNLOOP está en modo de prueba y solo acepta las cuentas que la autora ha añadido en Spotify for Developers. Mientras tanto, puedes registrarte con tu email.');if(!r.ok)throw new Error('Spotify no ha respondido ('+r.status+').');return r.json()};
-  const me=await api('me');let arts=[];
-  for(const tr2 of ['medium_term','short_term','long_term']){try{const t=await api('me/top/artists?limit=20&time_range='+tr2);arts=(t.items||[]).map(a=>({n:a.name,id:a.id,g:a.genres||[]}));if(arts.length)break}catch(e){if(/autorizada/.test(e.message))throw e}}
-  let tracks=[];try{const tt=await api('me/top/tracks?limit=10&time_range=medium_term');tracks=(tt.items||[]).map(t=>(t.artists&&t.artists[0]?t.artists[0].name+' – ':'')+t.name)}catch(e){}
-  if(!arts.length){try{const rp=await api('me/player/recently-played?limit=50');const seen=new Set();(rp.items||[]).forEach(it=>{const a=it.track&&it.track.artists&&it.track.artists[0];if(a&&!seen.has(a.name)){seen.add(a.name);arts.push({n:a.name,g:[]})}})}catch(e){}}
-  const gc={};arts.forEach((a,i)=>{const w=20-i;const c=BYK.get(norm(a.n));if(c)c.g.forEach(g=>gc[g]=(gc[g]||0)+w);a.g.forEach(s=>{const m=SPG.find(([re])=>new RegExp(re,'i').test(s));if(m)gc[m[1]]=(gc[m[1]]||0)+w})});
-  const gk=Object.entries(gc).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);
-  let after='';try{after=localStorage.getItem('unloop.sp.after')||'';['ver','state','after'].forEach(k=>localStorage.removeItem('unloop.sp.'+k))}catch(e){}
-  return {name:me.display_name||(me.email||'').split('@')[0]||'Oyente',email:(me.email||(me.id+'@spotify')).toLowerCase(),arts:arts.slice(0,12).map(a=>a.n),ids:arts.slice(0,12).filter(a=>a.id).map(a=>({n:a.n,id:a.id})),gk,tracks,after}}
-function spApply(d){if(d.ids)store.set('unloop.sp.ids',d.ids);S.seeds=d.arts.slice(0,10);S.genres=d.gk.length?d.gk.slice():S.genres;save();S.res=null}
+/* La dirección con mayúsculas es la buena: si se entra con otra, se redirige */
+const CANON='https://alejandraserra.github.io/Alejandra-Serra--Proyecto-Personal/';
+if(location.hostname==='alejandraserra.github.io'&&location.pathname.toLowerCase().startsWith('/alejandra-serra--proyecto-personal')&&location.pathname!=='/Alejandra-Serra--Proyecto-Personal/'){location.replace(CANON+location.search+location.hash)}
 /* ---------- intro balls + cuenta obligatoria ---------- */
 const intro=$('#intro');
 const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
@@ -226,12 +201,8 @@ function dbWrite(full){sheetSend();const rec=Object.assign({},ME);delete rec.id;
 function push(f){if(!ME||window.__guest)return;Object.assign(ME,f);keepLocal();dbWrite(false)}
 (function(){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const spAfter=()=>{try{return localStorage.getItem('unloop.sp.after')||''}catch(e){return ''}};
-  const spBack=(after)=>{if(!SP_RET)return;spFinish().then(d=>{spApply(d);if(ME&&!window.__guest)push({app:'Spotify',spotify_top:d.arts.join(', '),spotify_canciones:(d.tracks||[]).join(' | '),registro:ME.registro||'Spotify'});compute();NOVC=null;location.hash=d.after==='novedades'?'novedades':'resultados';route()}).catch(err=>{location.hash=after==='novedades'?'novedades':'importar';setTimeout(()=>{if(after==='novedades'){NOVC=null;renderNov(err.message)}else alertBox(err.message)},300)})};
-  if(window.__guest){intro.remove();$('#gate').remove();spBack(spAfter());return}
-  if(ME&&ss.get('unloop.in')===ME.id){intro.remove();$('#gate').remove();
-    spBack(spAfter());
-    return}
+  if(window.__guest){intro.remove();$('#gate').remove();return}
+  if(ME&&ss.get('unloop.in')===ME.id){intro.remove();$('#gate').remove();return}
   const balls=(first)=>{const w=innerWidth,h=innerHeight,cols=w<600?5:Math.max(5,Math.ceil(w/Math.max(1,h/5))),rows=w<600?Math.max(5,Math.ceil(h/(w/5))):5,cell=Math.max(w/cols,h/rows);intro.style.setProperty('--c',cols);intro.style.setProperty('--rows',rows);intro.style.setProperty('--bubble-size',cell+'px');const pal=['#2037DC','#A43BF1','#FF0EB8','#FF7D00','#EEC800'],offset=[0,2,0,1,1];let html='';for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const t=Math.max(0,Math.min(4,Math.round(c/Math.max(1,cols-1)*4+offset[r%offset.length]))),a=pal[Math.min(4,t)],b=pal[Math.min(4,t+1)];html+='<i style="--delay:'+(reduce?0:((r*cols+c)%9)*14)+'ms;background:radial-gradient(circle at 30% 28%,'+a+','+b+')"></i>'}intro.innerHTML=html;};let introSizeTimer;addEventListener('resize',()=>{clearTimeout(introSizeTimer);introSizeTimer=setTimeout(()=>{if(intro.isConnected&&!intro.classList.contains('out'))balls(false)},120)});  balls(true);document.body.classList.add('gated');setTimeout(()=>{if(intro.isConnected)intro.classList.add('out')},1650);
   const gate=$('#gate');
   $('#r-gen').innerHTML=['pop','reggaeton','indiepop','rock','hiphop','trap','electronica','rnb','latinpop','flamenco','jazz','kpop'].map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${G[k][0]}</button>`).join('');
@@ -240,7 +211,7 @@ function push(f){if(!ME||window.__guest)return;Object.assign(ME,f);keepLocal();d
   $$('.gtabs button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.gt)));
   $$('[data-gt-go]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.gtGo)));
   const showWho=()=>{$('#gwho').hidden=false;$('#gforms').hidden=true;$('#gname').textContent=ME.nombre;$('#gtit').textContent='¡Hola de nuevo!';$('#gsub').textContent='Entra con tu cuenta o cambia de persona.';$('#gcont').focus()};
-  $('#gother').addEventListener('click',()=>{$('#gwho').hidden=true;$('#gforms').hidden=false;$('#gtit').textContent='Break the listening loop.';$('#gsub').textContent='Entra con Spotify, con tu email o sin cuenta.'});
+  $('#gother').addEventListener('click',()=>{$('#gwho').hidden=true;$('#gforms').hidden=false;$('#gtit').textContent='Break the listening loop.';$('#gsub').textContent='Entra para guardar tus encuestas y recibir recomendaciones a tu medida.'});
   const enter=(first)=>{ss.set('unloop.in',ME.id);gate.hidden=true;intro.classList.add('out');document.body.classList.remove('gated');setTimeout(()=>{intro.remove();gate.remove()},950);
     if(!first)push({ultimo_acceso:nowS(),accesos:(+ME.accesos||0)+1});
     if(ME.generos_fav&&!S.genres.length){S.genres=ME.gen_keys||[];save()}
@@ -248,26 +219,6 @@ function push(f){if(!ME||window.__guest)return;Object.assign(ME,f);keepLocal();d
   $('#gcont').addEventListener('click',()=>enter(false));
   $('#gguest').addEventListener('click',()=>{window.__guest=true;ME=null;ss.set('unloop.in','guest');Object.assign(S,{seeds:[],genres:[],energy:0,langs:[],adv:2,fileTop:[],res:null});saved=[];moodList=[];
     gate.hidden=true;intro.classList.add('out');document.body.classList.remove('gated');setTimeout(()=>{intro.remove();gate.remove()},950);guestUI();location.hash=location.hash||'#inicio';route()});
-  const spConnected=(d)=>{const box=$('#gsp');box.hidden=false;$('#gforms').hidden=true;$('#gwho').hidden=true;
-    box.innerHTML='<div class="gsp-top"><span class="sdot2"></span><div><strong>Conectado con Spotify</strong><span>'+esc(d.name)+', esto es lo que más escuchas:</span></div></div><div class="gchips">'+(d.arts.length?d.arts.map(a=>'<span>'+esc(a)+'</span>').join(''):'<span>Todavía no hay suficientes escuchas en esta cuenta</span>')+'</div><label style="display:grid;gap:6px;font-size:14px;color:var(--mut);margin-bottom:14px">Tu email (opcional, para volver a entrar)<input type="email" id="sp-mail" autocomplete="email" maxlength="120" style="min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:var(--g1);color:#fff;padding:0 14px;font:inherit"></label><label class="gchk" style="display:flex;gap:10px;margin-bottom:14px;font-size:14px"><input type="checkbox" id="sp-ok"> Acepto que UNLOOP guarde estos datos y mis respuestas para este proyecto de clase.</label><button class="gsub" id="gspgo" style="width:100%">Entrar en UNLOOP</button>';
-    $('#gspgo').addEventListener('click',async()=>{if(!$('#sp-ok').checked){$('#gstat').textContent='Para entrar tienes que aceptar que guardemos tus datos.';return}
-      const mail=($('#sp-mail').value||'').trim().toLowerCase();const em=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)?mail:d.email;const id=await uid(d.email),old=ACC[id];ME=Object.assign({},old||{},{id,nombre:d.name,email:em,app:'Spotify',registro:'Spotify',spotify_top:d.arts.join(', '),spotify_canciones:(d.tracks||[]).join(' | '),generos_fav:d.gk.slice(0,3).map(k=>G[k][0]).join(', '),gen_keys:d.gk.slice(0,3),alta:(old&&old.alta)||nowS(),ultimo_acceso:nowS(),accesos:old?(+old.accesos||0)+1:1,guardado_en:(old&&old.guardado_en)||'Este navegador'});
-      keepLocal();spApply(d);dbWrite(true);await Promise.race([wq,new Promise(r=>setTimeout(r,3000))]);enter(true);if(d.arts.length){compute();location.hash='resultados'}})};
-  if(SP_REAL){const sp=$('#gspot span');sp.style.background='url('+SPICON+') center/cover';$('#gspot').classList.add('real');gate.classList.add('spreal');gate.style.setProperty('--spi','url('+SPICON+')')}
-  if(SP_REAL){$('#gspot').addEventListener('click',()=>{$('#gstat').textContent='Abriendo Spotify…';spLogin('gate')})}
-  else $('#gspot')?.addEventListener('click',()=>{$('#gforms').hidden=true;$('#gsp').hidden=false;$('#gstat').textContent='';$('#s-nombre').focus()});
-  $('#gspback')?.addEventListener('click',()=>{$('#gsp').hidden=true;$('#gforms').hidden=false;$('#gstat').textContent=''});
-  $('#gspf')?.addEventListener('submit',async e=>{e.preventDefault();const st=$('#gstat');const n=$('#s-nombre').value.trim(),m=$('#s-email').value.trim();
-    if(!n){st.textContent='Escribe tu nombre.';$('#s-nombre').focus();return}if(!okMail(m)){st.textContent='Escribe el email de tu cuenta de Spotify.';$('#s-email').focus();return}
-    if(!$('#s-ok').checked){st.textContent='Para entrar tienes que aceptar que guardemos tus datos.';return}st.textContent='';
-    const id=await uid(m),arts=SVC.spotify[2];const box=$('#gsp');
-    box.innerHTML='<div class="gsp-top"><span class="sdot2"></span><div><strong>Conectando con Spotify…</strong><span>Leyendo tus artistas más escuchados</span></div></div><div class="gbar"><i id="gbi"></i></div><p class="gfine">Simulación para la presentación.</p>';
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#gbi').style.width='100%'}));
-    setTimeout(()=>{const gc={};arts.forEach(a=>{const x=BYK.get(norm(a));if(x)x.g.forEach(g=>gc[g]=(gc[g]||0)+1)});const gk=Object.entries(gc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
-      const old=ACC[id];ME=Object.assign({},old||{},{id,nombre:n,email:m.toLowerCase(),app:'Spotify',registro:'Spotify (simulación)',spotify_top:arts.join(', '),generos_fav:gk.map(k=>G[k][0]).join(', '),gen_keys:gk,alta:(old&&old.alta)||nowS(),ultimo_acceso:nowS(),accesos:old?(+old.accesos||0)+1:1,guardado_en:(old&&old.guardado_en)||'Este navegador'});
-      keepLocal();S.seeds=[...arts];S.genres=gk.slice();save();S.res=null;dbWrite(true);
-      box.innerHTML='<div class="gsp-top"><span class="sdot2"></span><div><strong>Conectado con Spotify</strong><span>Esto es lo que más escuchas:</span></div></div><div class="gchips">'+arts.map(a=>'<span>'+esc(a)+'</span>').join('')+'</div><button class="gsub" id="gspgo" style="width:100%">Entrar en UNLOOP</button><p class="gfine">Simulación para la presentación: perfil de escucha de ejemplo.</p>';
-      $('#gspgo').focus();$('#gspgo').addEventListener('click',async()=>{await Promise.race([wq,new Promise(r=>setTimeout(r,4000))]);enter(true)})},1600)});
   const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
   $('#greg').addEventListener('submit',async e=>{e.preventDefault();const st=$('#gstat');const n=$('#r-nombre').value.trim(),m=$('#r-email').value.trim();
     if(!n){st.textContent='Escribe tu nombre.';$('#r-nombre').focus();return}if(!okMail(m)){st.textContent='Escribe un email válido.';$('#r-email').focus();return}
@@ -285,9 +236,7 @@ function push(f){if(!ME||window.__guest)return;Object.assign(ME,f);keepLocal();d
     if(d.login==='bad'){st.textContent='La contraseña no es correcta.';$('#l-pass').select();return}
     if(loc){ME=Object.assign(loc,{clave:k});keepLocal();dbWrite(false);enter(false);return}
     st.textContent=d.login==='none'?'No hay ninguna cuenta con ese email. Créala en «Regístrate» (también ahí eliges tu contraseña).':d.err==='old'?'La hoja de registros todavía no tiene el inicio de sesión activado (hay que actualizar el script).':'No se ha podido comprobar tu cuenta. Revisa la conexión y vuelve a probar.'});
-  if(SP_RET){gate.hidden=false;$('#gforms').hidden=true;const box=$('#gsp');box.hidden=false;box.innerHTML='<div class="gsp-top"><span class="sdot2"></span><div><strong>Conectando con Spotify…</strong><span>Leyendo tus artistas más escuchados</span></div></div><div class="gbar"><i style="width:70%"></i></div>';
-    spFinish().then(spConnected).catch(err=>{box.hidden=true;$('#gforms').hidden=false;$('#gstat').textContent=err.message});}
-  else setTimeout(()=>{gate.hidden=false;if(ME)showWho();else $('#gmail').focus()},reduce?0:1100);
+  setTimeout(()=>{gate.hidden=false;if(ME)showWho();else $('#gmail').focus()},reduce?0:1100);
 })();
 if(ME)$('#fmuser').textContent='Hola, '+ME.nombre;
 $('#flogoimg').src=$('.mark img').src;$('#ftop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
@@ -300,25 +249,20 @@ $('#logout').addEventListener('click',()=>{try{sessionStorage.removeItem('unloop
 
 /* ---------- novedades ---------- */
 let NOVC=null;
-function spTok(){try{const t=JSON.parse(sessionStorage.getItem('unloop.sp.tok')||'null');return t&&t.exp>Date.now()?t.t:null}catch(e){return null}}
 const NOVX='unloop.nov.extra';
-function novArtists(){const seen=new Set(),out=[];const add=n=>{const k=norm(n);if(n&&!seen.has(k)){seen.add(k);out.push(n)}};(store.get(NOVX,[])||[]).forEach(add);(store.get('unloop.sp.ids',[])||[]).forEach(a=>add(a.n));S.seeds.forEach(add);saved.forEach(o=>add(o.n));
+function novArtists(){const seen=new Set(),out=[];const add=n=>{const k=norm(n);if(n&&!seen.has(k)){seen.add(k);out.push(n)}};(store.get(NOVX,[])||[]).forEach(add);S.seeds.forEach(add);saved.forEach(o=>add(o.n));
   if(!out.length){profile().slice(0,3).forEach(g=>ART.filter(a=>a.g.includes(g)).slice(0,3).forEach(a=>add(a.n)))}return out.slice(0,12)}
 const fdate=d=>{if(!d)return '';const p=d.split('-');if(p.length===1)return p[0];const dt=new Date(d+(p.length===2?'-01':''));if(isNaN(dt))return d;return dt.toLocaleDateString('es-ES',p.length===2?{month:'long',year:'numeric'}:{day:'numeric',month:'long',year:'numeric'})};
 function novFollow(list){const ex=store.get(NOVX,[])||[];$('#novchips').innerHTML=ex.length?ex.map((n,i)=>`<button type="button" class="pill" data-unfollow="${i}" aria-label="Dejar de seguir a ${esc(n)}">${esc(n)} <span aria-hidden="true">×</span></button>`).join(''):''}
 $('#novadd').addEventListener('submit',e=>{e.preventDefault();const n=$('#novin').value.trim();if(!n)return;const ex=store.get(NOVX,[])||[];if(!ex.some(x=>norm(x)===norm(n))){ex.unshift(n);store.set(NOVX,ex.slice(0,12))}$('#novin').value='';NOVC=null;renderNov()});
 $('#novchips').addEventListener('click',e=>{const b=e.target.closest('[data-unfollow]');if(!b)return;const ex=store.get(NOVX,[])||[];ex.splice(+b.dataset.unfollow,1);store.set(NOVX,ex);NOVC=null;renderNov()});
-async function renderNov(err){const list=novArtists(),tok=spTok();
+async function renderNov(){const list=novArtists();
   $('#novstats').innerHTML=`<div><b style="color:var(--rosa)">${list.length}</b><span>artistas que sigues aquí</span></div><div><b style="color:var(--nar)" id="nvn">—</b><span>lanzamientos recientes</span></div><div><b style="color:var(--lila)">3</b><span>webs de conciertos enlazadas</span></div>`;
   $('#novlead').textContent=(S.seeds.length||saved.length||(store.get(NOVX,[])||[]).length)?'Lo último que han sacado tus artistas, sus conciertos y sus noticias.':'Todavía no sabemos qué escuchas, así que te enseñamos artistas de ejemplo. Sigue a tus artistas o haz la encuesta.';
-  const con=$('#novcon');
-  if(err){con.hidden=false;con.innerHTML=`<p><strong>No se ha podido conectar con Spotify.</strong> ${esc(err)}</p>`}
-  else if(false){con.hidden=false;con.innerHTML=SP_REAL?'<p><strong>Conecta tu Spotify</strong> y seguimos a tus artistas más escuchados automáticamente.</p><button class="btn" id="novsp" style="background:#1ED760;border-color:#1ED760;color:#000">Conectar con Spotify</button>':'<p>Con la web publicada puedes conectar tu Spotify para seguir a tus artistas más escuchados.</p>';const b=$('#novsp');if(b)b.addEventListener('click',()=>spLogin('novedades'))}
-  else con.hidden=true;
   $('#novgig').innerHTML=list.map(n=>{const q=encodeURIComponent(n);return `<div class="gig"><span class="av" data-ph="${esc(n)}" style="background:${trackArt(n)}"></span><div><b>${esc(n)}</b><small>Fechas y entradas</small></div><span class="gl"><a href="https://www.songkick.com/search?query=${q}" target="_blank" rel="noopener">Songkick ↗</a><a href="https://www.bandsintown.com/search?search_term=${q}" target="_blank" rel="noopener">Bandsintown ↗</a><a href="https://www.ticketmaster.es/search?q=${q}" target="_blank" rel="noopener">Ticketmaster ↗</a></span></div>`}).join('');
   novFollow(list);
   $('#novnews').innerHTML=list.map(n=>{const q=encodeURIComponent(n);return `<div class="gig"><span class="av" data-ph="${esc(n)}" style="background:${trackArt(n)}"></span><div><b>${esc(n)}</b></div><span class="gl"><a href="https://news.google.com/search?q=${encodeURIComponent('"'+n+'"')}&hl=es&gl=ES&ceid=ES:es" target="_blank" rel="noopener">Noticias ↗</a><a href="https://www.youtube.com/results?search_query=${q}&sp=CAI%253D" target="_blank" rel="noopener">Vídeos nuevos ↗</a></span></div>`}).join('');
-  const key=list.join('|')+(tok?'|sp':'');
+  const key=list.join('|');
   if(!NOVC||NOVC.key!==key){$('#novrel').innerHTML='<p class="mut nov-empty">Buscando las últimas canciones de tus artistas…</p>';const rel=[];
     await Promise.all(list.map(async n=>{try{const a=await jsonp('https://itunes.apple.com/search?entity=musicArtist&limit=3&country=es&term='+encodeURIComponent(n),7000);const ar=(a.results||[]).find(x=>norm(x.artistName)===norm(n))||(a.results||[])[0];if(!ar)return;
       const L=await jsonp('https://itunes.apple.com/lookup?entity=album&limit=60&sort=recent&country=es&id='+ar.artistId,7000);
@@ -328,7 +272,6 @@ async function renderNov(err){const list=novArtists(),tok=spTok();
         const T=await jsonp('https://itunes.apple.com/lookup?entity=song&country=es&id='+al.collectionId,7000);const tr=(T.results||[]).filter(x=>x.wrapperType==='track'&&x.trackName);if(!tr.length)continue;
         const x=tr.find(y=>norm(y.trackName)===k)||tr.find(y=>y.previewUrl)||tr[0];const single=/ - (Single|EP)$/i.test(al.collectionName||'')||(al.trackCount||0)<=3;
         rel.push({a:n,t:x.trackName,d:(al.releaseDate||'').slice(0,10),ty:single?'single':'album',al:(al.collectionName||'').replace(/ - (Single|EP)$/i,''),img:(al.artworkUrl100||x.artworkUrl100||'').replace('100x100bb','400x400bb'),apple:x.trackViewUrl||al.collectionViewUrl||'',prev:x.previewUrl||'',sp:''})}}catch(e){}}));
-    if(tok){await Promise.all(rel.slice(0,24).map(async r=>{try{const q=await fetch('https://api.spotify.com/v1/search?type=track&limit=1&q='+encodeURIComponent(`track:${r.t} artist:${r.a}`),{headers:{Authorization:'Bearer '+tok}});if(!q.ok)return;const d=await q.json();const tr=d.tracks&&d.tracks.items&&d.tracks.items[0];if(tr&&tr.external_urls)r.sp=tr.external_urls.spotify}catch(e){}}))}
     const seen=new Set();NOVC=rel.filter(r=>{const k=norm(r.a+'|'+r.t),ka=norm(r.a+'|al|'+r.al);if(seen.has(k)||seen.has(ka))return false;seen.add(k);seen.add(ka);return true}).sort((x,y)=>y.d.localeCompare(x.d)).slice(0,16);NOVC.key=key;
     if(!$('#v-novedades').classList.contains('on'))return}
   $('#nvn').textContent=NOVC.length;
@@ -417,17 +360,8 @@ const HOW={spotify:['Spotify','En spotify.com, entra en tu cuenta → Privacidad
  apple:['Apple Music','Ve a privacy.apple.com e inicia sesión con tu Apple ID.','Elige «Obtener una copia de tus datos» y marca «Apple Media Services information».','Cuando llegue, descomprime la carpeta de Apple Music.','Sube aquí el archivo «Apple Music Play Activity.csv» (o «Play History Daily Tracks.csv»).'],
  amazon:['Amazon Music','En Amazon, abre «Solicitar mis datos» (Request My Data).','Elige Amazon Music y envía la solicitud.','Recibirás un enlace para descargar tus archivos.','Sube aquí el .csv con tu historial de escucha.']};
 
-const SVC={spotify:['Spotify','#1ED760',['Bad Bunny','Rosalía','Quevedo','Rels B','Karol G','Feid','C. Tangana','Bad Gyal']],apple:['Apple Music','#FA2D48',['Taylor Swift','Harry Styles','Olivia Rodrigo','Dua Lipa','Lorde','Billie Eilish','Sabrina Carpenter','The Weeknd']],amazon:['Amazon Music','#25D1DA',['Arctic Monkeys','The Strokes','Tame Impala','Vetusta Morla','Phoebe Bridgers','Mitski','Love of Lesbian','Radiohead']]};
-function renderConn(){const [n,c,arts]=SVC[svc];if(true){$('#imph').textContent='Sube tu historial de '+n;$('#conn').innerHTML=`<div class="top"><span class="sdot" style="background:radial-gradient(circle at 30% 30%,#fff3,${c} 60%)"></span><div><strong style="font-family:var(--h);font-size:22px">${n}</strong><div class="mut" style="font-size:15px">Descarga tu historial de ${n} siguiendo los pasos de abajo y súbelo: UNLOOP lo lee aquí mismo, en tu navegador, y lo usa junto a tus encuestas.</div></div></div>`;return}if(SP_REAL&&svc==='spotify'){$('#imph').textContent='Conecta tu Spotify';$('#conn').innerHTML=`<div class="top"><span class="sdot" style="background:radial-gradient(circle at 30% 30%,#fff3,${c} 60%)"></span><div><strong style="font-family:var(--h);font-size:22px">Spotify</strong><div class="mut" style="font-size:15px">Inicia sesión y UNLOOP leerá tus artistas más escuchados de verdad</div></div></div><button class="btn" id="spgo" style="justify-self:start">Conectar con Spotify</button><p class="demo" id="sperr"></p>`;$('#spgo').addEventListener('click',()=>spLogin('importar'));return}$('#imph').textContent='Conecta tu '+n;
-  $('#conn').innerHTML=`<div class="top"><span class="sdot" style="background:radial-gradient(circle at 30% 30%,#fff3,${c} 60%)"></span><div class="link"><i></i><span class="mark" style="width:56px;height:42px"><img src="${$('.mark img').src}" alt="" style="height:42px"><span style="font-size:11px">UNLOOP</span></span></div><div><strong style="font-family:var(--h);font-size:22px">${n}</strong><div class="mut" style="font-size:15px">Inicia sesión para que UNLOOP lea lo que escuchas</div></div></div>
-  <form id="cf" style="display:grid;gap:12px"><input type="email" placeholder="Correo de tu cuenta de ${n}" aria-label="Correo" autocomplete="off"><button class="btn" type="submit" style="justify-self:start">Conectar con ${n}</button></form>
-  <p class="demo">Simulación para la presentación: no se envía nada ni se conecta a tu cuenta real. Se usa un perfil de escucha de ejemplo.</p>`;
-  $('#cf').addEventListener('submit',e=>{e.preventDefault();const box=$('#conn');box.innerHTML=`<div class="top"><span class="sdot" style="background:radial-gradient(circle at 30% 30%,#fff3,${c} 60%)"></span><div><strong style="font-family:var(--h);font-size:22px">Conectando con ${n}…</strong><div class="mut" style="font-size:15px">Leyendo tus artistas más escuchados</div></div></div><div class="bar"><i id="cbar"></i></div><p class="demo">Simulación para la presentación.</p>`;
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#cbar').style.width='100%'}));
-    setTimeout(()=>{S.seeds=[...arts];const gc={};arts.forEach(a=>{const x=BYK.get(norm(a));if(x)x.g.forEach(g=>gc[g]=(gc[g]||0)+1)});S.genres=Object.entries(gc).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);save();S.res=null;
-      box.innerHTML=`<div class="top"><span class="sdot" style="background:radial-gradient(circle at 30% 30%,#fff3,${c} 60%)"></span><div><strong style="font-family:var(--h);font-size:22px">Conectado con ${n}</strong><div class="mut" style="font-size:15px">Esto es lo que más escuchas:</div></div></div><div class="chips">${arts.map(a=>`<span class="pill">${esc(a)}</span>`).join('')}</div><a class="btn" href="#encuesta" id="cgo" style="justify-self:start">Seguir con 3 preguntas rápidas →</a><p class="demo">Simulación para la presentación: perfil de escucha de ejemplo.</p>`;
-      $('#cgo').addEventListener('click',()=>{qi=2});},1600)});}
-function alertBox(m){const e=$('#sperr');if(e)e.textContent=m}
+const SVC={spotify:['Spotify','#1ED760'],apple:['Apple Music','#FA2D48'],amazon:['Amazon Music','#25D1DA']};
+function renderConn(){const [n,c]=SVC[svc];$('#imph').textContent='Sube tu historial de '+n;$('#conn').innerHTML=`<div class="top"><span class="sdot" style="background:radial-gradient(circle at 30% 30%,#fff3,${c} 60%)"></span><div><strong style="font-family:var(--h);font-size:22px">${n}</strong><div class="mut" style="font-size:15px">Descarga tu historial de ${n} siguiendo los pasos de abajo y súbelo: UNLOOP lo lee aquí mismo, en tu navegador, y lo usa junto a tus encuestas.</div></div></div>`}
 function renderHow(){renderConn();$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.svc===svc));const h=HOW[svc];
   $('#how').innerHTML=`<strong style="font-family:var(--h);font-size:22px">Cómo descargar tus datos de ${h[0]}</strong><ol>${h.slice(1).map(x=>`<li>${x}</li>`).join('')}</ol>`}
 $$('[data-svc]').forEach(b=>b.addEventListener('click',()=>{svc=b.dataset.svc;if(location.hash!=='#importar')location.hash='importar';else renderHow()}));
