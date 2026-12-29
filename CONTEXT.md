@@ -44,6 +44,7 @@ Diversidad musical, curiosidad y no juzgar los gustos.
 - Los resultados se colocan sobre la onda: cuanto más a la derecha, más lejos de lo que escuchas.
 - El tocadiscos tiene dos platos y una mesa de mezclas. Suenan fragmentos de 30 segundos de Apple Music.
 - Descubre tiene cuatro pestañas: Novedades, Artistas, Géneros y Mi lista. El mapa de géneros es un disco.
+- Sobre UNLOOP cuenta el proyecto con cuatro escenas interactivas: la pregunta, los datos, los tres niveles y el cierre.
 - Las explicaciones de uso salen al pasar el ratón por los títulos con una «i».
 
 ### Grafismo

@@ -460,59 +460,50 @@
 
 <!-- ============ SOBRE UNLOOP ============ -->
 <section id="v-about" class="view">
-  <div class="page ab-top"><div class="wrap">
-    <div class="ab-hero2">
-      <h1 class="sr">Sobre UNLOOP</h1>
-    </div>
-  </div></div>
-  <svg class="ab-wave" id="abwave" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true"></svg>
-  <div class="ab-ask"><div class="wrap"><p>¿Por qué, teniendo acceso a <em style="color:var(--rosa)">tanta diversidad musical</em>, seguimos escuchando <em style="color:var(--nar)">lo que ya conocemos</em>?</p></div></div>
+  <h1 class="sr">Sobre UNLOOP</h1>
 
-  <div class="band"><div class="wrap">
-    <div class="ab-head"><h2>De dónde nace</h2><p class="lead">UNLOOP empezó analizando un historial de escucha real de Spotify, de 2018 a 2026: artistas, canciones, álbumes, horarios y dispositivos.</p></div>
-    <div class="bento">
-      <div class="bt bt-big" style="background:var(--rosa);color:#000"><b>1.873</b><span>horas de música</span></div>
-      <div class="bt"><b>53.385</b><span>reproducciones</span></div>
-      <div class="bt" style="background:var(--nar);color:#000"><b>7.466</b><span>canciones diferentes</span></div>
-      <div class="bt" style="background:var(--ama);color:#000"><b>2.249</b><span>artistas</span></div>
-      <div class="bt" style="background:var(--azul)"><b>5.078</b><span>álbumes</span></div>
-      <div class="bt bt-wide"><span class="bt-k">Los artistas con más horas de escucha</span>
-        <div class="tops" style="margin-top:18px">
-          <div><span>Bad Bunny</span><i style="width:100%;background:var(--nar)"></i><span class="mut">84,9 h</span></div>
-          <div><span>Quevedo</span><i style="width:98.9%;background:var(--rosa)"></i><span class="mut">84 h</span></div>
-          <div><span>Mora</span><i style="width:73.7%;background:var(--lila)"></i><span class="mut">62,6 h</span></div>
-        </div></div>
-      <div class="bt bt-wide bt-q" style="background:var(--lila)"><p>Solo tres artistas suman el 12 % del tiempo de escucha, cuando en el historial hay más de 2.200. Tengo acceso a una gran variedad musical, pero sigo moviéndome dentro de una zona de confort.</p></div>
-    </div>
-    <div class="rowbtns" style="margin-top:28px"><a class="btn o" href="#investigacion">Ver la investigación completa →</a></div>
+  <div class="abx abx-q" id="abq"><div class="abx-in">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap"><p id="abqt">¿Por qué, teniendo acceso a <em style="--c:var(--rosa)">tanta diversidad musical</em>, seguimos escuchando <em style="--c:var(--nar)">lo que ya conocemos</em>?</p></div>
   </div></div>
 
-  <div class="band"><div class="wrap">
-    <div class="ab-head"><h2>La idea</h2><p class="lead">Una web para salir poco a poco de la música que escuchas siempre.</p></div>
-    <div class="ab-txt">
-      <p>UNLOOP parte de lo que ya escuchas, a través de unas encuestas cortas o de tu historial de escucha. Con eso te propone artistas nuevos: primero los que se parecen a tu música y después otros cada vez más lejos de ella.</p>
-      <p>Está pensada para quien escucha música a diario, repite mucho los mismos artistas y tiene ganas de conocer otros, sin que nadie juzgue sus gustos.</p>
+  <div class="abx abx-d" id="abd"><div class="abx-in">
+    <canvas aria-hidden="true"></canvas>
+    <div class="abd-top" aria-hidden="true">
+      <div class="abd-t" data-h="84.9"><i data-ph="Bad Bunny" style="--c1:#FF7D00;--c2:#EEC800"></i><span><b>Bad Bunny</b>84,9 h</span></div>
+      <div class="abd-t" data-h="84"><i data-ph="Quevedo" style="--c1:#FF0EB8;--c2:#FF7D00"></i><span><b>Quevedo</b>84 h</span></div>
+      <div class="abd-t" data-h="62.6"><i data-ph="Mora" style="--c1:#A43BF1;--c2:#FF0EB8"></i><span><b>Mora</b>62,6 h</span></div>
     </div>
-    <div class="steps2">
-      <div><b style="color:var(--nar)">El bucle</b><span class="mut">La repetición de canciones y artistas.</span></div>
-      <div><b style="color:var(--rosa)">La zona de confort</b><span class="mut">La música de siempre.</span></div>
-      <div><b style="color:#5468FF">El mapa musical</b><span class="mut">Las conexiones entre géneros para descubrir sonidos nuevos.</span></div>
-    </div>
+    <div class="wrap"><ol class="abd-steps">
+      <li><h2 style="color:var(--nar)">1.873 horas</h2><p>Es la música que he escuchado en Spotify de 2018 a 2026. Son 53.385 reproducciones de 7.466 canciones y 5.078 álbumes.</p></li>
+      <li><h2 style="color:var(--ama)">2.249 artistas</h2><p>Aquí cada punto es uno. Puedes moverlos.</p></li>
+      <li><h2 style="color:var(--rosa)">El 12 % son tres</h2><p>Bad Bunny, Quevedo y Mora suman 231,5 horas. El resto se reparte entre más de 2.200 artistas.</p></li>
+      <li><h2 style="color:var(--lila)">Eso es el bucle</h2><p>Tengo muchísima música al lado y vuelvo siempre a la misma. De ahí sale UNLOOP.</p><a class="btn o" href="#investigacion">Ver la investigación completa →</a></li>
+    </ol></div>
   </div></div>
 
-  <div class="band"><div class="wrap">
-    <div class="ab-head"><h2>Tres niveles para salir del bucle</h2><p class="lead">Cada descubrimiento está a una distancia distinta de lo que ya escuchas.</p></div>
-    <div class="ab-lv">
-      <div style="background:var(--nar)"><span class="ab-n">01</span><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="18" fill="#000"/><circle cx="50" cy="50" r="30" fill="none" stroke="#000" stroke-width="3"/></svg><h3>Familiar Territory</h3><p>Artistas parecidos a los que ya escuchas. Un primer paso fuera, sin sustos.</p></div>
-      <div style="background:var(--rosa)"><span class="ab-n">02</span><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="12" fill="#000"/><circle cx="50" cy="50" r="28" fill="none" stroke="#000" stroke-width="3"/><circle cx="50" cy="50" r="42" fill="none" stroke="#000" stroke-width="3" stroke-dasharray="6 6"/></svg><h3>Crossover</h3><p>Mezclas entre lo que conoces y algo distinto: géneros vecinos, otros idiomas.</p></div>
-      <div style="background:var(--azul);color:#fff"><span class="ab-n">03</span><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="22" cy="50" r="8" fill="#fff"/><circle cx="22" cy="50" r="16" fill="none" stroke="#fff" stroke-width="3"/><circle cx="82" cy="38" r="13" fill="#fff"/><path d="M38 50 Q55 30 68 38" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 5"/></svg><h3>Out of Comfort</h3><p>Música alejada de tus gustos habituales. Aquí está lo que nunca habrías buscado.</p></div>
+  <div class="abx-go" id="abgo"><div class="wrap">
+    <h2>Sal poco a poco</h2>
+    <p class="lead">Elige un artista que escuches y arrastra la bola. Cuanto más a la derecha, más lejos queda de tu música.</p>
+    <div class="chips" id="abgoch" role="group" aria-label="Artista de partida"></div>
+    <div class="abgo-st">
+      <canvas aria-hidden="true"></canvas>
+      <div class="abgo-ball" id="abgoball" aria-hidden="true"></div>
+      <input type="range" id="abgor" min="0" max="100" step="1" value="12" aria-label="Distancia respecto a lo que escuchas">
     </div>
-    <div class="ends" style="margin-top:16px"><span>← Zona de confort</span><span>Lo desconocido →</span></div>
+    <div class="abgo-lv" id="abgolv">
+      <button type="button" data-p="12" style="--c:var(--nar)"><b>Familiar Territory</b><span>Artistas parecidos a los que ya escuchas.</span></button>
+      <button type="button" data-p="50" style="--c:var(--rosa)"><b>Crossover</b><span>Mezclas entre lo que conoces y algo distinto.</span></button>
+      <button type="button" data-p="88" style="--c:var(--azul)"><b>Out of Comfort</b><span>Música alejada de tus gustos habituales.</span></button>
+    </div>
+    <div class="abgo-out" id="abgoout" aria-live="polite"></div>
   </div></div>
 
-  <div class="ab-cta"><div class="wrap">
-    <h2>¿Sales del bucle?</h2>
-    <div class="rowbtns"><a class="btn pri" href="#encuestas">Haz una encuesta</a><a class="btn o" href="#tocadiscos">Pincha en el tocadiscos</a></div>
+  <div class="abx abx-e" id="abe"><div class="abx-in">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap"><h2>¿Sales del bucle?</h2>
+    <p class="lead">UNLOOP es para quien escucha música cada día, repite mucho y tiene ganas de conocer más. Aquí nadie juzga tus gustos.</p>
+    <div class="rowbtns"><a class="btn pri" href="#encuestas">Haz una encuesta</a><a class="btn o" href="#tocadiscos">Pincha en el tocadiscos</a></div></div>
   </div></div>
 </section>
 

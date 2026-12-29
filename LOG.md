@@ -333,3 +333,7 @@ Aprendido: [Las tarjetas de Unloop-it y los discos del Tocadiscos esperan fuera 
 ## [29/12] · [Limpieza del repositorio y datos corregidos]
 Criterio: [Que la web diga lo mismo que la memoria, que CONTEXT.md cuente lo que hay ahora y que en el repositorio quede solo lo que se usa. ✅]
 Aprendido: [La web decía que «la mayor parte» de mi escucha se concentra en pocos artistas, y no es verdad: Bad Bunny, Quevedo y Mora suman el 12 %. Se quita del código el inicio de sesión con Spotify, que estaba apagado, la conexión simulada, el icono de Spotify y los estilos que ya no usaba ninguna página. Se corrigen cuatro preguntas frecuentes que contaban cosas antiguas, entre ellas la de los datos: si tienes cuenta y subes tu historial, se guardan tus 15 artistas más escuchados. Para comprobar que nada cambiaba de aspecto, se compararon todas las páginas antes y después, en ordenador y en móvil.]
+
+## [29/12] · [Sobre UNLOOP interactivo]
+Criterio: [Que Sobre UNLOOP tenga la misma interacción que el inicio y deje de ser una página de tarjetas quietas. ✅]
+Aprendido: [Se cambian las tarjetas de colores por cuatro escenas. Cada punto de la segunda escena es un artista de mi historial, así que el 12 % se ve en vez de leerse. En la tercera, la bola usa las mismas distancias entre géneros que los resultados de la encuesta. Los textos se acortan y los datos son los mismos. Con «reducir movimiento» las escenas se ven quietas y con todo el texto. Al borrar los estilos antiguos hay que mirar antes si los usan otras páginas: dos de ellos sí se usaban.]

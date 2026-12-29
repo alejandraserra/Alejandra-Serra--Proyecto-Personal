@@ -15,7 +15,7 @@ Web de descubrimiento musical para salir del bucle de escuchar siempre lo mismo.
   - **Novedades**: tus artistas y los que decidas seguir. De cada lanzamiento sale su canción más reciente: se escucha ahí mismo, se abre en Spotify o Apple Music o se lleva al tocadiscos. También conciertos (Songkick, Bandsintown y Ticketmaster) y noticias y vídeos nuevos.
   - **Artistas, Géneros y Mi lista**: artista del día, catálogo de unos 140 artistas, disco de géneros (el elegido en el centro y el resto en tres surcos según lo cerca o lejos que suena; se gira arrastrándolo) y Mi lista.
 - **Fotos y portadas**: las fotos de artistas salen de Deezer o Wikipedia y, si no hay ninguna, de la portada de su canción más conocida; se muestran en duotono con los colores de UNLOOP. Cada canción lleva su portada (catálogo de Apple Music), en un solo color de la paleta en las listas del tocadiscos.
-- **Sobre UNLOOP**: la idea del proyecto, la investigación (con los cinco referentes) y preguntas frecuentes.
+- **Sobre UNLOOP**: cuatro escenas que se mueven con el scroll y se pueden tocar. La pregunta se enciende palabra a palabra; los 2.249 artistas del historial son puntos que se apartan con el cursor y acaban dibujando el bucle; una bola se arrastra por la onda para ver artistas cada vez más lejanos; y al final el bucle se abre. Desde ahí se llega a la investigación (con los cinco referentes) y a las preguntas frecuentes.
 
 ## Dispositivos
 
