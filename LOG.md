@@ -341,3 +341,7 @@ Aprendido: [Se cambian las tarjetas de colores por cuatro escenas. Cada punto de
 ## [29/12] · [Descubre interactivo]
 Criterio: [Que las cuatro pestañas de Descubre tengan el mismo nivel de interacción que el inicio, en vez de fichas y listas. ✅]
 Aprendido: [Había tres listas de artistas repetidas (niveles, catálogo y semana) y dos iguales de conciertos y noticias. Se juntan: el catálogo entero es un mapa que se arrastra, donde los que suenan parecido están cerca, y los conciertos y noticias salen al elegir un artista. La caja de discos es una sola pieza que se usa en Novedades, Géneros y Mi lista. Hay un único reproductor para todo Descubre, así que nunca suenan dos canciones a la vez. Se borran los estilos de las fichas antiguas y se comprueba que las demás páginas no cambian.]
+
+## [31/12] · [Sobre UNLOOP más tranquilo]
+Criterio: [Quitar los puntos sueltos por toda la pantalla, que cansaban, y la pregunta del principio. Mantener la bola que se junta. ✅]
+Aprendido: [Demasiadas cosas moviéndose a la vez distraen del dato. Ahora los puntos solo aparecen formando la bola, se mueven menos con el cursor y la página empieza directamente con las 1.873 horas.]

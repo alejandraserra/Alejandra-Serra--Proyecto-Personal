@@ -934,7 +934,7 @@ const MOTION=!matchMedia('(prefers-reduced-motion: reduce)').matches;
       const beat=Math.floor(now/180)%8;padI.forEach((el,i)=>el.classList.toggle('lit',pd>.5&&(i===beat||i===(beat*3+1)%8)));}
     requestAnimationFrame(frame)}
   requestAnimationFrame(frame)})();
-/* ---------- Sobre UNLOOP: cuatro escenas que se mueven con el scroll y se pueden tocar ---------- */
+/* ---------- Sobre UNLOOP: tres escenas que se mueven con el scroll y se pueden tocar ---------- */
 (function(){const view=$('#v-about');if(!view)return;
   const cl=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a))),ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,mix=(a,b,k)=>a+(b-a)*k,TAU=Math.PI*2;
   const prog=el=>{const H=el.offsetHeight-innerHeight;return MOTION&&H>0?cl(-el.getBoundingClientRect().top,0,H):1};
@@ -945,32 +945,22 @@ const MOTION=!matchMedia('(prefers-reduced-motion: reduce)').matches;
     ['pointerleave','pointerup','pointercancel'].forEach(t=>el.addEventListener(t,e=>{if(t==='pointerleave'||e.pointerType!=='mouse')o.mx=o.my=-999}));return o}
   const grad=(x,w)=>{const g=x.createLinearGradient(0,0,w,0);gPal.forEach((c,i)=>g.addColorStop(i/4,c));return g};
 
-  /* 1 · La pregunta: las palabras se encienden al bajar y la onda sigue el cursor */
-  const Q=scene('#abq'),qt=$('#abqt');
-  qt.innerHTML=[...qt.childNodes].map(n=>{const c=n.nodeType===1?n.getAttribute('style'):'';return n.textContent.split(/(\s+)/).map(w=>w.trim()?`<span${c?` style="${c}"`:''}>${w}</span>`:w).join('')}).join('');
-  const qw=[...qt.querySelectorAll('span')];let qmx=.5,qk=0;
-  function drawQ(t){Q.fit();const p=prog(Q.el),{x,w,h}=Q;qw.forEach((s,i)=>s.classList.toggle('on',p*1.5*qw.length>i));
-    const over=Q.mx>-900;qmx=mix(qmx,over?Q.mx/w:.5,.08);qk=mix(qk,over?1:0,.06);x.strokeStyle=grad(x,w);x.lineWidth=2;const y0=h*.84,A=h*(.03+.075*p);
-    for(let l=0;l<6;l++){x.beginPath();for(let i=0;i<=w;i+=6){const u=i/w,near=Math.exp(-Math.pow((u-qmx)*5,2))*qk;const y=y0+Math.sin(u*13+t*.9)*Math.sin(u*5-t*.35)*A*(.35+l*.16)*(1+near*1.6);i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke()}}
-
-  /* 2 · Los datos: un punto por cada artista del historial */
+  /* 1 · Los datos: un punto por cada artista del historial. La bola se junta al llegar */
   const D=scene('#abd'),N=2249,tops=$$('#abd .abd-t'),dst=$$('#abd .abd-steps li'),hrs=tops.map(e=>+e.dataset.h);let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-  const pts=Array.from({length:N},(_,i)=>({u:rnd(),v:rnd(),f:rnd()*TAU,r:Math.sqrt((i+.5)/N),a:i*2.39996,c:gMix(Math.min(.999,Math.sqrt((i+.5)/N))).replace('#2037DC','#4A5DFF'),x:0,y:0,ox:0,oy:0}));
+  const pts=Array.from({length:N},(_,i)=>({v:rnd(),r:Math.sqrt((i+.5)/N),a:i*2.39996,c:gMix(Math.min(.999,Math.sqrt((i+.5)/N))).replace('#2037DC','#4A5DFF'),ox:0,oy:0}));let born=0,seenT=-9;
   function drawD(t){D.fit();const p=MOTION?prog(D.el):.65,{x,w,h}=D,m=w<=860,cx=m?w/2:w*.71,cy=m?h*.36:h*.53,R=m?Math.min(w*.42,h*.24):Math.min(w*.27,h*.38);
     const st=p<.24?0:p<.52?1:p<.8?2:3;dst.forEach((li,i)=>li.classList.toggle('on',!MOTION||i===st));
-    const a=ease(cl(p,.17,.3)),b=ease(cl(p,.46,.58)),c=ease(cl(p,.75,.87)),rot=t*.06;
-    const s=m?2:3;
-    for(const q of pts){const sx=((q.u+t*.004*(1+q.v))%1)*w,sy=q.v*h+Math.sin(t*.5+q.f)*8;
-      const an=q.a+rot,dx=cx+Math.cos(an)*q.r*R,dy=cy+Math.sin(an)*q.r*R,rr=(.86+.3*q.r)*R,ex=cx+Math.cos(an)*rr,ey=cy+Math.sin(an)*rr;
-      let X=mix(sx,dx,a),Y=mix(sy,dy,a);X=mix(X,ex,b);Y=mix(Y,ey,b);X=mix(X,sx,c);Y=mix(Y,sy,c);
-      const ax=X-D.mx,ay=Y-D.my,d=Math.hypot(ax,ay),z=m?70:110;let tx=0,ty=0;if(d<z){const k=(1-d/z)*z*.7/(d||1);tx=ax*k;ty=ay*k}q.ox+=(tx-q.ox)*.14;q.oy+=(ty-q.oy)*.14;
-      const tx0=m?Y>h*.66:X<w*.42&&Math.abs(Y-h/2)<h*.24;x.globalAlpha=mix(mix(.8,1,a),.5,c)*(tx0?.22:1);x.fillStyle=q.c;x.fillRect(X+q.ox-s/2,Y+q.oy-s/2,s,s)}
+    const b=ease(cl(p,.46,.58)),c=ease(cl(p,.75,.87)),rot=t*.05,s=m?2:3;
+    if(MOTION){if(t-seenT>.6)born=t;seenT=t}const age=MOTION?t-born:9;
+    for(const q of pts){const g=ease(cl(age,q.v*.5,q.v*.5+1.5)),an=q.a+rot,rr=mix(mix(q.r*mix(1.5,1,g),.86+.3*q.r,b),q.r*.3,c)*R,X=cx+Math.cos(an)*rr,Y=cy+Math.sin(an)*rr;
+      const ax=X-D.mx,ay=Y-D.my,d=Math.hypot(ax,ay),z=m?50:70;let tx=0,ty=0;if(d<z){const k=(1-d/z)*z*.5/(d||1)*(1-c);tx=ax*k;ty=ay*k}q.ox+=(tx-q.ox)*.1;q.oy+=(ty-q.oy)*.1;
+      x.globalAlpha=g;x.fillStyle=q.c;x.fillRect(X+q.ox-s/2,Y+q.oy-s/2,s,s)}
     x.globalAlpha=1;
     if(c>0){x.save();x.globalAlpha=c;x.strokeStyle='#FF0EB8';x.lineWidth=3;x.setLineDash([10,9]);x.lineDashOffset=-t*24;x.beginPath();x.arc(cx,cy,R*.72,0,TAU);x.stroke();x.restore()}
     const big=R*.37,P=[[-.41,-.36],[.41,-.36],[0,.44]];tops.forEach((e,i)=>{const r=big*Math.sqrt(hrs[i]/hrs[0]),an=t*.35+i*TAU/3-Math.PI/2,k=mix(1,.72,c),X=mix(cx+P[i][0]*R,cx+Math.cos(an)*R*.72,c),Y=mix(cy+P[i][1]*R,cy+Math.sin(an)*R*.72,c);
       e.style.width=e.style.height=2*r+'px';e.style.opacity=b.toFixed(3);e.style.transform=`translate(${X-r}px,${Y-r}px) scale(${(b*k).toFixed(3)})`})}
 
-  /* 3 · Los tres niveles: la bola se aleja por la onda y sale un artista del catálogo a esa distancia */
+  /* 2 · Los tres niveles: la bola se aleja por la onda y sale un artista del catálogo a esa distancia */
   const O=scene('#abgo'),START=['Bad Bunny','Rosalía','Taylor Swift','Quevedo','Dua Lipa','Arctic Monkeys'].map(n=>ART.find(a=>a.n===n)).filter(Boolean),rg=$('#abgor'),ball=$('#abgoball'),out=$('#abgoout'),lvB=$$('#abgolv button');
   let from=START[0],list=[],shown=null,bx=null;
   function build(){const L=ART.filter(a=>a!==from).map(a=>({a,d:Math.min(...a.g.flatMap(g=>from.g.map(f=>dist(g,f))))})).sort((p,q)=>p.d-q.d||p.a.id-q.a.id);
@@ -989,7 +979,7 @@ const MOTION=!matchMedia('(prefers-reduced-motion: reduce)').matches;
     for(let l=0;l<6;l++){x.beginPath();for(let i=0;i<=w;i+=5){const y=yy(i/w,l);i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke()}
     const X=pad+bx*(w-2*pad);ball.style.transform=`translate(${X-pad}px,${yy(X/w,0)-pad}px)`}
 
-  /* 4 · Cierre: el bucle se abre y se convierte en la onda */
+  /* 3 · Cierre: el bucle se abre y se convierte en la onda */
   const E=scene('#abe'),ew=E.el.querySelector('.wrap');
   function drawE(t){E.fit();const p=prog(E.el),k=ease(cl(p,.12,.72)),{x,w,h}=E,R=Math.min(w*.36,h*.33),n=220;x.strokeStyle=grad(x,w);x.lineWidth=2.5;
     const F=TAU*(1-k),L=mix(TAU*R,w*1.08,k),my=mix(h/2-R,h*.82,k);
@@ -997,8 +987,8 @@ const MOTION=!matchMedia('(prefers-reduced-motion: reduce)').matches;
       const X=w/2+(q?q*Math.sin(th):L*s)+Math.sin(th)*rip,Y=my+(q?q*(1-Math.cos(th)):0)-Math.cos(th)*rip+wv;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke()}
     const v=cl(p,.55,.8);ew.style.opacity=v;ew.style.transform=`translateY(${(1-v)*32}px)`;ew.style.visibility=v>.02?'visible':'hidden'}
 
-  if(!MOTION)[drawQ,drawD,drawO,drawE].forEach(f=>f(0));
-  const S4=[[Q,drawQ],[D,drawD],[O,drawO],[E,drawE]];
+  if(!MOTION)[drawD,drawO,drawE].forEach(f=>f(0));
+  const S4=[[D,drawD],[O,drawO],[E,drawE]];
   (function frame(now){if(view.offsetParent!==null)for(const[o,f]of S4)if(seen(o.el))f(MOTION?now/1000:0);requestAnimationFrame(frame)})(performance.now())})();
 /* Tarjetas: se enderezan al pasar por encima y se inclinan siguiendo el cursor */
 document.addEventListener('pointermove',e=>{if(!MOTION||e.pointerType!=='mouse')return;const c=e.target.closest&&e.target.closest('.qh,.today3>a,.ref2,.hidx a');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;

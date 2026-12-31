@@ -18,7 +18,7 @@ Web de descubrimiento musical para salir del bucle de escuchar siempre lo mismo.
   - **Mi lista**: tus canciones guardadas en una caja de discos y «¿Te la quedas?», cartas que se deslizan a la derecha para guardar o a la izquierda para pasar.
   - Todas las canciones se pueden escuchar ahí mismo (30 segundos), guardar, abrir en Spotify o llevar al tocadiscos.
 - **Fotos y portadas**: las fotos de artistas salen de Deezer o Wikipedia y, si no hay ninguna, de la portada de su canción más conocida; se muestran en duotono con los colores de UNLOOP. Cada canción lleva su portada (catálogo de Apple Music), en un solo color de la paleta en las listas del tocadiscos.
-- **Sobre UNLOOP**: cuatro escenas que se mueven con el scroll y se pueden tocar. La pregunta se enciende palabra a palabra; los 2.249 artistas del historial son puntos que se apartan con el cursor y acaban dibujando el bucle; una bola se arrastra por la onda para ver artistas cada vez más lejanos; y al final el bucle se abre. Desde ahí se llega a la investigación (con los cinco referentes) y a las preguntas frecuentes.
+- **Sobre UNLOOP**: tres escenas que se mueven con el scroll y se pueden tocar. Los 2.249 artistas del historial son puntos que se juntan en una bola y acaban en el centro del bucle; una bola se arrastra por la onda para ver artistas cada vez más lejanos; y al final el bucle se abre. Desde ahí se llega a la investigación (con los cinco referentes) y a las preguntas frecuentes.
 
 ## Dispositivos
 
